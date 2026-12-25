@@ -11,8 +11,8 @@ explorer and in ``run_umlip_ensemble_198.py --mode export-geoms``.
 Run from the repo root (main env), then the MACE / ORB single points and the aggregate:
     python scripts/benchmark/run_hapto_dative_sevenn.py
     python scripts/benchmark/run_umlip_ensemble_198.py --mode export-geoms
-    .venv_mace/Scripts/python scripts/benchmark/run_umlip_ensemble_198.py --mode eval-mace --only-changed
-    .venv_orb/Scripts/python  scripts/benchmark/run_umlip_ensemble_198.py --mode eval-orb --only-changed
+    .venv_mace_orb/Scripts/python scripts/benchmark/run_umlip_ensemble_198.py --mode eval-mace --only-changed
+    .venv_mace_orb/Scripts/python scripts/benchmark/run_umlip_ensemble_198.py --mode eval-orb --only-changed
     python scripts/benchmark/run_umlip_ensemble_198.py --mode aggregate
 
 ``--mode caches`` recomputes the same records in the four feature caches (features_phase2_55,

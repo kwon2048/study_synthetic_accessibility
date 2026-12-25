@@ -7,10 +7,10 @@
    "geom_hash": "e323b851cc5332c7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.517,
-     "e_coh": 4.4527,
+     "bde_min": 89.717,
+     "e_coh": 4.453,
      "cut_bdes": [
-      89.517
+      89.717
      ]
     },
     "MACE-MP-0": {
@@ -27,10 +27,10 @@
    "geom_hash": "bc8d46f071efe9af",
    "models": {
     "MACE-OMol": {
-     "bde_min": 102.083,
-     "e_coh": 4.5713,
+     "bde_min": 102.167,
+     "e_coh": 4.5716,
      "cut_bdes": [
-      102.083
+      102.167
      ]
     },
     "MACE-MP-0": {
@@ -47,10 +47,10 @@
    "geom_hash": "754ef7b30a46d138",
    "models": {
     "MACE-OMol": {
-     "bde_min": 102.849,
-     "e_coh": 4.5205,
+     "bde_min": 102.883,
+     "e_coh": 4.5207,
      "cut_bdes": [
-      102.849
+      102.883
      ]
     },
     "MACE-MP-0": {
@@ -67,10 +67,10 @@
    "geom_hash": "e42ca30ad3d4b673",
    "models": {
     "MACE-OMol": {
-     "bde_min": 102.466,
-     "e_coh": 4.589,
+     "bde_min": 102.48,
+     "e_coh": 4.5892,
      "cut_bdes": [
-      102.466
+      102.48
      ]
     },
     "MACE-MP-0": {
@@ -87,10 +87,10 @@
    "geom_hash": "4313d75d11adf01c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 108.817,
-     "e_coh": 3.6409,
+     "bde_min": 108.888,
+     "e_coh": 3.6413,
      "cut_bdes": [
-      108.817
+      108.888
      ]
     },
     "MACE-MP-0": {
@@ -107,11 +107,11 @@
    "geom_hash": "2d9763c4047aa45f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 72.605,
-     "e_coh": 3.6329,
+     "bde_min": 72.29,
+     "e_coh": 3.6323,
      "cut_bdes": [
-      103.209,
-      72.605
+      103.024,
+      72.29
      ]
     },
     "MACE-MP-0": {
@@ -129,10 +129,10 @@
    "geom_hash": "517e0924d857c6bb",
    "models": {
     "MACE-OMol": {
-     "bde_min": 126.461,
-     "e_coh": 4.9765,
+     "bde_min": 126.52,
+     "e_coh": 4.9767,
      "cut_bdes": [
-      126.461
+      126.52
      ]
     },
     "MACE-MP-0": {
@@ -149,11 +149,11 @@
    "geom_hash": "4850c793605cdcad",
    "models": {
     "MACE-OMol": {
-     "bde_min": 86.795,
-     "e_coh": 4.5003,
+     "bde_min": 86.857,
+     "e_coh": 4.5007,
      "cut_bdes": [
-      89.022,
-      86.795
+      89.228,
+      86.857
      ]
     },
     "MACE-MP-0": {
@@ -171,10 +171,10 @@
    "geom_hash": "6a5a25f6e8c26b2e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 97.793,
-     "e_coh": 4.7624,
+     "bde_min": 97.845,
+     "e_coh": 4.7626,
      "cut_bdes": [
-      97.793
+      97.845
      ]
     },
     "MACE-MP-0": {
@@ -191,10 +191,10 @@
    "geom_hash": "b2e16787afceeb89",
    "models": {
     "MACE-OMol": {
-     "bde_min": 95.575,
-     "e_coh": 4.7464,
+     "bde_min": 95.636,
+     "e_coh": 4.7466,
      "cut_bdes": [
-      95.575
+      95.636
      ]
     },
     "MACE-MP-0": {
@@ -211,10 +211,10 @@
    "geom_hash": "959fbf0f91bdc7f2",
    "models": {
     "MACE-OMol": {
-     "bde_min": 120.313,
-     "e_coh": 5.0473,
+     "bde_min": 120.43,
+     "e_coh": 5.0476,
      "cut_bdes": [
-      120.313
+      120.43
      ]
     },
     "MACE-MP-0": {
@@ -231,10 +231,10 @@
    "geom_hash": "34bcd07cb6650eed",
    "models": {
     "MACE-OMol": {
-     "bde_min": 96.667,
-     "e_coh": 4.7167,
+     "bde_min": 96.776,
+     "e_coh": 4.7169,
      "cut_bdes": [
-      96.667
+      96.776
      ]
     },
     "MACE-MP-0": {
@@ -251,10 +251,10 @@
    "geom_hash": "e1e62082488cc37d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 87.31,
-     "e_coh": 4.6845,
+     "bde_min": 87.368,
+     "e_coh": 4.6847,
      "cut_bdes": [
-      87.31
+      87.368
      ]
     },
     "MACE-MP-0": {
@@ -271,12 +271,12 @@
    "geom_hash": "37e0bb5aa327ce02",
    "models": {
     "MACE-OMol": {
-     "bde_min": 61.269,
-     "e_coh": 5.4981,
+     "bde_min": 61.291,
+     "e_coh": 5.4984,
      "cut_bdes": [
-      92.738,
-      106.773,
-      61.269
+      92.813,
+      106.82,
+      61.291
      ]
     },
     "MACE-MP-0": {
@@ -295,11 +295,11 @@
    "geom_hash": "0e86ddfe042861b0",
    "models": {
     "MACE-OMol": {
-     "bde_min": 86.629,
-     "e_coh": 5.0277,
+     "bde_min": 86.681,
+     "e_coh": 5.028,
      "cut_bdes": [
-      100.451,
-      86.629
+      100.508,
+      86.681
      ]
     },
     "MACE-MP-0": {
@@ -317,10 +317,10 @@
    "geom_hash": "c363486a0f31e337",
    "models": {
     "MACE-OMol": {
-     "bde_min": 75.487,
-     "e_coh": 4.5745,
+     "bde_min": 75.369,
+     "e_coh": 4.5735,
      "cut_bdes": [
-      75.487
+      75.369
      ]
     },
     "MACE-MP-0": {
@@ -337,10 +337,10 @@
    "geom_hash": "f924b1550b48f8aa",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.008,
-     "e_coh": 4.9436,
+     "bde_min": 92.863,
+     "e_coh": 4.9427,
      "cut_bdes": [
-      93.008
+      92.863
      ]
     },
     "MACE-MP-0": {
@@ -357,11 +357,11 @@
    "geom_hash": "05a26d3ca2c6349a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 61.575,
-     "e_coh": 4.9107,
+     "bde_min": 61.427,
+     "e_coh": 4.9099,
      "cut_bdes": [
-      77.379,
-      61.575
+      77.433,
+      61.427
      ]
     },
     "MACE-MP-0": {
@@ -379,10 +379,10 @@
    "geom_hash": "aad87b79625e17c9",
    "models": {
     "MACE-OMol": {
-     "bde_min": 82.651,
-     "e_coh": 4.1922,
+     "bde_min": 82.672,
+     "e_coh": 4.1925,
      "cut_bdes": [
-      82.651
+      82.672
      ]
     },
     "MACE-MP-0": {
@@ -399,10 +399,10 @@
    "geom_hash": "4caf454924efb1ed",
    "models": {
     "MACE-OMol": {
-     "bde_min": 82.302,
-     "e_coh": 3.9628,
+     "bde_min": 82.366,
+     "e_coh": 3.963,
      "cut_bdes": [
-      82.302
+      82.366
      ]
     },
     "MACE-MP-0": {
@@ -419,11 +419,11 @@
    "geom_hash": "bee73b2345489369",
    "models": {
     "MACE-OMol": {
-     "bde_min": 79.676,
-     "e_coh": 4.806,
+     "bde_min": 79.75,
+     "e_coh": 4.8063,
      "cut_bdes": [
-      79.676,
-      147.101
+      79.75,
+      147.21
      ]
     },
     "MACE-MP-0": {
@@ -441,11 +441,11 @@
    "geom_hash": "6718053a65996e6e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 77.874,
-     "e_coh": 4.744,
+     "bde_min": 77.892,
+     "e_coh": 4.7442,
      "cut_bdes": [
-      77.874,
-      140.548
+      77.892,
+      140.6
      ]
     },
     "MACE-MP-0": {
@@ -463,10 +463,10 @@
    "geom_hash": "aea3f8e5a9111733",
    "models": {
     "MACE-OMol": {
-     "bde_min": 132.519,
-     "e_coh": 5.4543,
+     "bde_min": 132.613,
+     "e_coh": 5.4545,
      "cut_bdes": [
-      132.519
+      132.613
      ]
     },
     "MACE-MP-0": {
@@ -483,10 +483,10 @@
    "geom_hash": "38ba5005a669d52e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 104.786,
-     "e_coh": 4.8016,
+     "bde_min": 104.066,
+     "e_coh": 4.8008,
      "cut_bdes": [
-      104.786
+      104.066
      ]
     }
    },
@@ -496,13 +496,13 @@
    "geom_hash": "aef4e3be350b4e32",
    "models": {
     "MACE-OMol": {
-     "bde_min": 34.259,
-     "e_coh": 6.0923,
+     "bde_min": 34.347,
+     "e_coh": 6.0934,
      "cut_bdes": [
-      63.417,
-      34.259,
-      74.767,
-      43.419
+      63.407,
+      34.347,
+      74.789,
+      43.37
      ]
     },
     "MACE-MP-0": {
@@ -522,11 +522,11 @@
    "geom_hash": "265805a29bba3b69",
    "models": {
     "MACE-OMol": {
-     "bde_min": 94.19,
-     "e_coh": 4.7758,
+     "bde_min": 94.276,
+     "e_coh": 4.7761,
      "cut_bdes": [
-      94.19,
-      156.537
+      94.276,
+      156.62
      ]
     },
     "MACE-MP-0": {
@@ -544,11 +544,11 @@
    "geom_hash": "8a831eb1aaadd848",
    "models": {
     "MACE-OMol": {
-     "bde_min": 61.131,
-     "e_coh": 4.8053,
+     "bde_min": 61.202,
+     "e_coh": 4.8055,
      "cut_bdes": [
-      78.505,
-      61.131
+      78.533,
+      61.202
      ]
     },
     "MACE-MP-0": {
@@ -566,11 +566,11 @@
    "geom_hash": "6e60b22c77fd89e6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.673,
-     "e_coh": 4.5177,
+     "bde_min": 92.711,
+     "e_coh": 4.518,
      "cut_bdes": [
-      98.48,
-      92.673
+      98.602,
+      92.711
      ]
     },
     "MACE-MP-0": {
@@ -588,11 +588,11 @@
    "geom_hash": "b3172acd4b988f6e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.367,
-     "e_coh": 4.4619,
+     "bde_min": 91.406,
+     "e_coh": 4.4622,
      "cut_bdes": [
-      91.367,
-      98.323
+      91.406,
+      98.396
      ]
     },
     "MACE-MP-0": {
@@ -610,11 +610,11 @@
    "geom_hash": "d0ff3ac5027ef3a6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.763,
-     "e_coh": 4.5721,
+     "bde_min": 92.755,
+     "e_coh": 4.5724,
      "cut_bdes": [
-      100.608,
-      92.763
+      100.723,
+      92.755
      ]
     },
     "MACE-MP-0": {
@@ -632,11 +632,11 @@
    "geom_hash": "b0c9e367548deaca",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.313,
-     "e_coh": 4.4847,
+     "bde_min": 92.332,
+     "e_coh": 4.485,
      "cut_bdes": [
-      92.313,
-      115.731
+      92.332,
+      115.718
      ]
     },
     "MACE-MP-0": {
@@ -654,11 +654,11 @@
    "geom_hash": "1c3f022c692ff97e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.268,
-     "e_coh": 4.315,
+     "bde_min": 92.3,
+     "e_coh": 4.3153,
      "cut_bdes": [
-      92.268,
-      115.618
+      92.3,
+      115.67
      ]
     },
     "MACE-MP-0": {
@@ -676,11 +676,11 @@
    "geom_hash": "ca0c14d6de76f821",
    "models": {
     "MACE-OMol": {
-     "bde_min": 115.916,
-     "e_coh": 4.9508,
+     "bde_min": 115.911,
+     "e_coh": 4.9507,
      "cut_bdes": [
-      169.129,
-      115.916
+      169.12,
+      115.911
      ]
     },
     "MACE-MP-0": {
@@ -698,11 +698,11 @@
    "geom_hash": "fd68ffdbe7a517bd",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.464,
+     "bde_min": 93.459,
      "e_coh": 4.657,
      "cut_bdes": [
-      106.455,
-      93.464
+      106.446,
+      93.459
      ]
     },
     "MACE-MP-0": {
@@ -720,11 +720,11 @@
    "geom_hash": "17af0a2c698dcc05",
    "models": {
     "MACE-OMol": {
-     "bde_min": 97.107,
-     "e_coh": 4.6797,
+     "bde_min": 95.45,
+     "e_coh": 4.6787,
      "cut_bdes": [
-      97.107,
-      110.146
+      95.45,
+      110.151
      ]
     },
     "MACE-MP-0": {
@@ -742,11 +742,11 @@
    "geom_hash": "bb50b3f7f6e4e678",
    "models": {
     "MACE-OMol": {
-     "bde_min": 85.396,
-     "e_coh": 4.8994,
+     "bde_min": 85.645,
+     "e_coh": 4.8993,
      "cut_bdes": [
-      108.254,
-      85.396
+      108.371,
+      85.645
      ]
     },
     "MACE-MP-0": {
@@ -764,11 +764,11 @@
    "geom_hash": "a688d4f5fb2f748d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.203,
-     "e_coh": 4.6623,
+     "bde_min": 92.253,
+     "e_coh": 4.6626,
      "cut_bdes": [
-      93.348,
-      92.203
+      93.38,
+      92.253
      ]
     },
     "MACE-MP-0": {
@@ -786,11 +786,11 @@
    "geom_hash": "4db41c90797bac83",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.167,
-     "e_coh": 4.6063,
+     "bde_min": 91.259,
+     "e_coh": 4.6066,
      "cut_bdes": [
-      92.087,
-      91.167
+      92.106,
+      91.259
      ]
     },
     "MACE-MP-0": {
@@ -808,11 +808,11 @@
    "geom_hash": "213c8a4ba7ddc91c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 76.011,
-     "e_coh": 4.24,
+     "bde_min": 76.066,
+     "e_coh": 4.2403,
      "cut_bdes": [
-      84.295,
-      76.011
+      84.314,
+      76.066
      ]
     },
     "MACE-MP-0": {
@@ -830,14 +830,14 @@
    "geom_hash": "473ec77a7e60abab",
    "models": {
     "MACE-OMol": {
-     "bde_min": 39.185,
-     "e_coh": 6.1257,
+     "bde_min": 39.195,
+     "e_coh": 6.126,
      "cut_bdes": [
-      86.725,
-      109.245,
-      39.185,
-      109.988,
-      111.88
+      86.719,
+      109.255,
+      39.195,
+      109.987,
+      111.887
      ]
     },
     "MACE-MP-0": {
@@ -858,14 +858,14 @@
    "geom_hash": "ccb2fb141b6132dd",
    "models": {
     "MACE-OMol": {
-     "bde_min": 46.571,
-     "e_coh": 5.8952,
+     "bde_min": 46.583,
+     "e_coh": 5.8953,
      "cut_bdes": [
-      105.915,
-      114.987,
-      46.571,
-      109.065,
-      134.738
+      105.935,
+      114.999,
+      46.583,
+      109.062,
+      134.741
      ]
     },
     "MACE-MP-0": {
@@ -886,11 +886,11 @@
    "geom_hash": "74159a4e3f36a10c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 100.834,
-     "e_coh": 5.6053,
+     "bde_min": 100.832,
+     "e_coh": 5.6052,
      "cut_bdes": [
-      121.946,
-      100.834
+      121.947,
+      100.832
      ]
     },
     "MACE-MP-0": {
@@ -911,9 +911,9 @@
      "bde_min": 77.762,
      "e_coh": 5.5522,
      "cut_bdes": [
-      113.422,
+      113.429,
       77.762,
-      129.535
+      129.54
      ]
     },
     "MACE-MP-0": {
@@ -932,12 +932,12 @@
    "geom_hash": "31548745241de2e7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 97.016,
-     "e_coh": 4.8451,
+     "bde_min": 95.317,
+     "e_coh": 4.8441,
      "cut_bdes": [
-      97.016,
-      210.83,
-      125.69
+      95.317,
+      209.076,
+      123.924
      ]
     },
     "MACE-MP-0": {
@@ -956,12 +956,12 @@
    "geom_hash": "2edcccd3569d1aa5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 78.111,
-     "e_coh": 5.3544,
+     "bde_min": 78.21,
+     "e_coh": 5.3547,
      "cut_bdes": [
-      85.647,
-      245.027,
-      78.111
+      85.683,
+      245.126,
+      78.21
      ]
     },
     "MACE-MP-0": {
@@ -980,10 +980,10 @@
    "geom_hash": "48e3e5d55018a90a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 73.888,
-     "e_coh": 4.0286,
+     "bde_min": 73.832,
+     "e_coh": 4.0277,
      "cut_bdes": [
-      73.888
+      73.832
      ]
     },
     "MACE-MP-0": {
@@ -1000,10 +1000,10 @@
    "geom_hash": "df208306a02c9a36",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.099,
-     "e_coh": 3.9742,
+     "bde_min": 62.195,
+     "e_coh": 3.9745,
      "cut_bdes": [
-      62.099
+      62.195
      ]
     },
     "MACE-MP-0": {
@@ -1020,10 +1020,10 @@
    "geom_hash": "836eb036686fcb36",
    "models": {
     "MACE-OMol": {
-     "bde_min": 67.785,
-     "e_coh": 4.3143,
+     "bde_min": 67.511,
+     "e_coh": 4.3132,
      "cut_bdes": [
-      67.785
+      67.511
      ]
     },
     "MACE-MP-0": {
@@ -1041,7 +1041,7 @@
    "models": {
     "MACE-OMol": {
      "bde_min": null,
-     "e_coh": 2.6262,
+     "e_coh": 2.6255,
      "cut_bdes": []
     },
     "MACE-MP-0": {
@@ -1056,11 +1056,11 @@
    "geom_hash": "d7481b1f31f1a2ad",
    "models": {
     "MACE-OMol": {
-     "bde_min": 64.157,
-     "e_coh": 4.3884,
+     "bde_min": 64.174,
+     "e_coh": 4.3887,
      "cut_bdes": [
-      77.615,
-      64.157
+      77.809,
+      64.174
      ]
     }
    },
@@ -1070,10 +1070,10 @@
    "geom_hash": "a4874d7ea699c35f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 95.463,
-     "e_coh": 2.6956,
+     "bde_min": 95.477,
+     "e_coh": 2.6948,
      "cut_bdes": [
-      95.463
+      95.477
      ]
     },
     "MACE-MP-0": {
@@ -1090,10 +1090,10 @@
    "geom_hash": "b1d1742dbec0371d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 54.859,
-     "e_coh": 4.2797,
+     "bde_min": 54.903,
+     "e_coh": 4.2801,
      "cut_bdes": [
-      54.859
+      54.903
      ]
     },
     "MACE-MP-0": {
@@ -1110,11 +1110,11 @@
    "geom_hash": "ff278d15082d4304",
    "models": {
     "MACE-OMol": {
-     "bde_min": 45.935,
-     "e_coh": 5.8999,
+     "bde_min": 45.893,
+     "e_coh": 5.9,
      "cut_bdes": [
-      78.122,
-      45.935
+      78.193,
+      45.893
      ]
     }
    },
@@ -1124,10 +1124,10 @@
    "geom_hash": "eac4c65c80944100",
    "models": {
     "MACE-OMol": {
-     "bde_min": 84.833,
-     "e_coh": 2.5804,
+     "bde_min": 84.934,
+     "e_coh": 2.5817,
      "cut_bdes": [
-      84.833
+      84.934
      ]
     },
     "MACE-MP-0": {
@@ -1144,11 +1144,11 @@
    "geom_hash": "c9ea89ab2c800a44",
    "models": {
     "MACE-OMol": {
-     "bde_min": 44.432,
-     "e_coh": 5.6451,
+     "bde_min": 44.449,
+     "e_coh": 5.6453,
      "cut_bdes": [
-      97.061,
-      44.432
+      97.008,
+      44.449
      ]
     }
    },
@@ -1158,10 +1158,10 @@
    "geom_hash": "6885e32a15af1fcf",
    "models": {
     "MACE-OMol": {
-     "bde_min": 106.675,
+     "bde_min": 106.666,
      "e_coh": 5.4948,
      "cut_bdes": [
-      106.675
+      106.666
      ]
     },
     "MACE-MP-0": {
@@ -1178,11 +1178,11 @@
    "geom_hash": "39b5529b8de94b8c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 38.374,
-     "e_coh": 4.4329,
+     "bde_min": 38.336,
+     "e_coh": 4.4344,
      "cut_bdes": [
-      76.473,
-      38.374
+      76.834,
+      38.336
      ]
     },
     "MACE-MP-0": {
@@ -1200,10 +1200,10 @@
    "geom_hash": "89d9c5c43d4b95b5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 100.372,
-     "e_coh": 5.553,
+     "bde_min": 99.481,
+     "e_coh": 5.5523,
      "cut_bdes": [
-      100.372
+      99.481
      ]
     }
    },
@@ -1213,10 +1213,10 @@
    "geom_hash": "3e8dc99e79ac47b6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 90.812,
-     "e_coh": 5.4262,
+     "bde_min": 90.89,
+     "e_coh": 5.4265,
      "cut_bdes": [
-      90.812
+      90.89
      ]
     },
     "MACE-MP-0": {
@@ -1233,10 +1233,10 @@
    "geom_hash": "a21f95b7d1bbb71a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.202,
-     "e_coh": 4.8226,
+     "bde_min": 86.89,
+     "e_coh": 4.8216,
      "cut_bdes": [
-      89.202
+      86.89
      ]
     }
    },
@@ -1246,13 +1246,13 @@
    "geom_hash": "5499d60e926f6861",
    "models": {
     "MACE-OMol": {
-     "bde_min": 58.102,
-     "e_coh": 4.4468,
+     "bde_min": 56.835,
+     "e_coh": 4.4457,
      "cut_bdes": [
-      58.102,
-      85.824,
-      121.563,
-      95.868
+      56.835,
+      84.449,
+      120.239,
+      94.598
      ]
     },
     "MACE-MP-0": {
@@ -1272,11 +1272,11 @@
    "geom_hash": "8c3f8de8020f669a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 114.627,
-     "e_coh": 5.3755,
+     "bde_min": 114.733,
+     "e_coh": 5.3757,
      "cut_bdes": [
-      117.026,
-      114.627
+      117.142,
+      114.733
      ]
     },
     "MACE-MP-0": {
@@ -1294,10 +1294,10 @@
    "geom_hash": "9f7e98d1cbca5dd6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.904,
-     "e_coh": 5.6018,
+     "bde_min": 91.911,
+     "e_coh": 5.602,
      "cut_bdes": [
-      91.904
+      91.911
      ]
     }
    },
@@ -1307,11 +1307,11 @@
    "geom_hash": "0d9292b069c5d169",
    "models": {
     "MACE-OMol": {
-     "bde_min": 64.452,
-     "e_coh": 5.3214,
+     "bde_min": 64.499,
+     "e_coh": 5.3217,
      "cut_bdes": [
-      64.452,
-      78.257
+      64.499,
+      78.373
      ]
     },
     "MACE-MP-0": {
@@ -1329,10 +1329,10 @@
    "geom_hash": "76485e3dabb06efb",
    "models": {
     "MACE-OMol": {
-     "bde_min": 55.574,
-     "e_coh": 4.4336,
+     "bde_min": 55.911,
+     "e_coh": 4.4352,
      "cut_bdes": [
-      55.574
+      55.911
      ]
     },
     "MACE-MP-0": {
@@ -1349,10 +1349,10 @@
    "geom_hash": "b703f33939defc21",
    "models": {
     "MACE-OMol": {
-     "bde_min": 106.182,
-     "e_coh": 5.5704,
+     "bde_min": 106.351,
+     "e_coh": 5.5714,
      "cut_bdes": [
-      106.182
+      106.351
      ]
     }
    },
@@ -1362,10 +1362,10 @@
    "geom_hash": "f26a7c64f874f113",
    "models": {
     "MACE-OMol": {
-     "bde_min": 86.241,
-     "e_coh": 5.2069,
+     "bde_min": 86.352,
+     "e_coh": 5.2072,
      "cut_bdes": [
-      86.241
+      86.352
      ]
     },
     "MACE-MP-0": {
@@ -1382,10 +1382,10 @@
    "geom_hash": "7cd20a828612670d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 78.077,
-     "e_coh": 5.5601,
+     "bde_min": 78.154,
+     "e_coh": 5.5603,
      "cut_bdes": [
-      78.077
+      78.154
      ]
     }
    },
@@ -1395,11 +1395,11 @@
    "geom_hash": "b1e331559b1d7cab",
    "models": {
     "MACE-OMol": {
-     "bde_min": 38.374,
-     "e_coh": 4.4329,
+     "bde_min": 38.33,
+     "e_coh": 4.4344,
      "cut_bdes": [
-      76.473,
-      38.374
+      76.832,
+      38.33
      ]
     },
     "MACE-MP-0": {
@@ -1417,10 +1417,10 @@
    "geom_hash": "87b90d1872a36133",
    "models": {
     "MACE-OMol": {
-     "bde_min": 58.147,
-     "e_coh": 4.2628,
+     "bde_min": 57.818,
+     "e_coh": 4.262,
      "cut_bdes": [
-      58.147
+      57.818
      ]
     },
     "MACE-MP-0": {
@@ -1437,10 +1437,10 @@
    "geom_hash": "51961c570dc57fa3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 106.813,
-     "e_coh": 2.3159,
+     "bde_min": 106.854,
+     "e_coh": 2.3168,
      "cut_bdes": [
-      106.813
+      106.854
      ]
     },
     "MACE-MP-0": {
@@ -1457,10 +1457,10 @@
    "geom_hash": "0dbd2cf202b3024d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 103.502,
-     "e_coh": 5.1352,
+     "bde_min": 102.642,
+     "e_coh": 5.1343,
      "cut_bdes": [
-      103.502
+      102.642
      ]
     }
    },
@@ -1470,10 +1470,10 @@
    "geom_hash": "0fa7fa17728d202f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 114.165,
-     "e_coh": 2.4753,
+     "bde_min": 114.186,
+     "e_coh": 2.4758,
      "cut_bdes": [
-      114.165
+      114.186
      ]
     },
     "MACE-MP-0": {
@@ -1490,12 +1490,12 @@
    "geom_hash": "89f111650ee1804c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.369,
-     "e_coh": 4.7276,
+     "bde_min": 62.397,
+     "e_coh": 4.7278,
      "cut_bdes": [
-      78.798,
-      62.369,
-      64.877
+      78.833,
+      62.397,
+      64.891
      ]
     }
    },
@@ -1505,11 +1505,11 @@
    "geom_hash": "92c19f24446be109",
    "models": {
     "MACE-OMol": {
-     "bde_min": 17.453,
-     "e_coh": 4.3562,
+     "bde_min": 17.604,
+     "e_coh": 4.3565,
      "cut_bdes": [
-      65.308,
-      17.453
+      65.315,
+      17.604
      ]
     },
     "MACE-MP-0": {
@@ -1527,11 +1527,11 @@
    "geom_hash": "90ac0df7d2241719",
    "models": {
     "MACE-OMol": {
-     "bde_min": 23.95,
-     "e_coh": 5.321,
+     "bde_min": 23.883,
+     "e_coh": 5.3212,
      "cut_bdes": [
-      117.082,
-      23.95
+      117.048,
+      23.883
      ]
     },
     "MACE-MP-0": {
@@ -1549,11 +1549,11 @@
    "geom_hash": "42ae9a4b5bf23005",
    "models": {
     "MACE-OMol": {
-     "bde_min": 110.45,
-     "e_coh": 5.2803,
+     "bde_min": 110.546,
+     "e_coh": 5.2804,
      "cut_bdes": [
-      110.45,
-      119.919
+      110.546,
+      119.885
      ]
     },
     "MACE-MP-0": {
@@ -1571,11 +1571,11 @@
    "geom_hash": "5c42d4ccc582e3ae",
    "models": {
     "MACE-OMol": {
-     "bde_min": 114.74,
-     "e_coh": 5.438,
+     "bde_min": 114.849,
+     "e_coh": 5.4382,
      "cut_bdes": [
-      116.485,
-      114.74
+      116.578,
+      114.849
      ]
     },
     "MACE-MP-0": {
@@ -1593,11 +1593,11 @@
    "geom_hash": "3669a275e2319082",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.516,
-     "e_coh": 5.3195,
+     "bde_min": 62.528,
+     "e_coh": 5.3198,
      "cut_bdes": [
-      74.586,
-      62.516
+      74.614,
+      62.528
      ]
     },
     "MACE-MP-0": {
@@ -1615,11 +1615,11 @@
    "geom_hash": "c73d2e1c03d373ee",
    "models": {
     "MACE-OMol": {
-     "bde_min": 45.035,
-     "e_coh": 6.2614,
+     "bde_min": 45.028,
+     "e_coh": 6.2615,
      "cut_bdes": [
-      151.864,
-      45.035
+      151.924,
+      45.028
      ]
     },
     "MACE-MP-0": {
@@ -1637,10 +1637,10 @@
    "geom_hash": "1913fcc10def634a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 80.126,
-     "e_coh": 5.0683,
+     "bde_min": 79.466,
+     "e_coh": 5.0674,
      "cut_bdes": [
-      80.126
+      79.466
      ]
     },
     "MACE-MP-0": {
@@ -1657,10 +1657,10 @@
    "geom_hash": "7cd9b222298e945f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 77.553,
-     "e_coh": 4.4051,
+     "bde_min": 77.457,
+     "e_coh": 4.4044,
      "cut_bdes": [
-      77.553
+      77.457
      ]
     },
     "MACE-MP-0": {
@@ -1677,10 +1677,10 @@
    "geom_hash": "14f45f18aec25c4d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.675,
-     "e_coh": 4.7678,
+     "bde_min": 90.186,
+     "e_coh": 4.7692,
      "cut_bdes": [
-      89.675
+      90.186
      ]
     }
    },
@@ -1690,11 +1690,11 @@
    "geom_hash": "d4b214fed380a233",
    "models": {
     "MACE-OMol": {
-     "bde_min": 67.785,
-     "e_coh": 4.2006,
+     "bde_min": 68.15,
+     "e_coh": 4.2021,
      "cut_bdes": [
-      67.785,
-      106.813
+      68.15,
+      107.666
      ]
     },
     "MACE-MP-0": {
@@ -1712,10 +1712,10 @@
    "geom_hash": "b0e1a0f2383a6ed0",
    "models": {
     "MACE-OMol": {
-     "bde_min": 65.567,
-     "e_coh": 1.8678,
+     "bde_min": 65.494,
+     "e_coh": 1.868,
      "cut_bdes": [
-      65.567
+      65.494
      ]
     },
     "MACE-MP-0": {
@@ -1732,10 +1732,10 @@
    "geom_hash": "d7051df6eaf07545",
    "models": {
     "MACE-OMol": {
-     "bde_min": 84.653,
-     "e_coh": 4.823,
+     "bde_min": 82.581,
+     "e_coh": 4.8221,
      "cut_bdes": [
-      84.653
+      82.581
      ]
     }
    },
@@ -1745,11 +1745,11 @@
    "geom_hash": "dc103db20a19e10b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 56.289,
-     "e_coh": 4.1134,
+     "bde_min": 56.404,
+     "e_coh": 4.1137,
      "cut_bdes": [
-      56.289,
-      60.759
+      56.404,
+      60.758
      ]
     },
     "MACE-MP-0": {
@@ -1767,11 +1767,11 @@
    "geom_hash": "b9f9d80f041a1a95",
    "models": {
     "MACE-OMol": {
-     "bde_min": 15.674,
-     "e_coh": 4.4564,
+     "bde_min": 15.666,
+     "e_coh": 4.4567,
      "cut_bdes": [
-      63.934,
-      15.674
+      63.947,
+      15.666
      ]
     },
     "MACE-MP-0": {
@@ -1789,11 +1789,11 @@
    "geom_hash": "80efdb691498d9d1",
    "models": {
     "MACE-OMol": {
-     "bde_min": 13.433,
-     "e_coh": 4.4674,
+     "bde_min": 13.516,
+     "e_coh": 4.4677,
      "cut_bdes": [
-      65.376,
-      13.433
+      65.386,
+      13.516
      ]
     },
     "MACE-MP-0": {
@@ -1811,11 +1811,11 @@
    "geom_hash": "62fa7833803509fe",
    "models": {
     "MACE-OMol": {
-     "bde_min": 122.723,
-     "e_coh": 5.6064,
+     "bde_min": 122.753,
+     "e_coh": 5.6065,
      "cut_bdes": [
-      132.97,
-      122.723
+      133.058,
+      122.753
      ]
     },
     "MACE-MP-0": {
@@ -1833,11 +1833,11 @@
    "geom_hash": "a67fbb55255a7b03",
    "models": {
     "MACE-OMol": {
-     "bde_min": 123.759,
-     "e_coh": 5.7121,
+     "bde_min": 123.793,
+     "e_coh": 5.7123,
      "cut_bdes": [
-      132.193,
-      123.759
+      132.269,
+      123.793
      ]
     },
     "MACE-MP-0": {
@@ -1855,10 +1855,10 @@
    "geom_hash": "a1a72831ec462198",
    "models": {
     "MACE-OMol": {
-     "bde_min": 108.231,
-     "e_coh": 5.1002,
+     "bde_min": 108.36,
+     "e_coh": 5.1004,
      "cut_bdes": [
-      108.231
+      108.36
      ]
     }
    },
@@ -1868,11 +1868,11 @@
    "geom_hash": "997f53cc17a2b616",
    "models": {
     "MACE-OMol": {
-     "bde_min": 38.954,
-     "e_coh": 5.0534,
+     "bde_min": 37.894,
+     "e_coh": 5.0525,
      "cut_bdes": [
-      88.301,
-      38.954
+      86.471,
+      37.894
      ]
     }
    },
@@ -1882,10 +1882,10 @@
    "geom_hash": "d9e690fd2d462176",
    "models": {
     "MACE-OMol": {
-     "bde_min": 105.574,
-     "e_coh": 5.1626,
+     "bde_min": 104.687,
+     "e_coh": 5.1617,
      "cut_bdes": [
-      105.574
+      104.687
      ]
     }
    },
@@ -1895,12 +1895,12 @@
    "geom_hash": "2584a9af1415ad21",
    "models": {
     "MACE-OMol": {
-     "bde_min": 54.009,
-     "e_coh": 5.8161,
+     "bde_min": 54.037,
+     "e_coh": 5.8163,
      "cut_bdes": [
-      115.753,
-      54.009,
-      57.803
+      115.798,
+      54.037,
+      57.778
      ]
     },
     "MACE-MP-0": {
@@ -1919,10 +1919,10 @@
    "geom_hash": "2b28447cc98ee324",
    "models": {
     "MACE-OMol": {
-     "bde_min": 135.132,
-     "e_coh": 5.819,
+     "bde_min": 135.213,
+     "e_coh": 5.8192,
      "cut_bdes": [
-      135.132
+      135.213
      ]
     },
     "MACE-MP-0": {
@@ -1939,11 +1939,11 @@
    "geom_hash": "69294279c8dd926d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 69.362,
-     "e_coh": 4.5436,
+     "bde_min": 69.905,
+     "e_coh": 4.5451,
      "cut_bdes": [
-      82.739,
-      69.362
+      82.861,
+      69.905
      ]
     },
     "MACE-MP-0": {
@@ -1961,11 +1961,11 @@
    "geom_hash": "3e25211f76b5870b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 35.311,
-     "e_coh": 4.0997,
+     "bde_min": 35.339,
+     "e_coh": 4.1017,
      "cut_bdes": [
-      78.212,
-      35.311
+      78.605,
+      35.339
      ]
     },
     "MACE-MP-0": {
@@ -1983,10 +1983,10 @@
    "geom_hash": "d829340b0d40ea5e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 61.39,
-     "e_coh": 3.9363,
+     "bde_min": 61.191,
+     "e_coh": 3.9356,
      "cut_bdes": [
-      61.39
+      61.191
      ]
     },
     "MACE-MP-0": {
@@ -2003,10 +2003,10 @@
    "geom_hash": "7bc949a380f43c32",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.087,
-     "e_coh": 4.7632,
+     "bde_min": 94.87,
+     "e_coh": 4.765,
      "cut_bdes": [
-      93.087
+      94.87
      ]
     },
     "MACE-MP-0": {
@@ -2023,10 +2023,10 @@
    "geom_hash": "6e2a6da28ce42eb6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 115.933,
-     "e_coh": 5.1434,
+     "bde_min": 116.828,
+     "e_coh": 5.1448,
      "cut_bdes": [
-      115.933
+      116.828
      ]
     }
    },
@@ -2036,10 +2036,10 @@
    "geom_hash": "d5ff88c3521faa29",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.593,
-     "e_coh": 2.0293,
+     "bde_min": 93.467,
+     "e_coh": 2.0266,
      "cut_bdes": [
-      93.593
+      93.467
      ]
     },
     "MACE-MP-0": {
@@ -2056,10 +2056,10 @@
    "geom_hash": "c1a6940805b816c6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.054,
-     "e_coh": 2.3252,
+     "bde_min": 82.784,
+     "e_coh": 2.32,
      "cut_bdes": [
-      83.054
+      82.784
      ]
     },
     "MACE-MP-0": {
@@ -2076,11 +2076,11 @@
    "geom_hash": "e86d8658b7dfa952",
    "models": {
     "MACE-OMol": {
-     "bde_min": 68.596,
-     "e_coh": 4.2516,
+     "bde_min": 68.437,
+     "e_coh": 4.2506,
      "cut_bdes": [
-      68.596,
-      73.978
+      68.437,
+      73.83
      ]
     },
     "MACE-MP-0": {
@@ -2098,10 +2098,10 @@
    "geom_hash": "ecc0866b52f9d05b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 78.088,
-     "e_coh": 1.6931,
+     "bde_min": 78.138,
+     "e_coh": 1.6942,
      "cut_bdes": [
-      78.088
+      78.138
      ]
     },
     "MACE-MP-0": {
@@ -2118,11 +2118,11 @@
    "geom_hash": "8e7c9e9a3812d2ea",
    "models": {
     "MACE-OMol": {
-     "bde_min": 73.705,
-     "e_coh": 4.5269,
+     "bde_min": 75.839,
+     "e_coh": 4.5284,
      "cut_bdes": [
-      95.102,
-      73.705
+      96.524,
+      75.839
      ]
     }
    },
@@ -2132,11 +2132,11 @@
    "geom_hash": "03de470b86a2fc0f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 75.149,
-     "e_coh": 4.455,
+     "bde_min": 74.978,
+     "e_coh": 4.4542,
      "cut_bdes": [
-      75.149,
-      97.681
+      74.978,
+      97.512
      ]
     },
     "MACE-MP-0": {
@@ -2154,11 +2154,11 @@
    "geom_hash": "30b331315846c73e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 76.501,
-     "e_coh": 4.017,
+     "bde_min": 76.269,
+     "e_coh": 4.0159,
      "cut_bdes": [
-      76.501,
-      95.874
+      76.269,
+      95.793
      ]
     },
     "MACE-MP-0": {
@@ -2176,11 +2176,11 @@
    "geom_hash": "e3e04a6f3055f914",
    "models": {
     "MACE-OMol": {
-     "bde_min": 15.359,
-     "e_coh": 4.4741,
+     "bde_min": 17.053,
+     "e_coh": 4.4758,
      "cut_bdes": [
-      75.69,
-      15.359
+      77.428,
+      17.053
      ]
     },
     "MACE-MP-0": {
@@ -2198,11 +2198,11 @@
    "geom_hash": "7ed47e7940791c2f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 15.359,
-     "e_coh": 4.4741,
+     "bde_min": 17.052,
+     "e_coh": 4.4758,
      "cut_bdes": [
-      75.69,
-      15.359
+      77.427,
+      17.052
      ]
     },
     "MACE-MP-0": {
@@ -2220,11 +2220,11 @@
    "geom_hash": "198c64727c748f1b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 63.529,
-     "e_coh": 4.1837,
+     "bde_min": 63.559,
+     "e_coh": 4.184,
      "cut_bdes": [
-      63.529,
-      65.021
+      63.559,
+      65.152
      ]
     },
     "MACE-MP-0": {
@@ -2242,11 +2242,11 @@
    "geom_hash": "c2d754e456490e6a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.403,
-     "e_coh": 4.7474,
+     "bde_min": 83.474,
+     "e_coh": 4.7476,
      "cut_bdes": [
-      89.855,
-      83.403
+      89.805,
+      83.474
      ]
     }
    },
@@ -2256,10 +2256,10 @@
    "geom_hash": "7bc933d27bcfa0d3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 107.421,
-     "e_coh": 4.7559,
+     "bde_min": 105.494,
+     "e_coh": 4.7549,
      "cut_bdes": [
-      107.421
+      105.494
      ]
     }
    },
@@ -2270,10 +2270,10 @@
    "models": {
     "MACE-OMol": {
      "bde_min": 62.358,
-     "e_coh": 3.8248,
+     "e_coh": 3.825,
      "cut_bdes": [
       62.358,
-      98.514
+      98.558
      ]
     },
     "MACE-MP-0": {
@@ -2291,11 +2291,11 @@
    "geom_hash": "3a6eb66cefbab6e5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 65.103,
-     "e_coh": 4.5043,
+     "bde_min": 65.147,
+     "e_coh": 4.5046,
      "cut_bdes": [
-      80.059,
-      65.103
+      80.154,
+      65.147
      ]
     }
    },
@@ -2305,11 +2305,11 @@
    "geom_hash": "b7c1f4ef76d12a7c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 64.157,
-     "e_coh": 4.6511,
+     "bde_min": 64.203,
+     "e_coh": 4.6514,
      "cut_bdes": [
-      97.219,
-      64.157
+      97.277,
+      64.203
      ]
     }
    },
@@ -2319,12 +2319,12 @@
    "geom_hash": "d6b7a720b008fdc7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.544,
-     "e_coh": 4.4624,
+     "bde_min": 91.577,
+     "e_coh": 4.4627,
      "cut_bdes": [
-      91.544,
-      118.861,
-      98.784
+      91.577,
+      118.875,
+      98.759
      ]
     },
     "MACE-MP-0": {
@@ -2343,11 +2343,11 @@
    "geom_hash": "3e0d47d989f1a697",
    "models": {
     "MACE-OMol": {
-     "bde_min": 109.774,
-     "e_coh": 5.3231,
+     "bde_min": 109.885,
+     "e_coh": 5.3233,
      "cut_bdes": [
-      109.774,
-      119.469
+      109.885,
+      119.492
      ]
     },
     "MACE-MP-0": {
@@ -2365,11 +2365,11 @@
    "geom_hash": "0bd5b1af36ccb7ea",
    "models": {
     "MACE-OMol": {
-     "bde_min": 131.607,
-     "e_coh": 5.52,
+     "bde_min": 131.676,
+     "e_coh": 5.5202,
      "cut_bdes": [
-      132.981,
-      131.607
+      133.057,
+      131.676
      ]
     },
     "MACE-MP-0": {
@@ -2387,11 +2387,11 @@
    "geom_hash": "aa63f5f645b237ed",
    "models": {
     "MACE-OMol": {
-     "bde_min": 116.744,
-     "e_coh": 5.2662,
+     "bde_min": 116.868,
+     "e_coh": 5.2664,
      "cut_bdes": [
-      122.295,
-      116.744
+      122.415,
+      116.868
      ]
     }
    },
@@ -2401,10 +2401,10 @@
    "geom_hash": "fa622ad6c2fcc49d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 58.062,
-     "e_coh": 4.4351,
+     "bde_min": 58.095,
+     "e_coh": 4.4354,
      "cut_bdes": [
-      58.062
+      58.095
      ]
     },
     "MACE-MP-0": {
@@ -2421,10 +2421,10 @@
    "geom_hash": "11fe71b5cc3070ab",
    "models": {
     "MACE-OMol": {
-     "bde_min": 73.171,
-     "e_coh": 4.4679,
+     "bde_min": 73.15,
+     "e_coh": 4.4678,
      "cut_bdes": [
-      73.171
+      73.15
      ]
     },
     "MACE-MP-0": {
@@ -2441,10 +2441,10 @@
    "geom_hash": "573705a24d1cac7c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 17.346,
-     "e_coh": 4.2591,
+     "bde_min": 17.226,
+     "e_coh": 4.2581,
      "cut_bdes": [
-      17.346
+      17.226
      ]
     },
     "MACE-MP-0": {
@@ -2461,10 +2461,10 @@
    "geom_hash": "191aa175d1728cb7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 75.335,
-     "e_coh": 4.6526,
+     "bde_min": 75.559,
+     "e_coh": 4.6529,
      "cut_bdes": [
-      75.335
+      75.559
      ]
     },
     "MACE-MP-0": {
@@ -2481,10 +2481,10 @@
    "geom_hash": "e0be8bf78f425f9e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 58.518,
+     "bde_min": 58.504,
      "e_coh": 4.4091,
      "cut_bdes": [
-      58.518
+      58.504
      ]
     },
     "MACE-MP-0": {
@@ -2501,10 +2501,10 @@
    "geom_hash": "7939d830c34d2ec7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 58.631,
-     "e_coh": 4.539,
+     "bde_min": 57.43,
+     "e_coh": 4.538,
      "cut_bdes": [
-      58.631
+      57.43
      ]
     },
     "MACE-MP-0": {
@@ -2521,10 +2521,10 @@
    "geom_hash": "947de65a1da14cd5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 57.347,
-     "e_coh": 4.1619,
+     "bde_min": 57.345,
+     "e_coh": 4.1618,
      "cut_bdes": [
-      57.347
+      57.345
      ]
     },
     "MACE-MP-0": {
@@ -2541,10 +2541,10 @@
    "geom_hash": "4c405bcde34a9dda",
    "models": {
     "MACE-OMol": {
-     "bde_min": 63.675,
-     "e_coh": 6.094,
+     "bde_min": 62.498,
+     "e_coh": 6.0933,
      "cut_bdes": [
-      63.675
+      62.498
      ]
     },
     "MACE-MP-0": {
@@ -2561,10 +2561,10 @@
    "geom_hash": "1e24c47aee0ca120",
    "models": {
     "MACE-OMol": {
-     "bde_min": 71.287,
-     "e_coh": 6.0297,
+     "bde_min": 71.087,
+     "e_coh": 6.0291,
      "cut_bdes": [
-      71.287
+      71.087
      ]
     },
     "MACE-MP-0": {
@@ -2581,10 +2581,10 @@
    "geom_hash": "3a2862f1df973c21",
    "models": {
     "MACE-OMol": {
-     "bde_min": 84.709,
-     "e_coh": 6.122,
+     "bde_min": 84.721,
+     "e_coh": 6.1222,
      "cut_bdes": [
-      84.709
+      84.721
      ]
     },
     "MACE-MP-0": {
@@ -2601,10 +2601,10 @@
    "geom_hash": "eaa682471800baca",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.33,
-     "e_coh": 6.1724,
+     "bde_min": 91.42,
+     "e_coh": 6.1726,
      "cut_bdes": [
-      91.33
+      91.42
      ]
     },
     "MACE-MP-0": {
@@ -2621,10 +2621,10 @@
    "geom_hash": "2f6b261fb68b16d5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.459,
-     "e_coh": 6.1068,
+     "bde_min": 61.802,
+     "e_coh": 6.1064,
      "cut_bdes": [
-      62.459
+      61.802
      ]
     },
     "MACE-MP-0": {
@@ -2641,10 +2641,10 @@
    "geom_hash": "2ba49e5076be3702",
    "models": {
     "MACE-OMol": {
-     "bde_min": 70.386,
-     "e_coh": 5.964,
+     "bde_min": 70.22,
+     "e_coh": 5.9633,
      "cut_bdes": [
-      70.386
+      70.22
      ]
     },
     "MACE-MP-0": {
@@ -2661,10 +2661,10 @@
    "geom_hash": "e1c55b77ebc28c63",
    "models": {
     "MACE-OMol": {
-     "bde_min": 102.72,
+     "bde_min": 102.713,
      "e_coh": 5.6074,
      "cut_bdes": [
-      102.72
+      102.713
      ]
     },
     "MACE-MP-0": {
@@ -2681,10 +2681,10 @@
    "geom_hash": "ef327db1b9f75688",
    "models": {
     "MACE-OMol": {
-     "bde_min": 127.7,
+     "bde_min": 127.711,
      "e_coh": 6.1499,
      "cut_bdes": [
-      127.7
+      127.711
      ]
     },
     "MACE-MP-0": {
@@ -2701,10 +2701,10 @@
    "geom_hash": "21527ca0f4c176b8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 131.923,
-     "e_coh": 6.4003,
+     "bde_min": 131.936,
+     "e_coh": 6.4004,
      "cut_bdes": [
-      131.923
+      131.936
      ]
     },
     "MACE-MP-0": {
@@ -2721,10 +2721,10 @@
    "geom_hash": "3dc653fb51a74d4a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 139.906,
-     "e_coh": 5.6541,
+     "bde_min": 139.903,
+     "e_coh": 5.6542,
      "cut_bdes": [
-      139.906
+      139.903
      ]
     },
     "MACE-MP-0": {
@@ -2741,10 +2741,10 @@
    "geom_hash": "b1c309b8adddccaa",
    "models": {
     "MACE-OMol": {
-     "bde_min": 132.519,
-     "e_coh": 5.3903,
+     "bde_min": 132.538,
+     "e_coh": 5.3904,
      "cut_bdes": [
-      132.519
+      132.538
      ]
     },
     "MACE-MP-0": {
@@ -2761,10 +2761,10 @@
    "geom_hash": "417722b89cdc8979",
    "models": {
     "MACE-OMol": {
-     "bde_min": 112.004,
-     "e_coh": 5.9547,
+     "bde_min": 112.016,
+     "e_coh": 5.9549,
      "cut_bdes": [
-      112.004
+      112.016
      ]
     },
     "MACE-MP-0": {
@@ -2781,10 +2781,10 @@
    "geom_hash": "18cd473c5a03f269",
    "models": {
     "MACE-OMol": {
-     "bde_min": 88.65,
-     "e_coh": 5.2773,
+     "bde_min": 88.646,
+     "e_coh": 5.2774,
      "cut_bdes": [
-      88.65
+      88.646
      ]
     },
     "MACE-MP-0": {
@@ -2801,11 +2801,11 @@
    "geom_hash": "49a25e78aec411ab",
    "models": {
     "MACE-OMol": {
-     "bde_min": 59.295,
-     "e_coh": 4.9558,
+     "bde_min": 59.245,
+     "e_coh": 4.956,
      "cut_bdes": [
-      78.01,
-      59.295
+      78.12,
+      59.245
      ]
     },
     "MACE-MP-0": {
@@ -2823,11 +2823,11 @@
    "geom_hash": "4a2eb5b187f24f6f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.792,
-     "e_coh": 5.6633,
+     "bde_min": 91.8,
+     "e_coh": 5.6634,
      "cut_bdes": [
-      91.792,
-      120.679
+      91.8,
+      120.674
      ]
     },
     "MACE-MP-0": {
@@ -2845,12 +2845,12 @@
    "geom_hash": "27bc671a20588e87",
    "models": {
     "MACE-OMol": {
-     "bde_min": 97.095,
+     "bde_min": 97.09,
      "e_coh": 5.4376,
      "cut_bdes": [
-      97.095,
-      237.809,
-      112.443
+      97.09,
+      237.821,
+      112.452
      ]
     },
     "MACE-MP-0": {
@@ -2869,11 +2869,11 @@
    "geom_hash": "a20170d93c08ea19",
    "models": {
     "MACE-OMol": {
-     "bde_min": 113.31,
+     "bde_min": 113.308,
      "e_coh": 5.7586,
      "cut_bdes": [
-      240.866,
-      113.31
+      240.864,
+      113.308
      ]
     },
     "MACE-MP-0": {
@@ -2891,12 +2891,12 @@
    "geom_hash": "75dfbce5c20af62e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 109.369,
-     "e_coh": 6.2323,
+     "bde_min": 109.432,
+     "e_coh": 6.2324,
      "cut_bdes": [
-      236.345,
-      114.413,
-      109.369
+      236.373,
+      114.441,
+      109.432
      ]
     },
     "MACE-MP-0": {
@@ -2915,12 +2915,12 @@
    "geom_hash": "7a009ae41b2fa071",
    "models": {
     "MACE-OMol": {
-     "bde_min": 88.053,
+     "bde_min": 88.028,
      "e_coh": 6.551,
      "cut_bdes": [
-      237.359,
-      116.598,
-      88.053
+      237.337,
+      116.586,
+      88.028
      ]
     },
     "MACE-MP-0": {
@@ -2939,11 +2939,11 @@
    "geom_hash": "b3bd707c54423093",
    "models": {
     "MACE-OMol": {
-     "bde_min": 80.667,
-     "e_coh": 5.1013,
+     "bde_min": 80.67,
+     "e_coh": 5.1015,
      "cut_bdes": [
-      80.667,
-      93.312
+      80.67,
+      93.418
      ]
     },
     "MACE-MP-0": {
@@ -2961,11 +2961,11 @@
    "geom_hash": "3f4b11ad8d2663fc",
    "models": {
     "MACE-OMol": {
-     "bde_min": 90.784,
-     "e_coh": 4.6514,
+     "bde_min": 90.827,
+     "e_coh": 4.6517,
      "cut_bdes": [
-      91.84,
-      90.784
+      91.835,
+      90.827
      ]
     },
     "MACE-MP-0": {
@@ -2983,11 +2983,11 @@
    "geom_hash": "56634e3fd3973964",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.933,
-     "e_coh": 4.5718,
+     "bde_min": 91.931,
+     "e_coh": 4.5717,
      "cut_bdes": [
-      92.546,
-      91.933
+      92.538,
+      91.931
      ]
     },
     "MACE-MP-0": {
@@ -3005,11 +3005,11 @@
    "geom_hash": "89f41db47aef58ff",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.448,
-     "e_coh": 4.6207,
+     "bde_min": 91.648,
+     "e_coh": 4.621,
      "cut_bdes": [
-      92.422,
-      91.448
+      92.619,
+      91.648
      ]
     },
     "MACE-MP-0": {
@@ -3027,11 +3027,11 @@
    "geom_hash": "f2199a482e772a88",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.201,
-     "e_coh": 4.6737,
+     "bde_min": 91.242,
+     "e_coh": 4.674,
      "cut_bdes": [
-      91.994,
-      91.201
+      92.004,
+      91.242
      ]
     },
     "MACE-MP-0": {
@@ -3049,10 +3049,10 @@
    "geom_hash": "6d45003938196988",
    "models": {
     "MACE-OMol": {
-     "bde_min": 85.531,
+     "bde_min": 85.532,
      "e_coh": 4.7707,
      "cut_bdes": [
-      85.531
+      85.532
      ]
     },
     "MACE-MP-0": {
@@ -3069,10 +3069,10 @@
    "geom_hash": "3ca3fa5b7b074c59",
    "models": {
     "MACE-OMol": {
-     "bde_min": 90.103,
-     "e_coh": 5.1282,
+     "bde_min": 90.101,
+     "e_coh": 5.1284,
      "cut_bdes": [
-      90.103
+      90.101
      ]
     },
     "MACE-MP-0": {
@@ -3089,11 +3089,11 @@
    "geom_hash": "ddcf6677fbb931bb",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.144,
-     "e_coh": 4.6191,
+     "bde_min": 83.338,
+     "e_coh": 4.6194,
      "cut_bdes": [
-      83.336,
-      83.144
+      83.534,
+      83.338
      ]
     },
     "MACE-MP-0": {
@@ -3111,10 +3111,10 @@
    "geom_hash": "2286f76de386610b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 16.935,
-     "e_coh": 4.7926,
+     "bde_min": 16.929,
+     "e_coh": 4.7928,
      "cut_bdes": [
-      16.935
+      16.929
      ]
     },
     "MACE-MP-0": {
@@ -3131,11 +3131,11 @@
    "geom_hash": "9555e400bfcd51a7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 69.902,
-     "e_coh": 3.3121,
+     "bde_min": 69.74,
+     "e_coh": 3.3117,
      "cut_bdes": [
-      101.453,
-      69.902
+      101.319,
+      69.74
      ]
     },
     "MACE-MP-0": {
@@ -3153,10 +3153,10 @@
    "geom_hash": "6f9f77e4609843f0",
    "models": {
     "MACE-OMol": {
-     "bde_min": 76.748,
-     "e_coh": 5.5122,
+     "bde_min": 76.805,
+     "e_coh": 5.5124,
      "cut_bdes": [
-      76.748
+      76.805
      ]
     },
     "MACE-MP-0": {
@@ -3173,10 +3173,10 @@
    "geom_hash": "3bf1c0478d643f95",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.358,
-     "e_coh": 4.4708,
+     "bde_min": 62.359,
+     "e_coh": 4.4711,
      "cut_bdes": [
-      62.358
+      62.359
      ]
     },
     "MACE-MP-0": {
@@ -3193,11 +3193,11 @@
    "geom_hash": "0a738ec6d72f9f3a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 70.623,
-     "e_coh": 3.4699,
+     "bde_min": 70.746,
+     "e_coh": 3.4709,
      "cut_bdes": [
-      102.579,
-      70.623
+      102.747,
+      70.746
      ]
     },
     "MACE-MP-0": {
@@ -3215,10 +3215,10 @@
    "geom_hash": "84d7c4639e6a5d0e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 66.232,
-     "e_coh": 5.3992,
+     "bde_min": 66.08,
+     "e_coh": 5.3986,
      "cut_bdes": [
-      66.232
+      66.08
      ]
     },
     "MACE-MP-0": {
@@ -3235,11 +3235,11 @@
    "geom_hash": "275a2531fb078571",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.814,
-     "e_coh": 5.7802,
+     "bde_min": 91.842,
+     "e_coh": 5.7804,
      "cut_bdes": [
-      209.389,
-      91.814
+      209.394,
+      91.842
      ]
     },
     "MACE-MP-0": {
@@ -3257,10 +3257,10 @@
    "geom_hash": "045a615b9b22d192",
    "models": {
     "MACE-OMol": {
-     "bde_min": 55.287,
-     "e_coh": 3.2773,
+     "bde_min": 55.404,
+     "e_coh": 3.278,
      "cut_bdes": [
-      55.287
+      55.404
      ]
     }
    },
@@ -3270,10 +3270,10 @@
    "geom_hash": "bcea9889640b27e7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 30.976,
-     "e_coh": 8.1714,
+     "bde_min": 30.969,
+     "e_coh": 8.1713,
      "cut_bdes": [
-      30.976
+      30.969
      ]
     },
     "MACE-MP-0": {
@@ -3290,11 +3290,11 @@
    "geom_hash": "9364753dcd3071bd",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.752,
-     "e_coh": 5.2895,
+     "bde_min": 82.057,
+     "e_coh": 5.2886,
      "cut_bdes": [
-      83.752,
-      189.076
+      82.057,
+      189.209
      ]
     }
    },
@@ -3304,10 +3304,10 @@
    "geom_hash": "42c0d8ddef3e5209",
    "models": {
     "MACE-OMol": {
-     "bde_min": 74.023,
-     "e_coh": 3.7439,
+     "bde_min": 74.072,
+     "e_coh": 3.7446,
      "cut_bdes": [
-      74.023
+      74.072
      ]
     }
    },
@@ -3317,10 +3317,10 @@
    "geom_hash": "b21c3f50aea5e341",
    "models": {
     "MACE-OMol": {
-     "bde_min": 34.163,
+     "bde_min": 34.142,
      "e_coh": 8.3035,
      "cut_bdes": [
-      34.163
+      34.142
      ]
     },
     "MACE-MP-0": {
@@ -3337,10 +3337,10 @@
    "geom_hash": "037afdb1d6c19493",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.569,
-     "e_coh": 4.9801,
+     "bde_min": 92.6,
+     "e_coh": 4.9804,
      "cut_bdes": [
-      92.569
+      92.6
      ]
     },
     "MACE-MP-0": {
@@ -3357,11 +3357,11 @@
    "geom_hash": "fc984c7af24317a3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.443,
-     "e_coh": 4.7273,
+     "bde_min": 91.514,
+     "e_coh": 4.7275,
      "cut_bdes": [
-      91.443,
-      153.035
+      91.514,
+      153.11
      ]
     },
     "MACE-MP-0": {
@@ -3379,10 +3379,10 @@
    "geom_hash": "afb0a3ee158958d8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 66.727,
-     "e_coh": 3.6284,
+     "bde_min": 66.789,
+     "e_coh": 3.6295,
      "cut_bdes": [
-      66.727
+      66.789
      ]
     }
    },
@@ -3392,10 +3392,10 @@
    "geom_hash": "9fe4956f9e016c2c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 78.539,
-     "e_coh": 4.6496,
+     "bde_min": 78.591,
+     "e_coh": 4.6499,
      "cut_bdes": [
-      78.539
+      78.591
      ]
     },
     "MACE-MP-0": {
@@ -3412,10 +3412,10 @@
    "geom_hash": "3b87ef3daf004b24",
    "models": {
     "MACE-OMol": {
-     "bde_min": 84.203,
-     "e_coh": 4.1675,
+     "bde_min": 84.17,
+     "e_coh": 4.1677,
      "cut_bdes": [
-      84.203
+      84.17
      ]
     }
    },
@@ -3425,11 +3425,11 @@
    "geom_hash": "8a60c6d79869967f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.385,
-     "e_coh": 5.085,
+     "bde_min": 93.414,
+     "e_coh": 5.0852,
      "cut_bdes": [
-      105.326,
-      93.385
+      105.374,
+      93.414
      ]
     },
     "MACE-MP-0": {
@@ -3447,11 +3447,11 @@
    "geom_hash": "bf7b2533f518ae21",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.597,
-     "e_coh": 5.066,
+     "bde_min": 92.628,
+     "e_coh": 5.0662,
      "cut_bdes": [
-      99.663,
-      92.597
+      99.734,
+      92.628
      ]
     },
     "MACE-MP-0": {
@@ -3469,10 +3469,10 @@
    "geom_hash": "98db8a61b8cffdde",
    "models": {
     "MACE-OMol": {
-     "bde_min": 117.082,
-     "e_coh": 5.2378,
+     "bde_min": 117.205,
+     "e_coh": 5.2388,
      "cut_bdes": [
-      117.082
+      117.205
      ]
     },
     "MACE-MP-0": {
@@ -3489,10 +3489,10 @@
    "geom_hash": "dbc2efcc4ddf5e04",
    "models": {
     "MACE-OMol": {
-     "bde_min": 82.311,
-     "e_coh": 3.7211,
+     "bde_min": 82.209,
+     "e_coh": 3.7202,
      "cut_bdes": [
-      82.311
+      82.209
      ]
     },
     "MACE-MP-0": {
@@ -3509,11 +3509,11 @@
    "geom_hash": "50f66fcc4e10998e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 42.36,
-     "e_coh": 6.2053,
+     "bde_min": 42.338,
+     "e_coh": 6.2051,
      "cut_bdes": [
-      81.928,
-      42.36
+      81.725,
+      42.338
      ]
     },
     "MACE-MP-0": {
@@ -3531,10 +3531,10 @@
    "geom_hash": "070328089ca3b00a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.876,
-     "e_coh": 4.8545,
+     "bde_min": 62.052,
+     "e_coh": 4.8536,
      "cut_bdes": [
-      62.876
+      62.052
      ]
     }
    },
@@ -3544,10 +3544,10 @@
    "geom_hash": "b314b585a98f41a3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 110.799,
-     "e_coh": 4.7927,
+     "bde_min": 110.211,
+     "e_coh": 4.7919,
      "cut_bdes": [
-      110.799
+      110.211
      ]
     }
    },
@@ -3557,10 +3557,10 @@
    "geom_hash": "09cbe83aace870c4",
    "models": {
     "MACE-OMol": {
-     "bde_min": 90.26,
-     "e_coh": 4.8405,
+     "bde_min": 89.632,
+     "e_coh": 4.8396,
      "cut_bdes": [
-      90.26
+      89.632
      ]
     }
    },
@@ -3570,10 +3570,10 @@
    "geom_hash": "9df477ffbc4be701",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.607,
-     "e_coh": 4.7088,
+     "bde_min": 89.139,
+     "e_coh": 4.7079,
      "cut_bdes": [
-      89.607
+      89.139
      ]
     }
    },
@@ -3583,13 +3583,13 @@
    "geom_hash": "520e0123dc21ca4b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 35.807,
-     "e_coh": 5.0958,
+     "bde_min": 36.34,
+     "e_coh": 5.0965,
      "cut_bdes": [
-      122.779,
-      94.246,
-      104.493,
-      35.807
+      123.896,
+      94.52,
+      104.765,
+      36.34
      ]
     }
    },
@@ -3599,11 +3599,11 @@
    "geom_hash": "dde3b7bcf6f29fba",
    "models": {
     "MACE-OMol": {
-     "bde_min": 55.976,
-     "e_coh": 4.935,
+     "bde_min": 55.994,
+     "e_coh": 4.9352,
      "cut_bdes": [
-      83.73,
-      55.976
+      83.915,
+      55.994
      ]
     },
     "MACE-MP-0": {
@@ -3621,10 +3621,10 @@
    "geom_hash": "7a7e40dd40a64310",
    "models": {
     "MACE-OMol": {
-     "bde_min": 118.951,
-     "e_coh": 4.8844,
+     "bde_min": 116.641,
+     "e_coh": 4.8835,
      "cut_bdes": [
-      118.951
+      116.641
      ]
     }
    },
@@ -3634,11 +3634,11 @@
    "geom_hash": "846811318e9d1365",
    "models": {
     "MACE-OMol": {
-     "bde_min": 99.347,
-     "e_coh": 5.6038,
+     "bde_min": 99.449,
+     "e_coh": 5.604,
      "cut_bdes": [
-      99.347,
-      99.347
+      99.449,
+      99.449
      ]
     },
     "MACE-MP-0": {
@@ -3656,10 +3656,10 @@
    "geom_hash": "9992905da17b131a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 66.879,
-     "e_coh": 4.3234,
+     "bde_min": 66.668,
+     "e_coh": 4.3222,
      "cut_bdes": [
-      66.879
+      66.668
      ]
     },
     "MACE-MP-0": {
@@ -3676,10 +3676,10 @@
    "geom_hash": "538d8001cb3d560c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 79.507,
-     "e_coh": 4.5095,
+     "bde_min": 79.909,
+     "e_coh": 4.5113,
      "cut_bdes": [
-      79.507
+      79.909
      ]
     },
     "MACE-MP-0": {
@@ -3696,10 +3696,10 @@
    "geom_hash": "d603a8570c296ec3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 59.059,
-     "e_coh": 4.5168,
+     "bde_min": 59.117,
+     "e_coh": 4.517,
      "cut_bdes": [
-      59.059
+      59.117
      ]
     },
     "MACE-MP-0": {
@@ -3716,10 +3716,10 @@
    "geom_hash": "c5d7d77ffb31cc03",
    "models": {
     "MACE-OMol": {
-     "bde_min": 79.192,
-     "e_coh": 4.5881,
+     "bde_min": 79.318,
+     "e_coh": 4.5884,
      "cut_bdes": [
-      79.192
+      79.318
      ]
     },
     "MACE-MP-0": {
@@ -3736,11 +3736,11 @@
    "geom_hash": "42b2152107f05c37",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.921,
-     "e_coh": 4.5367,
+     "bde_min": 91.96,
+     "e_coh": 4.537,
      "cut_bdes": [
-      98.537,
-      91.921
+      98.679,
+      91.96
      ]
     },
     "MACE-MP-0": {
@@ -3758,11 +3758,11 @@
    "geom_hash": "794bcfc6ef1024f1",
    "models": {
     "MACE-OMol": {
-     "bde_min": 96.223,
-     "e_coh": 4.8807,
+     "bde_min": 96.243,
+     "e_coh": 4.8809,
      "cut_bdes": [
-      119.874,
-      96.223
+      119.86,
+      96.243
      ]
     },
     "MACE-MP-0": {
@@ -3780,13 +3780,13 @@
    "geom_hash": "80ae68174a0e3d21",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.538,
-     "e_coh": 4.8,
+     "bde_min": 91.431,
+     "e_coh": 4.7991,
      "cut_bdes": [
-      103.66,
-      91.538,
-      120.145,
-      94.961
+      102.871,
+      91.431,
+      119.357,
+      94.821
      ]
     },
     "MACE-MP-0": {
@@ -3806,12 +3806,12 @@
    "geom_hash": "354c159fc3b4fdb8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 84.608,
-     "e_coh": 4.4982,
+     "bde_min": 84.667,
+     "e_coh": 4.4985,
      "cut_bdes": [
-      84.608,
-      92.349,
-      116.068
+      84.667,
+      92.381,
+      116.094
      ]
     },
     "MACE-MP-0": {
@@ -3830,11 +3830,11 @@
    "geom_hash": "9b345d5c97f6393a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 92.755,
-     "e_coh": 4.6144,
+     "bde_min": 92.783,
+     "e_coh": 4.6146,
      "cut_bdes": [
-      92.755,
-      136.111
+      92.783,
+      136.084
      ]
     },
     "MACE-MP-0": {
@@ -3852,12 +3852,12 @@
    "geom_hash": "d0627d8146b88b25",
    "models": {
     "MACE-OMol": {
-     "bde_min": 99.82,
-     "e_coh": 5.9498,
+     "bde_min": 99.889,
+     "e_coh": 5.95,
      "cut_bdes": [
-      205.425,
-      117.493,
-      99.82
+      205.371,
+      117.489,
+      99.889
      ]
     },
     "MACE-MP-0": {
@@ -3876,12 +3876,12 @@
    "geom_hash": "b5670062df706dfb",
    "models": {
     "MACE-OMol": {
-     "bde_min": 94.128,
-     "e_coh": 5.1447,
+     "bde_min": 94.213,
+     "e_coh": 5.1451,
      "cut_bdes": [
-      94.128,
-      208.556,
-      121.772
+      94.213,
+      208.618,
+      121.814
      ]
     },
     "MACE-MP-0": {
@@ -3900,11 +3900,11 @@
    "geom_hash": "59220850bd17e6ce",
    "models": {
     "MACE-OMol": {
-     "bde_min": 86.004,
-     "e_coh": 5.6136,
+     "bde_min": 85.945,
+     "e_coh": 5.6135,
      "cut_bdes": [
-      86.004,
-      115.973
+      85.945,
+      115.934
      ]
     },
     "MACE-MP-0": {
@@ -3922,12 +3922,12 @@
    "geom_hash": "8b2456183b62a6e6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 73.911,
-     "e_coh": 6.0142,
+     "bde_min": 73.927,
+     "e_coh": 6.0144,
      "cut_bdes": [
-      93.03,
-      127.869,
-      73.911
+      93.065,
+      127.865,
+      73.927
      ]
     },
     "MACE-MP-0": {
@@ -3946,11 +3946,11 @@
    "geom_hash": "5115aab629290334",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.427,
-     "e_coh": 4.954,
+     "bde_min": 89.796,
+     "e_coh": 4.9539,
      "cut_bdes": [
-      124.756,
-      89.427
+      125.112,
+      89.796
      ]
     },
     "MACE-MP-0": {
@@ -3968,10 +3968,10 @@
    "geom_hash": "dd96c68494fbd21e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.589,
+     "bde_min": 83.568,
      "e_coh": 3.1195,
      "cut_bdes": [
-      83.589
+      83.568
      ]
     }
    },
@@ -3981,11 +3981,11 @@
    "geom_hash": "8809c87c1e7ee59a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 66.93,
-     "e_coh": 4.4174,
+     "bde_min": 67.038,
+     "e_coh": 4.4176,
      "cut_bdes": [
-      86.094,
-      66.93
+      86.284,
+      67.038
      ]
     }
    },
@@ -3995,10 +3995,10 @@
    "geom_hash": "134798a54e47caaf",
    "models": {
     "MACE-OMol": {
-     "bde_min": 27.204,
-     "e_coh": 4.4703,
+     "bde_min": 27.448,
+     "e_coh": 4.4708,
      "cut_bdes": [
-      27.204
+      27.448
      ]
     },
     "MACE-MP-0": {
@@ -4015,11 +4015,11 @@
    "geom_hash": "d20fc4681dc3b4f8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 51.436,
+     "bde_min": 51.35,
      "e_coh": 4.239,
      "cut_bdes": [
-      85.013,
-      51.436
+      85.105,
+      51.35
      ]
     }
    },
@@ -4029,10 +4029,10 @@
    "geom_hash": "b20a4bd112c85dea",
    "models": {
     "MACE-OMol": {
-     "bde_min": 22.52,
-     "e_coh": 4.3493,
+     "bde_min": 22.643,
+     "e_coh": 4.3494,
      "cut_bdes": [
-      22.52
+      22.643
      ]
     },
     "MACE-MP-0": {
@@ -4049,10 +4049,10 @@
    "geom_hash": "64c61f51af087af3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 31.798,
+     "bde_min": 31.711,
      "e_coh": 4.5902,
      "cut_bdes": [
-      31.798
+      31.711
      ]
     },
     "MACE-MP-0": {
@@ -4069,10 +4069,10 @@
    "geom_hash": "640fa63a931570ed",
    "models": {
     "MACE-OMol": {
-     "bde_min": 24.502,
-     "e_coh": 4.6379,
+     "bde_min": 24.445,
+     "e_coh": 4.6378,
      "cut_bdes": [
-      24.502
+      24.445
      ]
     },
     "MACE-MP-0": {
@@ -4089,10 +4089,10 @@
    "geom_hash": "fe630e85cee5d427",
    "models": {
     "MACE-OMol": {
-     "bde_min": 27.835,
+     "bde_min": 27.884,
      "e_coh": 4.4918,
      "cut_bdes": [
-      27.835
+      27.884
      ]
     },
     "MACE-MP-0": {
@@ -4109,11 +4109,11 @@
    "geom_hash": "06aead75d93b7dc0",
    "models": {
     "MACE-OMol": {
-     "bde_min": 52.472,
-     "e_coh": 3.7203,
+     "bde_min": 52.423,
+     "e_coh": 3.7201,
      "cut_bdes": [
-      52.472,
-      109.335
+      52.423,
+      109.261
      ]
     },
     "MACE-MP-0": {
@@ -4131,10 +4131,10 @@
    "geom_hash": "a721bd23e9bc53e6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 64.588,
-     "e_coh": 4.566,
+     "bde_min": 64.502,
+     "e_coh": 4.5656,
      "cut_bdes": [
-      64.588
+      64.502
      ]
     },
     "MACE-MP-0": {
@@ -4151,10 +4151,10 @@
    "geom_hash": "af4e23bc8efceec4",
    "models": {
     "MACE-OMol": {
-     "bde_min": 40.266,
+     "bde_min": 40.221,
      "e_coh": 4.6284,
      "cut_bdes": [
-      40.266
+      40.221
      ]
     },
     "MACE-MP-0": {
@@ -4171,10 +4171,10 @@
    "geom_hash": "af7bd6b3d2b3c7bf",
    "models": {
     "MACE-OMol": {
-     "bde_min": 98.368,
-     "e_coh": 4.7698,
+     "bde_min": 98.442,
+     "e_coh": 4.77,
      "cut_bdes": [
-      98.368
+      98.442
      ]
     },
     "MACE-MP-0": {
@@ -4191,11 +4191,11 @@
    "geom_hash": "a36972df4158ab2d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 78.618,
-     "e_coh": 4.9991,
+     "bde_min": 78.417,
+     "e_coh": 4.9983,
      "cut_bdes": [
-      78.618,
-      200.966
+      78.417,
+      200.994
      ]
     },
     "MACE-MP-0": {
@@ -4213,10 +4213,10 @@
    "geom_hash": "309d8e54f1321e8d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 85.864,
-     "e_coh": 4.5952,
+     "bde_min": 85.861,
+     "e_coh": 4.5951,
      "cut_bdes": [
-      85.864
+      85.861
      ]
     },
     "MACE-MP-0": {
@@ -4233,10 +4233,10 @@
    "geom_hash": "ec18612b3ac51c3d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 47.45,
-     "e_coh": 4.0667,
+     "bde_min": 47.535,
+     "e_coh": 4.067,
      "cut_bdes": [
-      47.45
+      47.535
      ]
     },
     "MACE-MP-0": {
@@ -4253,10 +4253,10 @@
    "geom_hash": "3f7712e2a2c08ad3",
    "models": {
     "MACE-OMol": {
-     "bde_min": 63.856,
-     "e_coh": 5.9514,
+     "bde_min": 63.923,
+     "e_coh": 5.9515,
      "cut_bdes": [
-      63.856
+      63.923
      ]
     },
     "MACE-MP-0": {
@@ -4273,10 +4273,10 @@
    "geom_hash": "a5239e1284b8cafc",
    "models": {
     "MACE-OMol": {
-     "bde_min": 72.807,
-     "e_coh": 4.0587,
+     "bde_min": 72.723,
+     "e_coh": 4.0576,
      "cut_bdes": [
-      72.807
+      72.723
      ]
     },
     "MACE-MP-0": {
@@ -4293,10 +4293,10 @@
    "geom_hash": "265d40f7406b79d9",
    "models": {
     "MACE-OMol": {
-     "bde_min": 97.54,
-     "e_coh": 4.8756,
+     "bde_min": 97.707,
+     "e_coh": 4.8769,
      "cut_bdes": [
-      97.54
+      97.707
      ]
     },
     "MACE-MP-0": {
@@ -4313,10 +4313,10 @@
    "geom_hash": "5992b1f8ba5ffee5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.392,
-     "e_coh": 3.0922,
+     "bde_min": 83.425,
+     "e_coh": 3.0906,
      "cut_bdes": [
-      83.392
+      83.425
      ]
     },
     "MACE-MP-0": {
@@ -4333,10 +4333,10 @@
    "geom_hash": "c85bf1332382fd28",
    "models": {
     "MACE-OMol": {
-     "bde_min": 66.091,
-     "e_coh": 4.5106,
+     "bde_min": 66.181,
+     "e_coh": 4.5109,
      "cut_bdes": [
-      66.091
+      66.181
      ]
     },
     "MACE-MP-0": {
@@ -4353,10 +4353,10 @@
    "geom_hash": "e1f66ac018b16b84",
    "models": {
     "MACE-OMol": {
-     "bde_min": 114.948,
-     "e_coh": 4.6252,
+     "bde_min": 115.174,
+     "e_coh": 4.6255,
      "cut_bdes": [
-      114.948
+      115.174
      ]
     },
     "MACE-MP-0": {
@@ -4373,10 +4373,10 @@
    "geom_hash": "4454fde070aef20d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 69.379,
-     "e_coh": 4.4936,
+     "bde_min": 69.427,
+     "e_coh": 4.4938,
      "cut_bdes": [
-      69.379
+      69.427
      ]
     },
     "MACE-MP-0": {
@@ -4393,10 +4393,10 @@
    "geom_hash": "2b6515fbbee2a61b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 101.853,
-     "e_coh": 4.5326,
+     "bde_min": 101.866,
+     "e_coh": 4.5325,
      "cut_bdes": [
-      101.853
+      101.866
      ]
     },
     "MACE-MP-0": {
@@ -4413,10 +4413,10 @@
    "geom_hash": "aa786d1d7bb79ae7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 114.289,
-     "e_coh": 3.4763,
+     "bde_min": 114.228,
+     "e_coh": 3.4756,
      "cut_bdes": [
-      114.289
+      114.228
      ]
     },
     "MACE-MP-0": {
@@ -4433,10 +4433,10 @@
    "geom_hash": "e99f9da8283985d7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 144.466,
-     "e_coh": 5.204,
+     "bde_min": 141.939,
+     "e_coh": 5.2031,
      "cut_bdes": [
-      144.466
+      141.939
      ]
     }
    },
@@ -4446,10 +4446,10 @@
    "geom_hash": "d8e18cb7c245b69a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 109.008,
-     "e_coh": 5.0635,
+     "bde_min": 109.103,
+     "e_coh": 5.0637,
      "cut_bdes": [
-      109.008
+      109.103
      ]
     },
     "MACE-MP-0": {
@@ -4466,11 +4466,11 @@
    "geom_hash": "2efabfebc642cb6f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 69.407,
-     "e_coh": 4.3646,
+     "bde_min": 69.424,
+     "e_coh": 4.3649,
      "cut_bdes": [
-      85.785,
-      69.407
+      85.823,
+      69.424
      ]
     },
     "MACE-MP-0": {
@@ -4488,10 +4488,10 @@
    "geom_hash": "21784e1c2b2a4378",
    "models": {
     "MACE-OMol": {
-     "bde_min": 113.929,
-     "e_coh": 4.7884,
+     "bde_min": 113.971,
+     "e_coh": 4.7891,
      "cut_bdes": [
-      113.929
+      113.971
      ]
     },
     "MACE-MP-0": {
@@ -4508,10 +4508,10 @@
    "geom_hash": "55d63a752358a4b6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 72.942,
-     "e_coh": 5.1615,
+     "bde_min": 77.034,
+     "e_coh": 5.1628,
      "cut_bdes": [
-      72.942
+      77.034
      ]
     }
    },
@@ -4521,12 +4521,12 @@
    "geom_hash": "9943cac3d1cf11a4",
    "models": {
     "MACE-OMol": {
-     "bde_min": 81.709,
-     "e_coh": 4.4361,
+     "bde_min": 81.698,
+     "e_coh": 4.4364,
      "cut_bdes": [
-      81.709,
-      119.582,
-      91.569
+      81.698,
+      119.607,
+      91.604
      ]
     },
     "MACE-MP-0": {
@@ -4545,10 +4545,10 @@
    "geom_hash": "cf7843a96b4b41e4",
    "models": {
     "MACE-OMol": {
-     "bde_min": 122.644,
-     "e_coh": 5.813,
+     "bde_min": 122.545,
+     "e_coh": 5.8123,
      "cut_bdes": [
-      122.644
+      122.545
      ]
     },
     "MACE-MP-0": {
@@ -4565,10 +4565,10 @@
    "geom_hash": "b2c30b15a9bd72c8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.661,
-     "e_coh": 4.8419,
+     "bde_min": 93.609,
+     "e_coh": 4.8421,
      "cut_bdes": [
-      93.661
+      93.609
      ]
     }
    },
@@ -4578,10 +4578,10 @@
    "geom_hash": "c5f6475d3865d9ce",
    "models": {
     "MACE-OMol": {
-     "bde_min": 136.269,
-     "e_coh": 5.1663,
+     "bde_min": 135.545,
+     "e_coh": 5.1655,
      "cut_bdes": [
-      136.269
+      135.545
      ]
     }
    },
@@ -4591,10 +4591,10 @@
    "geom_hash": "74135a6686970b90",
    "models": {
     "MACE-OMol": {
-     "bde_min": 127.419,
-     "e_coh": 5.17,
+     "bde_min": 127.375,
+     "e_coh": 5.1703,
      "cut_bdes": [
-      127.419
+      127.375
      ]
     }
    },
@@ -4604,10 +4604,10 @@
    "geom_hash": "1d3e416938d6234a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 120.837,
+     "bde_min": 120.828,
      "e_coh": 5.1802,
      "cut_bdes": [
-      120.837
+      120.828
      ]
     }
    },
@@ -4617,10 +4617,10 @@
    "geom_hash": "d237335b4540c166",
    "models": {
     "MACE-OMol": {
-     "bde_min": 148.43,
-     "e_coh": 5.2108,
+     "bde_min": 145.943,
+     "e_coh": 5.2099,
      "cut_bdes": [
-      148.43
+      145.943
      ]
     }
    },
@@ -4630,11 +4630,11 @@
    "geom_hash": "95fb51457bed359f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 40.649,
-     "e_coh": 4.9135,
+     "bde_min": 40.081,
+     "e_coh": 4.9127,
      "cut_bdes": [
-      95.575,
-      40.649
+      94.952,
+      40.081
      ]
     }
    },
@@ -4644,10 +4644,10 @@
    "geom_hash": "b76bc48eaef390b8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 70.803,
-     "e_coh": 3.1823,
+     "bde_min": 70.888,
+     "e_coh": 3.1826,
      "cut_bdes": [
-      70.803
+      70.888
      ]
     },
     "MACE-MP-0": {
@@ -4664,10 +4664,10 @@
    "geom_hash": "0e54f7dc408c8273",
    "models": {
     "MACE-OMol": {
-     "bde_min": 65.252,
-     "e_coh": 4.6924,
+     "bde_min": 65.282,
+     "e_coh": 4.6927,
      "cut_bdes": [
-      65.252
+      65.282
      ]
     },
     "MACE-MP-0": {
@@ -4684,10 +4684,10 @@
    "geom_hash": "54b022ab085a41de",
    "models": {
     "MACE-OMol": {
-     "bde_min": 110.078,
-     "e_coh": 5.6435,
+     "bde_min": 109.867,
+     "e_coh": 5.6428,
      "cut_bdes": [
-      110.078
+      109.867
      ]
     },
     "MACE-MP-0": {
@@ -4704,10 +4704,10 @@
    "geom_hash": "19a407ff0e00f4b1",
    "models": {
     "MACE-OMol": {
-     "bde_min": 99.201,
-     "e_coh": 5.59,
+     "bde_min": 98.879,
+     "e_coh": 5.5896,
      "cut_bdes": [
-      99.201
+      98.879
      ]
     }
    },
@@ -4717,10 +4717,10 @@
    "geom_hash": "513d719940d98493",
    "models": {
     "MACE-OMol": {
-     "bde_min": 65.511,
-     "e_coh": 5.6856,
+     "bde_min": 65.337,
+     "e_coh": 5.685,
      "cut_bdes": [
-      65.511
+      65.337
      ]
     },
     "MACE-MP-0": {
@@ -4737,10 +4737,10 @@
    "geom_hash": "418cf3a6f7b7a852",
    "models": {
     "MACE-OMol": {
-     "bde_min": 116.181,
-     "e_coh": 5.1874,
+     "bde_min": 120.525,
+     "e_coh": 5.1888,
      "cut_bdes": [
-      116.181
+      120.525
      ]
     }
    },
@@ -4750,10 +4750,10 @@
    "geom_hash": "cfb4b0e647554f52",
    "models": {
     "MACE-OMol": {
-     "bde_min": 76.005,
-     "e_coh": 5.4892,
+     "bde_min": 75.66,
+     "e_coh": 5.4885,
      "cut_bdes": [
-      76.005
+      75.66
      ]
     }
    },
@@ -4763,10 +4763,10 @@
    "geom_hash": "7e51017c5c039627",
    "models": {
     "MACE-OMol": {
-     "bde_min": 58.327,
-     "e_coh": 4.5157,
+     "bde_min": 58.447,
+     "e_coh": 4.516,
      "cut_bdes": [
-      58.327
+      58.447
      ]
     },
     "MACE-MP-0": {
@@ -4783,11 +4783,11 @@
    "geom_hash": "4c31177c188c140b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 68.821,
-     "e_coh": 4.5181,
+     "bde_min": 67.493,
+     "e_coh": 4.5171,
      "cut_bdes": [
-      81.922,
-      68.821
+      81.79,
+      67.493
      ]
     },
     "MACE-MP-0": {
@@ -4805,10 +4805,10 @@
    "geom_hash": "080388b35fb1278d",
    "models": {
     "MACE-OMol": {
-     "bde_min": 142.867,
-     "e_coh": 5.2119,
+     "bde_min": 146.937,
+     "e_coh": 5.2132,
      "cut_bdes": [
-      142.867
+      146.937
      ]
     }
    },
@@ -4818,11 +4818,11 @@
    "geom_hash": "02d07b52a7e3c310",
    "models": {
     "MACE-OMol": {
-     "bde_min": 84.811,
-     "e_coh": 4.4199,
+     "bde_min": 85.175,
+     "e_coh": 4.4217,
      "cut_bdes": [
-      89.385,
-      84.811
+      89.542,
+      85.175
      ]
     },
     "MACE-MP-0": {
@@ -4840,10 +4840,10 @@
    "geom_hash": "fdd99a984604ae36",
    "models": {
     "MACE-OMol": {
-     "bde_min": 80.689,
-     "e_coh": 3.4391,
+     "bde_min": 80.676,
+     "e_coh": 3.4393,
      "cut_bdes": [
-      80.689
+      80.676
      ]
     },
     "MACE-MP-0": {
@@ -4860,10 +4860,10 @@
    "geom_hash": "2ed24d843733e590",
    "models": {
     "MACE-OMol": {
-     "bde_min": 88.346,
-     "e_coh": 5.0614,
+     "bde_min": 88.344,
+     "e_coh": 5.0617,
      "cut_bdes": [
-      88.346
+      88.344
      ]
     },
     "MACE-MP-0": {
@@ -4880,10 +4880,10 @@
    "geom_hash": "f3289369178d569b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 132.457,
-     "e_coh": 5.2498,
+     "bde_min": 132.419,
+     "e_coh": 5.2492,
      "cut_bdes": [
-      132.457
+      132.419
      ]
     },
     "MACE-MP-0": {
@@ -4900,10 +4900,10 @@
    "geom_hash": "9852c8aef1be8aa7",
    "models": {
     "MACE-OMol": {
-     "bde_min": 91.567,
-     "e_coh": 5.1706,
+     "bde_min": 93.174,
+     "e_coh": 5.172,
      "cut_bdes": [
-      91.567
+      93.174
      ]
     }
    },
@@ -4913,12 +4913,12 @@
    "geom_hash": "2181685a71293558",
    "models": {
     "MACE-OMol": {
-     "bde_min": 71.974,
-     "e_coh": 4.5682,
+     "bde_min": 70.434,
+     "e_coh": 4.5672,
      "cut_bdes": [
-      99.018,
-      119.604,
-      71.974
+      98.936,
+      119.239,
+      70.434
      ]
     },
     "MACE-MP-0": {
@@ -4937,10 +4937,10 @@
    "geom_hash": "58921acc41ca961b",
    "models": {
     "MACE-OMol": {
-     "bde_min": 77.154,
-     "e_coh": 4.7362,
+     "bde_min": 77.209,
+     "e_coh": 4.7365,
      "cut_bdes": [
-      77.154
+      77.209
      ]
     },
     "MACE-MP-0": {
@@ -4957,10 +4957,10 @@
    "geom_hash": "34bbaebac8b2ed91",
    "models": {
     "MACE-OMol": {
-     "bde_min": 126.968,
-     "e_coh": 5.2071,
+     "bde_min": 131.245,
+     "e_coh": 5.2085,
      "cut_bdes": [
-      126.968
+      131.245
      ]
     }
    },
@@ -4970,10 +4970,10 @@
    "geom_hash": "d023963a3f1df364",
    "models": {
     "MACE-OMol": {
-     "bde_min": 54.938,
-     "e_coh": 2.6395,
+     "bde_min": 54.973,
+     "e_coh": 2.6396,
      "cut_bdes": [
-      54.938
+      54.973
      ]
     },
     "MACE-MP-0": {
@@ -4990,10 +4990,10 @@
    "geom_hash": "8ea76426a9366e47",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.833,
-     "e_coh": 5.0506,
+     "bde_min": 89.313,
+     "e_coh": 5.0496,
      "cut_bdes": [
-      89.833
+      89.313
      ]
     },
     "MACE-MP-0": {
@@ -5010,10 +5010,10 @@
    "geom_hash": "767a0c79ac925f93",
    "models": {
     "MACE-OMol": {
-     "bde_min": 78.629,
-     "e_coh": 4.6101,
+     "bde_min": 78.445,
+     "e_coh": 4.6092,
      "cut_bdes": [
-      78.629
+      78.445
      ]
     },
     "MACE-MP-0": {
@@ -5030,10 +5030,10 @@
    "geom_hash": "b6e17545a46184a8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 124.086,
-     "e_coh": 4.7743,
+     "bde_min": 124.926,
+     "e_coh": 4.7757,
      "cut_bdes": [
-      124.086
+      124.926
      ]
     }
    },
@@ -5043,10 +5043,10 @@
    "geom_hash": "4cd81b80ab432a13",
    "models": {
     "MACE-OMol": {
-     "bde_min": 98.052,
-     "e_coh": 5.1064,
+     "bde_min": 100.631,
+     "e_coh": 5.1078,
      "cut_bdes": [
-      98.052
+      100.631
      ]
     }
    },
@@ -5056,10 +5056,10 @@
    "geom_hash": "700f178fe0b2c58f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 50.625,
-     "e_coh": 4.4936,
+     "bde_min": 50.729,
+     "e_coh": 4.4939,
      "cut_bdes": [
-      50.625
+      50.729
      ]
     },
     "MACE-MP-0": {
@@ -5076,10 +5076,10 @@
    "geom_hash": "3f337e6a4c14f9e2",
    "models": {
     "MACE-OMol": {
-     "bde_min": 110.821,
-     "e_coh": 4.7926,
+     "bde_min": 110.213,
+     "e_coh": 4.7918,
      "cut_bdes": [
-      110.821
+      110.213
      ]
     }
    },
@@ -5089,10 +5089,10 @@
    "geom_hash": "14766953d258a5f8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 81.68,
-     "e_coh": 4.827,
+     "bde_min": 84.886,
+     "e_coh": 4.8287,
      "cut_bdes": [
-      81.68
+      84.886
      ]
     }
    },
@@ -5102,11 +5102,11 @@
    "geom_hash": "0c0517f52e2fbe75",
    "models": {
     "MACE-OMol": {
-     "bde_min": 128.443,
-     "e_coh": 4.9555,
+     "bde_min": 128.522,
+     "e_coh": 4.9557,
      "cut_bdes": [
-      128.443,
-      137.947
+      128.522,
+      137.988
      ]
     },
     "MACE-MP-0": {
@@ -5124,10 +5124,10 @@
    "geom_hash": "f98fc16851344d6c",
    "models": {
     "MACE-OMol": {
-     "bde_min": 138.448,
-     "e_coh": 5.7978,
+     "bde_min": 138.458,
+     "e_coh": 5.7979,
      "cut_bdes": [
-      138.448
+      138.458
      ]
     }
    },
@@ -5137,10 +5137,10 @@
    "geom_hash": "4d1cb23c9aa835a8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 38.895,
+     "bde_min": 38.891,
      "e_coh": 4.0488,
      "cut_bdes": [
-      38.895
+      38.891
      ]
     },
     "MACE-MP-0": {
@@ -5157,10 +5157,10 @@
    "geom_hash": "d97dc18d5efaabe1",
    "models": {
     "MACE-OMol": {
-     "bde_min": 62.944,
+     "bde_min": 62.933,
      "e_coh": 3.9233,
      "cut_bdes": [
-      62.944
+      62.933
      ]
     },
     "MACE-MP-0": {
@@ -5177,10 +5177,10 @@
    "geom_hash": "534a3fa4e3bae83f",
    "models": {
     "MACE-OMol": {
-     "bde_min": 72.289,
-     "e_coh": 5.7622,
+     "bde_min": 72.305,
+     "e_coh": 5.762,
      "cut_bdes": [
-      72.289
+      72.305
      ]
     }
    },
@@ -5190,10 +5190,10 @@
    "geom_hash": "37ce4bbef5f5f9f4",
    "models": {
     "MACE-OMol": {
-     "bde_min": 119.424,
-     "e_coh": 4.898,
+     "bde_min": 119.396,
+     "e_coh": 4.8982,
      "cut_bdes": [
-      119.424
+      119.396
      ]
     }
    },
@@ -5203,10 +5203,10 @@
    "geom_hash": "16f77536c03b8292",
    "models": {
     "MACE-OMol": {
-     "bde_min": 137.958,
-     "e_coh": 5.166,
+     "bde_min": 136.342,
+     "e_coh": 5.1651,
      "cut_bdes": [
-      137.958
+      136.342
      ]
     }
    },
@@ -5216,10 +5216,10 @@
    "geom_hash": "fc88b1dd7b115222",
    "models": {
     "MACE-OMol": {
-     "bde_min": 85.801,
-     "e_coh": 4.8079,
+     "bde_min": 85.784,
+     "e_coh": 4.8081,
      "cut_bdes": [
-      85.801
+      85.784
      ]
     }
    },
@@ -5229,10 +5229,10 @@
    "geom_hash": "902303e482b8ffda",
    "models": {
     "MACE-OMol": {
-     "bde_min": 88.436,
-     "e_coh": 5.166,
+     "bde_min": 86.824,
+     "e_coh": 5.1651,
      "cut_bdes": [
-      88.436
+      86.824
      ]
     }
    },
@@ -5242,10 +5242,10 @@
    "geom_hash": "6998e96806fa32ff",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.234,
-     "e_coh": 5.8125,
+     "bde_min": 83.123,
+     "e_coh": 5.8122,
      "cut_bdes": [
-      83.234
+      83.123
      ]
     }
    },
@@ -5255,10 +5255,10 @@
    "geom_hash": "3e20a93bbd180da0",
    "models": {
     "MACE-OMol": {
-     "bde_min": 55.923,
-     "e_coh": 4.3944,
+     "bde_min": 55.952,
+     "e_coh": 4.3946,
      "cut_bdes": [
-      55.923
+      55.952
      ]
     },
     "MACE-MP-0": {
@@ -5275,11 +5275,11 @@
    "geom_hash": "a1f0183cdf7fb7e5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.82,
-     "e_coh": 4.5523,
+     "bde_min": 83.954,
+     "e_coh": 4.5539,
      "cut_bdes": [
-      83.82,
-      85.306
+      83.954,
+      85.958
      ]
     },
     "MACE-MP-0": {
@@ -5297,10 +5297,10 @@
    "geom_hash": "69679870b0309600",
    "models": {
     "MACE-OMol": {
-     "bde_min": 98.796,
-     "e_coh": 3.0358,
+     "bde_min": 98.822,
+     "e_coh": 3.0367,
      "cut_bdes": [
-      98.796
+      98.822
      ]
     },
     "MACE-MP-0": {
@@ -5317,10 +5317,10 @@
    "geom_hash": "f991c80b5b7e7187",
    "models": {
     "MACE-OMol": {
-     "bde_min": 116.845,
-     "e_coh": 5.0082,
+     "bde_min": 116.93,
+     "e_coh": 5.0084,
      "cut_bdes": [
-      116.845
+      116.93
      ]
     },
     "MACE-MP-0": {
@@ -5337,10 +5337,10 @@
    "geom_hash": "b5becce46e7a2bd5",
    "models": {
     "MACE-OMol": {
-     "bde_min": 74.609,
-     "e_coh": 5.1055,
+     "bde_min": 77.104,
+     "e_coh": 5.1069,
      "cut_bdes": [
-      74.609
+      77.104
      ]
     }
    },
@@ -5350,10 +5350,10 @@
    "geom_hash": "1d18a6a982e77a5a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 94.9,
-     "e_coh": 5.167,
+     "bde_min": 99.331,
+     "e_coh": 5.1685,
      "cut_bdes": [
-      94.9
+      99.331
      ]
     }
    },
@@ -5363,10 +5363,10 @@
    "geom_hash": "0b5fbb347df55659",
    "models": {
     "MACE-OMol": {
-     "bde_min": 97.197,
-     "e_coh": 4.8618,
+     "bde_min": 97.477,
+     "e_coh": 4.8632,
      "cut_bdes": [
-      97.197
+      97.477
      ]
     },
     "MACE-MP-0": {
@@ -5383,10 +5383,10 @@
    "geom_hash": "ce1a6e0e781c46de",
    "models": {
     "MACE-OMol": {
-     "bde_min": 105.552,
-     "e_coh": 5.3607,
+     "bde_min": 105.547,
+     "e_coh": 5.3609,
      "cut_bdes": [
-      105.552
+      105.547
      ]
     },
     "MACE-MP-0": {
@@ -5403,10 +5403,10 @@
    "geom_hash": "fdc7f4619bfd247e",
    "models": {
     "MACE-OMol": {
-     "bde_min": 83.212,
-     "e_coh": 5.349,
+     "bde_min": 83.291,
+     "e_coh": 5.3492,
      "cut_bdes": [
-      83.212
+      83.291
      ]
     },
     "MACE-MP-0": {
@@ -5423,10 +5423,10 @@
    "geom_hash": "d8233d28380ce6bc",
    "models": {
     "MACE-OMol": {
-     "bde_min": 136.483,
-     "e_coh": 5.4225,
+     "bde_min": 136.282,
+     "e_coh": 5.4217,
      "cut_bdes": [
-      136.483
+      136.282
      ]
     },
     "MACE-MP-0": {
@@ -5443,10 +5443,10 @@
    "geom_hash": "e1f19df9e290abe2",
    "models": {
     "MACE-OMol": {
-     "bde_min": 68.168,
-     "e_coh": 2.526,
+     "bde_min": 68.199,
+     "e_coh": 2.5262,
      "cut_bdes": [
-      68.168
+      68.199
      ]
     },
     "MACE-MP-0": {
@@ -5463,10 +5463,10 @@
    "geom_hash": "c6621746ec130080",
    "models": {
     "MACE-OMol": {
-     "bde_min": 105.732,
-     "e_coh": 3.264,
+     "bde_min": 105.717,
+     "e_coh": 3.2638,
      "cut_bdes": [
-      105.732
+      105.717
      ]
     },
     "MACE-MP-0": {
@@ -5483,10 +5483,10 @@
    "geom_hash": "4d79843c3cf71abe",
    "models": {
     "MACE-OMol": {
-     "bde_min": 104.561,
-     "e_coh": 3.4983,
+     "bde_min": 104.54,
+     "e_coh": 3.4992,
      "cut_bdes": [
-      104.561
+      104.54
      ]
     },
     "MACE-MP-0": {
@@ -5503,10 +5503,10 @@
    "geom_hash": "acf8bab6526ab35a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 79.811,
-     "e_coh": 4.7603,
+     "bde_min": 77.94,
+     "e_coh": 4.7594,
      "cut_bdes": [
-      79.811
+      77.94
      ]
     }
    },
@@ -5516,10 +5516,10 @@
    "geom_hash": "14d3b772aaf0fa6a",
    "models": {
     "MACE-OMol": {
-     "bde_min": 93.323,
-     "e_coh": 4.793,
+     "bde_min": 92.52,
+     "e_coh": 4.792,
      "cut_bdes": [
-      93.323
+      92.52
      ]
     }
    },
@@ -5529,10 +5529,10 @@
    "geom_hash": "70c401ba3deaa6a0",
    "models": {
     "MACE-OMol": {
-     "bde_min": 89.675,
-     "e_coh": 4.7678,
+     "bde_min": 90.19,
+     "e_coh": 4.7692,
      "cut_bdes": [
-      89.675
+      90.19
      ]
     }
    },
@@ -5542,10 +5542,10 @@
    "geom_hash": "d66d31cd88298211",
    "models": {
     "MACE-OMol": {
-     "bde_min": 68.112,
-     "e_coh": 4.5863,
+     "bde_min": 70.716,
+     "e_coh": 4.5879,
      "cut_bdes": [
-      68.112
+      70.716
      ]
     },
     "MACE-MP-0": {
@@ -5562,11 +5562,11 @@
    "geom_hash": "12e1166381c59938",
    "models": {
     "MACE-OMol": {
-     "bde_min": 65.111,
-     "e_coh": 4.5813,
+     "bde_min": 65.096,
+     "e_coh": 4.5815,
      "cut_bdes": [
-      72.402,
-      65.111
+      72.444,
+      65.096
      ]
     }
    },
@@ -5576,10 +5576,10 @@
    "geom_hash": "09641dcf3e1977da",
    "models": {
     "MACE-OMol": {
-     "bde_min": 132.26,
-     "e_coh": 5.359,
+     "bde_min": 132.251,
+     "e_coh": 5.3592,
      "cut_bdes": [
-      132.26
+      132.251
      ]
     },
     "MACE-MP-0": {
@@ -5596,10 +5596,10 @@
    "geom_hash": "37a58c58f6bc7f80",
    "models": {
     "MACE-OMol": {
-     "bde_min": 115.224,
-     "e_coh": 5.475,
+     "bde_min": 115.26,
+     "e_coh": 5.4751,
      "cut_bdes": [
-      115.224
+      115.26
      ]
     },
     "MACE-MP-0": {
@@ -5616,10 +5616,10 @@
    "geom_hash": "63389c96949f01a8",
    "models": {
     "MACE-OMol": {
-     "bde_min": 105.146,
-     "e_coh": 5.2962,
+     "bde_min": 103.399,
+     "e_coh": 5.2953,
      "cut_bdes": [
-      105.146
+      103.399
      ]
     }
    },
@@ -5629,11 +5629,11 @@
    "geom_hash": "3e4151592c72edf6",
    "models": {
     "MACE-OMol": {
-     "bde_min": 66.096,
-     "e_coh": 5.1663,
+     "bde_min": 65.495,
+     "e_coh": 5.1654,
      "cut_bdes": [
-      66.096,
-      86.5
+      65.495,
+      84.174
      ]
     }
    },
@@ -5643,12 +5643,12 @@
    "geom_hash": "88e14371f667b742",
    "models": {
     "MACE-OMol": {
-     "bde_min": 56.728,
-     "e_coh": 5.4493,
+     "bde_min": 56.669,
+     "e_coh": 5.4494,
      "cut_bdes": [
-      114.548,
-      57.032,
-      56.728
+      114.581,
+      57.132,
+      56.669
      ]
     },
     "MACE-MP-0": {
@@ -5667,11 +5667,11 @@
    "geom_hash": "0db5337f86802c51",
    "models": {
     "MACE-OMol": {
-     "bde_min": 132.024,
-     "e_coh": 5.3853,
+     "bde_min": 132.096,
+     "e_coh": 5.3855,
      "cut_bdes": [
-      132.024,
-      132.058
+      132.096,
+      132.121
      ]
     },
     "MACE-MP-0": {

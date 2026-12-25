@@ -123,7 +123,7 @@ Cp 고리의 기울기는 0°, 고리 안 M–C 편차는 0.02 Å 이하다. 2�
 1. `run_hapto_dative_sevenn.py`: SevenNet-0 `_eval_one`, 40/40 성공 → `hapto_dative_sevenn.json`.
 2. `--mode export-geoms`: 새로 내보낸 파일에서 `hapto_dative` 40건만 기존 `ensemble_geoms_198.json`에 이어 붙였다.
    새로 내보내면 바뀌지 않은 기록의 나중 패치 메타데이터(`sevenn_0`, `tmc_sa_v2` 등)가 되돌아가기 때문이다.
-3. `.venv_mace` / `.venv_orb`에서 `--mode eval-mace|eval-orb --only-changed`.
+3. `.venv_mace_orb`에서 `--mode eval-mace|eval-orb --only-changed`.
 4. `--mode aggregate`.
 
 확인: MACE·ORB 결과에서 나머지 255건은 이전 파일과 바이트 단위로 같고, 앙상블에서 바뀐 기록은 정확히 이 40건이다.

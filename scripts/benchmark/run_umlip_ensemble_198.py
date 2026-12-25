@@ -4,8 +4,8 @@
 Evaluates the 198 benchmark & patent-expansion molecules (160 unified benchmark +
 38 patent/literature expansion) across three heterogeneous uMLIPs:
   1. active SevenNet model (``mlip.ACTIVE``; precomputed LBFGS-relaxed features in database/mlip/<tag>)
-  2. ``MACE-OMol`` (OMol25 molecular/organometallic equivariant GNN, via ``.venv_mace``)
-  3. ``ORB-v3`` (non-equivariant fast GNN, via ``.venv_orb``)
+  2. ``MACE-OMol`` (OMol25 molecular/organometallic equivariant GNN, float64, via ``.venv_mace_orb``)
+  3. ``ORB-v3`` (non-equivariant fast GNN, via ``.venv_mace_orb``)
 MACE-MP-0 (MPtrj crystals) is not evaluated since 2026-12-16: on the same SevenNet geometry it differed from
 every other model by > 15 kcal/mol in 139-205 of 293 records. Its older values stay in the MACE files, unread.
 
@@ -444,39 +444,17 @@ def _eval_single_point_metrics(
 
 
 def _load_mace() -> List[Tuple[str, Any, bool]]:
-    """(name, calculator, set_spin_charge) of MACE-OMol (float32, CPU; .venv_mace)."""
-    from mace.calculators import mace_omol
-
-    t0 = time.time()
-    calc_omol = mace_omol(model="extra_large", device="cpu", default_dtype="float32")
-    print(f"Loaded MACE-OMol (float32) in {time.time() - t0:.1f}s")
-    return [("MACE-OMol", calc_omol, True)]
+    """(name, calculator, set_spin_charge) of MACE-OMol (.venv_mace_orb)."""
+    return [("MACE-OMol", mlip.OmolSinglePoint("MACE-OMol"), True)]
 
 
 def _load_orb() -> List[Tuple[str, Any, bool]]:
-    """(name, calculator, set_spin_charge) of the newest available ORB-v3 model (CPU; .venv_orb)."""
-    from orb_models.forcefield import pretrained
-    from orb_models.forcefield.calculator import ORBCalculator
-
-    t0 = time.time()
-    orb_name = "ORB-v3-omol"
-    if hasattr(pretrained, "orb_v3_conservative_omol"):
-        orbff = pretrained.orb_v3_conservative_omol(device="cpu", precision="float32-high", compile=False)
-    elif hasattr(pretrained, "orb_v3_direct_omol"):
-        orbff = pretrained.orb_v3_direct_omol(device="cpu", precision="float32-high", compile=False)
-    elif hasattr(pretrained, "orb_v3_conservative_inf_omat"):
-        orb_name = "ORB-v3-omat"
-        orbff = pretrained.orb_v3_conservative_inf_omat(device="cpu", precision="float32-high", compile=False)
-    else:
-        orb_name = "ORB-v2"
-        orbff = pretrained.orb_v2(device="cpu")
-    calc_orb = ORBCalculator(orbff, device="cpu")
-    print(f"Loaded {orb_name} in {time.time() - t0:.1f}s")
-    return [(orb_name, calc_orb, "omol" in orb_name.lower())]
+    """(name, calculator, set_spin_charge) of ORB-v3-omol (.venv_mace_orb)."""
+    return [("ORB-v3-omol", mlip.OmolSinglePoint("ORB-v3-omol"), True)]
 
 
 def run_eval_mace(only_changed: bool = False, ids: Optional[List[str]] = None) -> None:
-    """Evaluate MACE-OMol on all 198 shared geometries (run inside .venv_mace)."""
+    """Evaluate MACE-OMol on all 198 shared geometries (run inside .venv_mace_orb)."""
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
         geoms = json.load(fh)["records"]
 
@@ -514,7 +492,7 @@ def run_eval_mace(only_changed: bool = False, ids: Optional[List[str]] = None) -
 
 
 def run_eval_orb(only_changed: bool = False, ids: Optional[List[str]] = None) -> None:
-    """Evaluate ORB-v3 on all 198 shared geometries (run inside .venv_orb)."""
+    """Evaluate ORB-v3 on all 198 shared geometries (run inside .venv_mace_orb)."""
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
         geoms = json.load(fh)["records"]
 
@@ -628,18 +606,18 @@ def bde_from_relaxed_geoms(rel: Dict[str, Any], sp: Any) -> Dict[str, Any]:
 
 
 def run_eval_bde_v2(kind: str, force: bool = False) -> None:
-    """MACE/ORB BDE v2 and E_coh on the SevenNet-relaxed geometries of RELAXED_PATH (``kind`` mace: run inside
-    .venv_mace; orb: inside .venv_orb). A stored record whose ``geom_hash`` is the current one is kept unless
-    ``force``; the others are recomputed."""
+    """MACE/ORB BDE v2 and E_coh on the SevenNet-relaxed geometries of RELAXED_PATH (``kind`` mace or orb; run
+    inside .venv_mace_orb). A stored record whose ``geom_hash`` is the current one is kept unless ``force``; the
+    others are recomputed."""
     out_path = BDE_V2_MACE_PATH if kind == "mace" else BDE_V2_ORB_PATH
     with open(RELAXED_PATH, "r", encoding="utf-8") as fh:
         relaxed = json.load(fh)["records"]
     results: Dict[str, Dict[str, Any]] = {}
-    if os.path.exists(out_path) and not force:
+    if os.path.exists(out_path):
         with open(out_path, "r", encoding="utf-8") as fh:
             results = json.load(fh)["records"]
     todo = [rid for rid, r in relaxed.items()
-            if r["geom_hash"] and (results.get(rid) or {}).get("geom_hash") != r["geom_hash"]]
+            if r["geom_hash"] and (force or (results.get(rid) or {}).get("geom_hash") != r["geom_hash"])]
     print(f"[BDE v2 {kind}] {len(todo)} of {len(relaxed)} records to compute")
     if not todo:
         return
@@ -648,7 +626,9 @@ def run_eval_bde_v2(kind: str, force: bool = False) -> None:
     t0 = time.time()
     for idx, rid in enumerate(todo, start=1):
         rel = relaxed[rid]["relaxed_geoms"]
-        entry: Dict[str, Any] = {"geom_hash": relaxed[rid]["geom_hash"], "models": {}, "errors": {}}
+        old = results.get(rid) or {}
+        same = old.get("geom_hash") == relaxed[rid]["geom_hash"]  # keeps the older MACE-MP-0 values
+        entry: Dict[str, Any] = {"geom_hash": relaxed[rid]["geom_hash"], "models": dict(old["models"]) if same else {}, "errors": {}}
         for name, calc, spin in models:
             def sp(syms: List[str], pos: List[List[float]]) -> float:
                 return _single_point(calc, syms, pos, spin)
@@ -662,6 +642,7 @@ def run_eval_bde_v2(kind: str, force: bool = False) -> None:
                 e_coh = (sum(atom_refs[(name, s_)] for s_ in syms) - res["e_mono_ev"]) / len(syms)  # units: eV/atom
                 entry["models"][name] = {"bde_min": res["bde_min"], "e_coh": round(e_coh, 4), "cut_bdes": res["cut_bdes"]}
             except Exception as exc:
+                entry["models"].pop(name, None)
                 entry["errors"][name] = str(exc)
         results[rid] = entry
         if idx % 20 == 0 or idx == len(todo):

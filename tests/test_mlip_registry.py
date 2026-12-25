@@ -107,6 +107,34 @@ def test_feature_record_carries_relax_provenance():
     assert bdes and abs(min(bdes) - p["bde_min"]) < 0.01
 
 
+def test_omol_single_point_falls_back_to_cpu_only_when_gpu_memory_runs_out(monkeypatch):
+    calc = mlip.OmolSinglePoint("MACE-OMol")
+    calc._device = "cuda"
+    message = "CUDA out of memory. Tried to allocate 278.00 MiB."
+
+    def energy(self, atoms, device):
+        if device == "cuda":
+            raise RuntimeError(message)
+        return -1.5
+
+    monkeypatch.setattr(mlip.OmolSinglePoint, "_energy", energy)
+    assert calc.get_potential_energy(None) == -1.5 and calc.n_cpu_fallback == 1
+    message = "shape mismatch"
+    with pytest.raises(RuntimeError, match="shape mismatch"):
+        calc.get_potential_energy(None)
+
+
+@pytest.mark.parametrize("rid, bde, e_int", [("EXP_28", 79.318, -3.5726), ("PREC_HK_03", 120.430, -4.8966),
+                                             ("EXT-ALD-152", 92.520, -3.3861)])
+def test_stored_mace_omol_values_are_float64(rid, bde, e_int):
+    """References: MACE-OMol in float64 on the CPU (kcal/mol). The float32 values were off by up to 5 kcal/mol."""
+    tag = "7net-omni_matpes_pbe"
+    with open(mlip.derived_path("ensemble_bde_v2_mace.json", tag), encoding="utf-8") as fh:
+        assert min(json.load(fh)["records"][rid]["models"]["MACE-OMol"]["cut_bdes"]) == pytest.approx(bde, abs=0.02)
+    with open(mlip.derived_path("ensemble_dimer_v2.json", tag), encoding="utf-8") as fh:
+        assert json.load(fh)["records"][rid]["MACE-OMol"]["e_int_kcal"] == pytest.approx(e_int, abs=0.02)
+
+
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA")
 @pytest.mark.parametrize("module, func, args", [
     ("run_phase2_sevenn_features", "compute_precursor_physical_features", (None, None)),

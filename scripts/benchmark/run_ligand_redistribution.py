@@ -12,8 +12,8 @@ Modes (run from repo root):
   python scripts/benchmark/run_ligand_redistribution.py --mode sevenn          # main env
   python scripts/benchmark/run_ligand_redistribution.py --mode refine          # main env
   python scripts/benchmark/run_ligand_redistribution.py --mode hapto           # main env, Cp eta5 search
-  .venv_mace/Scripts/python scripts/benchmark/run_ligand_redistribution.py --mode eval-mace
-  .venv_orb/Scripts/python  scripts/benchmark/run_ligand_redistribution.py --mode eval-orb
+  .venv_mace_orb/Scripts/python scripts/benchmark/run_ligand_redistribution.py --mode eval-mace
+  .venv_mace_orb/Scripts/python scripts/benchmark/run_ligand_redistribution.py --mode eval-orb
   python scripts/benchmark/run_ligand_redistribution.py --mode aggregate
 """
 
@@ -379,13 +379,7 @@ _PM_OMOL = False
 def _pm_make_calc(model: str):
     if model == SEVENN_MODEL:
         return mlip.make_calculator(), False
-    if model == "MACE-OMol":
-        from mace.calculators import mace_omol
-        return mace_omol(model="extra_large", device="cpu", default_dtype="float64"), True
-    from orb_models.forcefield import pretrained
-    from orb_models.forcefield.calculator import ORBCalculator
-    orbff = pretrained.orb_v3_conservative_omol(device="cpu", precision="float32-high", compile=False)
-    return ORBCalculator(orbff, device="cpu"), True
+    return mlip.make_omol_calculator(model), True
 
 
 def _pm_init(model: str, threads: int, workers: int) -> None:
@@ -436,6 +430,8 @@ def run_permodel_relax(model: str, workers: int) -> None:
     """Relax every shared start with one model; keep each species' lowest converged minimum."""
     with open(PERMODEL_STARTS, "r", encoding="utf-8") as fh:
         starts = json.load(fh)["species"]
+    if model != SEVENN_MODEL:
+        workers = 1  # MACE-OMol in float64 needs the whole GPU memory budget (CLAUDE.md)
     out_path = PERMODEL_OUT[model]
     done: Dict[str, Any] = {}
     if os.path.exists(out_path):
@@ -518,18 +514,11 @@ def _single_points(calcs: Dict[str, Any], omol: Dict[str, bool], out_path: str) 
 
 
 def run_eval_mace() -> None:
-    from mace.calculators import mace_omol
-
-    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float64")}
-    _single_points(calcs, {"MACE-OMol": True}, MACE_OUT)
+    _single_points({"MACE-OMol": mlip.OmolSinglePoint("MACE-OMol")}, {"MACE-OMol": True}, MACE_OUT)
 
 
 def run_eval_orb() -> None:
-    from orb_models.forcefield import pretrained
-    from orb_models.forcefield.calculator import ORBCalculator
-
-    orbff = pretrained.orb_v3_conservative_omol(device="cpu", precision="float32-high", compile=False)
-    _single_points({"ORB-v3-omol": ORBCalculator(orbff, device="cpu")}, {"ORB-v3-omol": True}, ORB_OUT)
+    _single_points({"ORB-v3-omol": mlip.OmolSinglePoint("ORB-v3-omol")}, {"ORB-v3-omol": True}, ORB_OUT)
 
 
 def run_aggregate() -> None:

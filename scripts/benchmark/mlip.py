@@ -115,6 +115,69 @@ def make_calculator(tag: Optional[str] = None, device: Optional[str] = None):
     return SevenNetCalculator(device=device, **kw)
 
 
+def make_omol_calculator(name: str, device: Optional[str] = None):
+    """ASE calculator (energy and forces) of "MACE-OMol" or "ORB-v3-omol" (run inside .venv_mace_orb).
+
+    MACE-OMol runs in float64: in float32 its interaction energies of large dimers were off by up to 5 kcal/mol
+    (LOG.md 2026-12-25). ORB-v3-omol stays within 0.2 kcal/mol of float64 in float32.
+    """
+    import torch
+
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    if name == "MACE-OMol":
+        from mace.calculators import mace_omol
+
+        return mace_omol(model="extra_large", device=device, default_dtype="float64")
+    from orb_models.forcefield import pretrained
+    from orb_models.forcefield.calculator import ORBCalculator
+
+    return ORBCalculator(pretrained.orb_v3_conservative_omol(device=device, precision="float32-high", compile=False), device=device)
+
+
+class OmolSinglePoint:
+    """``atoms.calc`` for single-point energies of "MACE-OMol" or "ORB-v3-omol" in one process: on the GPU within
+    ``GPU_FRACTION`` of its memory (CLAUDE.md budget), and on the CPU for a structure that does not fit."""
+
+    GPU_FRACTION = 0.45
+
+    def __init__(self, name: str) -> None:
+        import torch
+
+        self.name = name
+        self.n_cpu_fallback = 0
+        self._calcs: Dict[str, Any] = {}
+        self._device = "cuda" if torch.cuda.is_available() else "cpu"
+        if self._device == "cuda":
+            torch.cuda.set_per_process_memory_fraction(self.GPU_FRACTION)
+
+    def get_potential_energy(self, atoms: Any = None, force_consistent: bool = False) -> float:
+        import torch
+
+        if self._device == "cuda":
+            torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (README 2026-12-25)
+            try:
+                return self._energy(atoms, "cuda")
+            except RuntimeError as exc:  # TorchScript wraps torch.cuda.OutOfMemoryError in a RuntimeError
+                if "out of memory" not in str(exc):
+                    raise
+            self.n_cpu_fallback += 1
+        return self._energy(atoms, "cpu")
+
+    def _energy(self, atoms: Any, device: str) -> float:
+        import torch
+
+        if device not in self._calcs:
+            self._calcs[device] = make_omol_calculator(self.name, device)
+        calc = self._calcs[device]
+        if self.name != "MACE-OMol":
+            return float(calc.get_potential_energy(atoms))
+        # without forces: same energy in a third of the time, with less memory
+        with torch.no_grad():
+            out = calc.models[0](calc._atoms_to_batch(atoms).to_dict(), compute_force=False, compute_stress=False)
+        return float(out["energy"])
+
+
 _REFS_CACHE: Dict[str, Dict[str, Dict[str, float]]] = {}
 
 

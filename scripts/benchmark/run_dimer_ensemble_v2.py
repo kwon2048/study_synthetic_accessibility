@@ -3,14 +3,15 @@
 
 The active SevenNet model (mlip.ACTIVE) runs the bridge-aware dimer search; MACE-OMol and
 ORB-v3-omol are then evaluated on the same SevenNet dimer geometry as interaction energy (dimer minus its
-two frozen halves) plus the SevenNet deformation energy, so every model sees a bound dimer (the v1
+two frozen halves, or the same dimer pulled apart for an odd-electron molecule) plus the SevenNet
+deformation energy, so every model sees a bound dimer (the v1
 ensemble placed the two monomers ~3 A apart, non-interacting).
 
 Modes (run from repo root):
   python scripts/benchmark/run_dimer_ensemble_v2.py --mode sevenn [--ids ID ...]     # main env
   python scripts/benchmark/run_dimer_ensemble_v2.py --mode sevenn-ref                # monomer-reference pass
-  .venv_mace/Scripts/python scripts/benchmark/run_dimer_ensemble_v2.py --mode eval-mace
-  .venv_orb/Scripts/python  scripts/benchmark/run_dimer_ensemble_v2.py --mode eval-orb
+  .venv_mace_orb/Scripts/python scripts/benchmark/run_dimer_ensemble_v2.py --mode eval-mace
+  .venv_mace_orb/Scripts/python scripts/benchmark/run_dimer_ensemble_v2.py --mode eval-orb
 Output: database/mlip/<tag>/derived/ensemble_dimer_v2.json (read by run_umlip_ensemble_198.py --mode aggregate)
 """
 
@@ -38,6 +39,7 @@ OUT_PATH = mlip.derived_path("ensemble_dimer_v2.json")
 CKPT_PATH = mlip.derived_path("_dimer_v2_sevenn_ckpt.jsonl")
 SEVENN = mlip.label()
 EV_TO_KCAL = 23.060548  # (kcal/mol) / eV
+PULL_APART_ANG = 20.0  # extra separation of the open-shell reference; the energy is constant from 8 A on
 
 _CALC = None
 
@@ -179,6 +181,26 @@ def _sp(calc: Any, syms: List[str], pos: List[List[float]], set_spin_charge: boo
     return float(at.get_potential_energy())
 
 
+def _interaction_kcal(calc: Any, syms: List[str], d_pos: np.ndarray, set_spin_charge: bool) -> float:
+    """Energy (kcal/mol) of the dimer minus its two frozen halves.
+
+    Two halves with an odd electron count are doublets, but their dimer is a singlet, and the spin-aware models
+    put a singlet pair of doublets 10 to 110 kcal/mol above the halves at any distance. The reference of those
+    molecules is therefore the same singlet pair pulled PULL_APART_ANG apart.
+    """
+    from ase.data import atomic_numbers
+
+    n = len(syms)
+    e_d = _sp(calc, syms + syms, d_pos, set_spin_charge)
+    if set_spin_charge and sum(atomic_numbers[s] for s in syms) % 2 == 1:
+        axis = d_pos[n:].mean(axis=0) - d_pos[:n].mean(axis=0)
+        far = d_pos.copy()
+        far[n:] += PULL_APART_ANG * axis / np.linalg.norm(axis)
+        return (e_d - _sp(calc, syms + syms, far, set_spin_charge)) * EV_TO_KCAL
+    e_ref = _sp(calc, syms, d_pos[:n], set_spin_charge) + _sp(calc, syms, d_pos[n:], set_spin_charge)
+    return (e_d - e_ref) * EV_TO_KCAL
+
+
 def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool], ids: Optional[List[str]] = None) -> None:
     data = _load_out()
     with open(GEOMS_PATH, encoding="utf-8") as fh:
@@ -196,12 +218,7 @@ def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool], ids: Optional[Lis
                 # interaction energy at the SevenNet dimer geometry (halves frozen) + the SevenNet
                 # deformation energy: a single point on another model's monomer minimum would count
                 # the PES mismatch between models as binding (In(thd)3: ORB-v3 -131 vs SevenNet-0 0)
-                n = len(syms)
-                d_pos = np.asarray(s7["dimer_pos"], dtype=float)
-                e_d = _sp(calc, syms + syms, d_pos, spin[name])
-                e_a = _sp(calc, syms, d_pos[:n], spin[name])
-                e_b = _sp(calc, syms, d_pos[n:], spin[name])
-                e_int = (e_d - e_a - e_b) * EV_TO_KCAL
+                e_int = _interaction_kcal(calc, syms, np.asarray(s7["dimer_pos"], dtype=float), spin[name])
                 entry[name] = {"de_dimer": round(e_int + float(s7.get("e_def_kcal") or 0.0), 3),
                                "e_int_kcal": round(e_int, 3)}
             except Exception as exc:
@@ -213,20 +230,11 @@ def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool], ids: Optional[Lis
 
 
 def run_eval_mace(ids: Optional[List[str]] = None) -> None:
-    from mace.calculators import mace_omol
-
-    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float32")}
-    _eval_models(calcs, {"MACE-OMol": True}, ids)
+    _eval_models({"MACE-OMol": mlip.OmolSinglePoint("MACE-OMol")}, {"MACE-OMol": True}, ids)
 
 
 def run_eval_orb(ids: Optional[List[str]] = None) -> None:
-    from orb_models.forcefield import pretrained
-    from orb_models.forcefield.calculator import ORBCalculator
-
-    # same model as run_umlip_ensemble_198.run_eval_orb (ORB-v3-omol)
-    loader = pretrained.orb_v3_conservative_omol if hasattr(pretrained, "orb_v3_conservative_omol") else pretrained.orb_v3_direct_omol
-    orbff = loader(device="cpu", precision="float32-high", compile=False)
-    _eval_models({"ORB-v3-omol": ORBCalculator(orbff, device="cpu")}, {"ORB-v3-omol": True}, ids)
+    _eval_models({"ORB-v3-omol": mlip.OmolSinglePoint("ORB-v3-omol")}, {"ORB-v3-omol": True}, ids)
 
 
 def main() -> None:
