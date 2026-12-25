@@ -3,7 +3,7 @@
   "verification_status": "NEEDS FURTHER VERIFICATION. Exploratory run, not a benchmark result. (1) SMILES were drawn by hand in the Phase-1 convention (kappa1 chelates, dimers/oligomers as monomers) and not cross-checked against CAS/PubChem or crystal structures. (2) Outcomes (work/fail/cond) are one reader's interpretation of each paper, checked against the source text on 2026-12-19 (outcome_verified); TGA residues come from different labs. (3) Physics is one model (7net-omni matpes_pbe, one GPU run) with the simple dimer, not the 3-model consensus with BDE v2 and dimer v2 used for the project flags. (4) The scripts that computed the filter values are not in the repository; physics and summary can be regenerated. (5) 78 compounds in 13 series: too few for firm statistics.",
   "description": "Same-paper matched series from the literature failed-precursor candidates (13 series, 78 compounds): each failed compound with the working analogues measured in the same paper. Exploratory evaluation of the current filter, run 2026-12-18.",
   "outcome": "work | fail | cond, as the paper reports (cond = partial decomposition or fails under one condition); tga_residue_pct when the paper gives it (labs differ, compare within a series only)",
-  "smiles_convention": "project Phase-1 convention: kappa1 anionic chelates, eta1 Cp, monomer (dimers/oligomers drawn as one unit), neutral donors dative. geometry_smiles: eta5 dative form used for the physics of the 11 Cp compounds (the eta1 form gave Delta E_dimer -57 kcal/mol for (C5H4COMe)2Ru, the known eta1 artifact).",
+  "smiles_convention": "project Phase-1 convention: kappa1 anionic chelates, eta1 Cp, monomer (dimers/oligomers drawn as one unit), neutral donors dative. geometry_smiles: eta5 dative form used for the physics of the 11 Cp compounds (the eta1 form gave Delta E_dimer -57 kcal/mol for (C5H4COMe)2Ru, the known eta1 artifact). Also, since 2026-12-25, the bound form of 17 compounds that close_kappa1_chelates leaves open: 4 Au(III) dithiocarbamates kappa2, (mes)W(CO)3 eta6, 12 Ge(II) with the diketonate kappa2 (the N-alkoxy amide by its carbonyl O only: its alkoxy O stays at about 2.5 A).",
   "filter": "Track 1 = pro-ligand min(BR-SAScore, SAScore) <= 4.0 and tmc_sa_scorer.evaluate_coord_chem_gate(include_design2=True), as in run_track1_ablation.py",
   "physics": "recomputed 2026-12-25 with closed chelates (relax_smiles), all 78 with one protocol; the 2026-12-18 values are kept as *_first_pass. single model: 7net-omni matpes_pbe, run_phase2_sevenn_features.compute_precursor_physical_features (BDE_min over the usual cuts, simple non-overlapping dimer, not dimer v2). Project thresholds applied per model: BDE_min < 25, Delta E_dimer < -25 kcal/mol. NOT the 3-model 2/3-consensus flags (MACE-OMol, ORB not run).",
   "scripts": "physics: scripts/benchmark/run_literature_matched_series.py; filter values (lig_min, gate): scratch only (matched_pairs.py, score_track1.py), not in the repository; summary: scripts/benchmark/summarize_literature_matched_series.py (reproduces summary_first_pass from the first-pass fields: --check-first-pass)",
@@ -19,8 +19,8 @@
      "any_phys_flag": 3,
      "gate_or_phys_flag": 3,
      "fallback_or_error": 0,
-     "held": 12,
-     "held_no_gate": 12
+     "held": 3,
+     "held_no_gate": 3
     },
     "fail": {
      "n": 29,
@@ -31,8 +31,8 @@
      "any_phys_flag": 3,
      "gate_or_phys_flag": 5,
      "fallback_or_error": 0,
-     "held": 10,
-     "held_no_gate": 10
+     "held": 2,
+     "held_no_gate": 2
     },
     "cond": {
      "n": 2,
@@ -109,10 +109,22 @@
    ],
    "pair_concordance_bde": [
     [
-     0.612,
-     67
+     0.613,
+     111
     ],
     {
+     "S01_W_carbonyl_TGA": [
+      0.6,
+      5
+     ],
+     "S02_Au_dithiocarbamates": [
+      1.0,
+      4
+     ],
+     "S03_Ge_heteroleptic": [
+      0.57,
+      35
+     ],
      "S04_Ce_thd3_adducts": [
       1.0,
       4
@@ -145,10 +157,22 @@
    ],
    "pair_concordance_dimer": [
     [
-     0.612,
-     67
+     0.559,
+     111
     ],
     {
+     "S01_W_carbonyl_TGA": [
+      1.0,
+      5
+     ],
+     "S02_Au_dithiocarbamates": [
+      1.0,
+      4
+     ],
+     "S03_Ge_heteroleptic": [
+      0.34,
+      35
+     ],
      "S04_Ce_thd3_adducts": [
       0.0,
       4
@@ -203,10 +227,14 @@
     }
    },
    "spearman_residue_vs_bde": {
-    "n": 26,
-    "rho": 0.191,
-    "p": 0.35,
+    "n": 41,
+    "rho": -0.042,
+    "p": 0.793,
     "per_series": {
+     "S03_Ge_heteroleptic": {
+      "n": 12,
+      "rho": -0.45
+     },
      "S04_Ce_thd3_adducts": {
       "n": 4,
       "rho": 0.0
@@ -222,10 +250,14 @@
     }
    },
    "spearman_residue_vs_dimer": {
-    "n": 26,
-    "rho": -0.052,
-    "p": 0.802,
+    "n": 41,
+    "rho": -0.033,
+    "p": 0.836,
     "per_series": {
+     "S03_Ge_heteroleptic": {
+      "n": 12,
+      "rho": 0.45
+     },
      "S04_Ce_thd3_adducts": {
       "n": 4,
       "rho": -0.4
@@ -497,19 +529,17 @@
    "outcome": "fail",
    "tga_residue_pct": 48.9,
    "smiles": "Cc1cc(C)cc(C)c1->[W](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
-   "geometry_smiles": "Cc1cc(C)cc(C)c1->[W](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "geometry_smiles": "C[c]12->[W]3456(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[cH]1[c]->3(C)[cH]->4[c]->5(C)[cH]->62",
    "lig_min": 1.32,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 26.68,
-   "delta_e_dimer_kcal_mol": -7.34,
+   "bde_min_kcal_mol": 44.17,
+   "delta_e_dimer_kcal_mol": -4.84,
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 26.68,
    "delta_e_dimer_kcal_mol_first_pass": -7.34,
-   "relax_smiles": "Cc1cc(C)cc(C)c1->[W](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
-   "hold_reasons": [
-    "W 14 e-, 4 ligands"
-   ]
+   "relax_smiles": "C[c]12->[W]3456(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[cH]1[c]->3(C)[cH]->4[c]->5(C)[cH]->62",
+   "hold_reasons": []
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -614,19 +644,17 @@
    "outcome": "fail",
    "tga_residue_pct": 50.0,
    "smiles": "CCN(CC)C(=S)S[Au](Cl)Cl",
-   "geometry_smiles": "CCN(CC)C(=S)S[Au](Cl)Cl",
+   "geometry_smiles": "CCN(CC)C1=[S]->[Au+]([Cl])([Cl])<-[S-]1",
    "lig_min": 2.71,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 27.9,
-   "delta_e_dimer_kcal_mol": -2.79,
+   "bde_min_kcal_mol": 52.8,
+   "delta_e_dimer_kcal_mol": -6.95,
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 27.9,
    "delta_e_dimer_kcal_mol_first_pass": -2.79,
-   "relax_smiles": "CCN(CC)C(=S)S[Au](Cl)Cl",
-   "hold_reasons": [
-    "Au 14 e-, 3 ligands"
-   ]
+   "relax_smiles": "CCN(CC)C1=[S]->[Au+]([Cl])([Cl])<-[S-]1",
+   "hold_reasons": []
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -656,20 +684,18 @@
    "outcome": "cond",
    "tga_residue_pct": null,
    "smiles": "Cc1ccc(N(c2ccc(C)cc2)C(=S)S[Au](C)C)cc1",
-   "geometry_smiles": "Cc1ccc(N(c2ccc(C)cc2)C(=S)S[Au](C)C)cc1",
+   "geometry_smiles": "Cc1ccc(N(C2=[S]->[Au+]([CH3])([CH3])<-[S-]2)c2ccc(C)cc2)cc1",
    "lig_min": 2.17,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 53.0,
-   "delta_e_dimer_kcal_mol": -2.76,
+   "bde_min_kcal_mol": 52.64,
+   "delta_e_dimer_kcal_mol": -3.34,
    "outcome_verified": "fail",
    "verification_note": "LITNEG-043: authors: unlikely to make good ALD precursors",
    "bde_min_kcal_mol_first_pass": 52.98,
    "delta_e_dimer_kcal_mol_first_pass": -2.82,
-   "relax_smiles": "Cc1ccc(N(c2ccc(C)cc2)C(=S)S[Au](C)C)cc1",
-   "hold_reasons": [
-    "Au 14 e-, 3 ligands"
-   ]
+   "relax_smiles": "Cc1ccc(N(C2=[S]->[Au+]([CH3])([CH3])<-[S-]2)c2ccc(C)cc2)cc1",
+   "hold_reasons": []
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -678,19 +704,17 @@
    "outcome": "work",
    "tga_residue_pct": null,
    "smiles": "CCN(CC)C(=S)S[Au](C)C",
-   "geometry_smiles": "CCN(CC)C(=S)S[Au](C)C",
+   "geometry_smiles": "CCN(CC)C1=[S]->[Au+]([CH3])([CH3])<-[S-]1",
    "lig_min": 2.71,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 53.41,
-   "delta_e_dimer_kcal_mol": -1.35,
+   "bde_min_kcal_mol": 53.07,
+   "delta_e_dimer_kcal_mol": -2.64,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 53.4,
    "delta_e_dimer_kcal_mol_first_pass": -1.36,
-   "relax_smiles": "CCN(CC)C(=S)S[Au](C)C",
-   "hold_reasons": [
-    "Au 14 e-, 3 ligands"
-   ]
+   "relax_smiles": "CCN(CC)C1=[S]->[Au+]([CH3])([CH3])<-[S-]1",
+   "hold_reasons": []
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -699,19 +723,17 @@
    "outcome": "work",
    "tga_residue_pct": 5.0,
    "smiles": "CN(C)C(=S)S[Au](C)C",
-   "geometry_smiles": "CN(C)C(=S)S[Au](C)C",
+   "geometry_smiles": "CN(C)C1=[S]->[Au+]([CH3])([CH3])<-[S-]1",
    "lig_min": 2.82,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 53.02,
-   "delta_e_dimer_kcal_mol": -0.81,
+   "bde_min_kcal_mol": 53.52,
+   "delta_e_dimer_kcal_mol": -1.39,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 53.01,
    "delta_e_dimer_kcal_mol_first_pass": -0.79,
-   "relax_smiles": "CN(C)C(=S)S[Au](C)C",
-   "hold_reasons": [
-    "Au 14 e-, 3 ligands"
-   ]
+   "relax_smiles": "CN(C)C1=[S]->[Au+]([CH3])([CH3])<-[S-]1",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -720,19 +742,17 @@
    "outcome": "work",
    "tga_residue_pct": 3.4,
    "smiles": "Cl[Ge]O/C(C)=C\\C(C)=O",
-   "geometry_smiles": "Cl[Ge]O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "CC1=CC(C)=[O]->[Ge+]([Cl])<-[O-]1",
    "lig_min": 2.68,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 84.42,
-   "delta_e_dimer_kcal_mol": -0.13,
+   "bde_min_kcal_mol": 84.78,
+   "delta_e_dimer_kcal_mol": 0.29,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 84.42,
    "delta_e_dimer_kcal_mol_first_pass": -0.34,
-   "relax_smiles": "Cl[Ge]O/C(C)=C\\C(C)=O",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CC1=CC(C)=[O]->[Ge+]([Cl])<-[O-]1",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -741,19 +761,17 @@
    "outcome": "work",
    "tga_residue_pct": 0.0,
    "smiles": "Cl[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "geometry_smiles": "Cl[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CC(C)(C)C1=CC(=[O]->[Ge+]([Cl])<-[O-]1)C(C)(C)C",
    "lig_min": 2.67,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 58.2,
-   "delta_e_dimer_kcal_mol": -4.86,
+   "bde_min_kcal_mol": 85.15,
+   "delta_e_dimer_kcal_mol": 1.56,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 58.19,
    "delta_e_dimer_kcal_mol_first_pass": -4.9,
-   "relax_smiles": "Cl[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ge+]([Cl])<-[O-]1)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -762,19 +780,17 @@
    "outcome": "fail",
    "tga_residue_pct": 47.1,
    "smiles": "CCC(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
-   "geometry_smiles": "CCC(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "CC/C(=N/OC)[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1",
    "lig_min": 3.32,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 38.39,
-   "delta_e_dimer_kcal_mol": 1.57,
+   "bde_min_kcal_mol": 51.88,
+   "delta_e_dimer_kcal_mol": 3.22,
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 29.06,
    "delta_e_dimer_kcal_mol_first_pass": 1.57,
-   "relax_smiles": "CCC(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CC/C(=N/OC)[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -783,20 +799,18 @@
    "outcome": "cond",
    "tga_residue_pct": 15.4,
    "smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
-   "geometry_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)C(C)(C)C",
    "lig_min": 3.1,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 50.58,
-   "delta_e_dimer_kcal_mol": 1.43,
+   "bde_min_kcal_mol": 51.39,
+   "delta_e_dimer_kcal_mol": 1.46,
    "outcome_verified": "fail",
    "verification_note": "LITNEG-047: in the authors' poorly vaporizing group 3-7",
    "bde_min_kcal_mol_first_pass": 50.58,
    "delta_e_dimer_kcal_mol_first_pass": 1.44,
-   "relax_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -805,19 +819,17 @@
    "outcome": "fail",
    "tga_residue_pct": 32.2,
    "smiles": "CC(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
-   "geometry_smiles": "CC(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)C(C)C",
    "lig_min": 3.16,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 51.22,
-   "delta_e_dimer_kcal_mol": 2.06,
+   "bde_min_kcal_mol": 44.54,
+   "delta_e_dimer_kcal_mol": 2.27,
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 51.25,
    "delta_e_dimer_kcal_mol_first_pass": 1.85,
-   "relax_smiles": "CC(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -826,20 +838,18 @@
    "outcome": "cond",
    "tga_residue_pct": 18.1,
    "smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
-   "geometry_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)C(C)(C)C",
    "lig_min": 3.1,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 29.99,
-   "delta_e_dimer_kcal_mol": -0.8,
+   "bde_min_kcal_mol": 50.08,
+   "delta_e_dimer_kcal_mol": 1.01,
    "outcome_verified": "fail",
    "verification_note": "LITNEG-047: in the authors' poorly vaporizing group 3-7",
    "bde_min_kcal_mol_first_pass": 28.1,
    "delta_e_dimer_kcal_mol_first_pass": -0.8,
-   "relax_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -848,19 +858,17 @@
    "outcome": "fail",
    "tga_residue_pct": 42.9,
    "smiles": "c1ccccc1C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
-   "geometry_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)c1ccccc1",
    "lig_min": 2.68,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 51.58,
-   "delta_e_dimer_kcal_mol": 2.52,
+   "bde_min_kcal_mol": 43.04,
+   "delta_e_dimer_kcal_mol": 1.53,
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 51.33,
    "delta_e_dimer_kcal_mol_first_pass": 2.61,
-   "relax_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C)C=C(C)[O-]->1)c1ccccc1",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -869,19 +877,17 @@
    "outcome": "work",
    "tga_residue_pct": 7.1,
    "smiles": "CCC(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "geometry_smiles": "CCC(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CC/C(=N/OC)[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C",
    "lig_min": 3.32,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 30.38,
-   "delta_e_dimer_kcal_mol": -6.85,
+   "bde_min_kcal_mol": 44.96,
+   "delta_e_dimer_kcal_mol": 5.1,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 31.7,
    "delta_e_dimer_kcal_mol_first_pass": -3.06,
-   "relax_smiles": "CCC(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CC/C(=N/OC)[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -890,19 +896,17 @@
    "outcome": "work",
    "tga_residue_pct": 9.7,
    "smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "geometry_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)C(C)(C)C",
    "lig_min": 3.1,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 37.43,
-   "delta_e_dimer_kcal_mol": -0.29,
+   "bde_min_kcal_mol": 44.53,
+   "delta_e_dimer_kcal_mol": 0.33,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 37.43,
    "delta_e_dimer_kcal_mol_first_pass": -0.14,
-   "relax_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -911,19 +915,17 @@
    "outcome": "work",
    "tga_residue_pct": 4.6,
    "smiles": "CC(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "geometry_smiles": "CC(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)C(C)C",
    "lig_min": 3.16,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 36.93,
-   "delta_e_dimer_kcal_mol": 0.16,
+   "bde_min_kcal_mol": 50.22,
+   "delta_e_dimer_kcal_mol": -0.72,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 36.92,
    "delta_e_dimer_kcal_mol_first_pass": 0.17,
-   "relax_smiles": "CC(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -932,19 +934,17 @@
    "outcome": "work",
    "tga_residue_pct": 2.0,
    "smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "geometry_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)C(C)(C)C",
    "lig_min": 3.1,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 32.16,
-   "delta_e_dimer_kcal_mol": -0.76,
+   "bde_min_kcal_mol": 50.38,
+   "delta_e_dimer_kcal_mol": -0.68,
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 29.33,
    "delta_e_dimer_kcal_mol_first_pass": -0.8,
-   "relax_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CCO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -953,20 +953,18 @@
    "outcome": "cond",
    "tga_residue_pct": 12.5,
    "smiles": "c1ccccc1C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "geometry_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)c1ccccc1",
    "lig_min": 2.67,
    "gate_reasons": [],
    "filter_pass": true,
-   "bde_min_kcal_mol": 33.42,
-   "delta_e_dimer_kcal_mol": 2.56,
+   "bde_min_kcal_mol": 43.83,
+   "delta_e_dimer_kcal_mol": 2.7,
    "outcome_verified": "work",
    "verification_note": "LITNEG-047: complex 12 is in the authors' volatile tmhd group",
    "bde_min_kcal_mol_first_pass": 33.43,
    "delta_e_dimer_kcal_mol_first_pass": 2.56,
-   "relax_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
-   "hold_reasons": [
-    "Ge 6 e-, 2 ligands"
-   ]
+   "relax_smiles": "CO/N=C(\\[O][Ge+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C)c1ccccc1",
+   "hold_reasons": []
   },
   {
    "series": "S04_Ce_thd3_adducts",

@@ -367,7 +367,7 @@
 - Three relaxed structures were wrong. (C5H4SiMe3)2Ru: Si was taken as the center, BDE 46.0 -> 83.7 after the fix. [Cu(NHC)(maac)]: one arm lost, 19.0 kcal/mol above the chelate, 64.0 -> 48.9 with the retry. [Tm(tfaa)3(DME)]: one DME arm leaves in both tries, kept.
 - The only DB precursor with a lost donor, EXT-ALD-183 In(dmamp)3 (In-N 2.77 A, limit 2.769), closes with the retry: 0.13 kcal/mol lower, BDE_min 70.3 -> 58.6. The stored record still has the old geometry; no flag depends on it.
 - `pytest tests` in four parts: all pass except test_05, test_09 (environment) and test_20 (R2 0.473, bound 0.6, decision open).
-- Not stored: kappa2 forms of 12 Ge(II) and 4 Au(III) dithiocarbamates and eta6 (mes)W(CO)3 (all drawn open). 10 of 17 are 15 to 77 kcal/mol lower; the flag counts stay 7/29 and 6/44.
+- 17 compounds were still drawn open (12 Ge(II), 4 Au(III) dithiocarbamates, (mes)W(CO)3); corrected later the same day, see the entry on neutral-ligand loss.
 
 ## 2026-12-25 — MACE/ORB on the GPU, MACE-OMol in float64 (README decision 2026-12-25)
 
@@ -386,3 +386,12 @@
 - Matched series: 22 of 78 held (17 drawn open, 4 drawn as the monomer of a dimer or polymer, [Tm(tfaa)3(DME)] with a lost arm). Of the rest, gate or flags catch 5 of 19 failures and flag 3 of 32 working compounds (7/29 and 6/44 without the hold). Pair concordance BDE_min and Delta E_dimer both 0.612, but on 67 pairs instead of 114.
 - `_donor_pair_electron_count` missed an implicit H on the metal and the charge of C3R3+ (17 -> 18 for Ir/Rh(PF3)4H, 19 -> 18 for Ir(CO)3(tBu3Cyp), 16 -> 18 for WH2Cp2); no closed drawing changes. `compute_coordination_state["n_ve"]` still counts 19 for Ru/Ir diene complexes (not used by the check).
 - `index.html` and the figures are regenerated with the float64 MACE-OMol values and the hold counts.
+
+## 2026-12-25 — neutral-ligand loss temperature; last 17 open drawings of the matched series (README decision 2026-12-25)
+
+- `geometry_smiles` of 17 series compounds corrected and recomputed: 4 Au(III) dithiocarbamates kappa2, (mes)W(CO)3 eta6 (BDE_min 26.7 -> 44.2), Ge(acac)Cl and Ge(tmhd)Cl kappa2, 10 Ge(II) amides with only the diketonate kappa2. For the amides four starts were relaxed: with the amide drawn kappa2 as well, its alkoxy O left in 9 of 10. The stored start (C=N Z) is within 1 kcal/mol of the lowest minimum for 6 of 10 and within 8.2 for the others, so differences between the Ge compounds below that are not meaningful.
+- Series now: 5 held ([Au(Et2dtc)]n, three M(tBu2N3), [Tm(tfaa)3(DME)]); failures caught 5 of 27, working compounds flagged 3 of 41. Pair concordance BDE_min 0.613, Delta E_dimer 0.559 (111 pairs).
+- `run_neutral_ligand_loss.py`: 62 reactions (39 DB, 23 series), 168 Hessians with 2 workers, 1.9 GB; MACE-OMol/ORB energies 88 s. CO frequency 2114 cm-1 (2143 measured). MACE/ORB energies agree with the stored BDE cuts within 0.2 kcal/mol.
+- T_loss (C, 1 Torr, median of three models) against the source temperature of the paper: Ce(thd)3 DMDE 105, MOMA 131, phen 220, MEDA 259 (170); Tm(tfaa)3 DME -81, H2O -49, Tm(hfaa)3 H2O 5, DME 136 (100). All seven work/fail outcomes are on the right side. SevenNet alone puts all four Ce adducts at or below 33 C.
+- With T_loss in place of BDE < 25 for the neutral ligands (150 C when the paper gives no temperature): 5 of 27 and 0 of 41. BDE < 25 on the three-model median: 3 of 27 and 0 of 41, so the change from one model to three removes the false alarms and T_loss keeps the two Ce failures.
+- DB: T_loss < 150 C holds for the 9 precursors with a low-BDE flag and for Ni(PF3)4 (131). The two controls with that flag (NEG-003, NEG-008) have no neutral ligand. Flags not changed.

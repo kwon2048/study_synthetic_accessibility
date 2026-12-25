@@ -1,0 +1,1269 @@
+{
+ "metadata": {
+  "description": "Loss of a neutral ligand: Delta E per model, thermal terms at 423.15 K (1 bar), and the temperature where half of the complex is dissociated at 1 Torr (null above 2000 K).",
+  "script": "scripts/benchmark/run_neutral_ligand_loss.py",
+  "frequencies": "SevenNet-Omni (MatPES-PBE)",
+  "min_freq_cm": 100.0,
+  "pressure_pa": 133.322,
+  "n": 62
+ },
+ "records": [
+  {
+   "id": "series:[Tm(tfaa)3(DME)]",
+   "name": "[Tm(tfaa)3(DME)]",
+   "series": "S05_Tm_fluoroacac",
+   "outcome": "fail",
+   "hold_reasons": [
+    "O31 left the metal"
+   ],
+   "ligand": "COCCOC",
+   "geom_hash": "f964c987376e73f3",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.52,
+    "MACE-OMol": 13.37,
+    "ORB-v3-omol": 13.78
+   },
+   "delta_h_corr_kcal_mol": -2.17,
+   "delta_s_cal_mol_k": 44.6,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -273.0,
+    "MACE-OMol": -81.0,
+    "ORB-v3-omol": -75.0
+   },
+   "t_loss_median_c": -81.0,
+   "source_temp_c": 100.0
+  },
+  {
+   "id": "series:[Tm(tfaa)3(H2O)2]",
+   "name": "[Tm(tfaa)3(H2O)2]",
+   "series": "S05_Tm_fluoroacac",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "O",
+   "geom_hash": "98a2f5e8c44b8a45",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 6.83,
+    "MACE-OMol": 12.84,
+    "ORB-v3-omol": 14.22
+   },
+   "delta_h_corr_kcal_mol": -1.91,
+   "delta_s_cal_mol_k": 34.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -168.0,
+    "MACE-OMol": -49.0,
+    "ORB-v3-omol": -21.0
+   },
+   "t_loss_median_c": -49.0,
+   "source_temp_c": 100.0
+  },
+  {
+   "id": "EXT-ALD-156",
+   "name": "InMe3(THF)",
+   "ligand": "C1CC[O+]C1",
+   "geom_hash": "5f3f1b2b4d63c311",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 6.44,
+    "MACE-OMol": 13.52,
+    "ORB-v3-omol": 14.21
+   },
+   "delta_h_corr_kcal_mol": -1.89,
+   "delta_s_cal_mol_k": 36.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -173.0,
+    "MACE-OMol": -46.0,
+    "ORB-v3-omol": -33.0
+   },
+   "t_loss_median_c": -46.0
+  },
+  {
+   "id": "EXT-ALD-178",
+   "name": "GaMe3(CH3OCH2CH2NHtBu)",
+   "ligand": "COCC[NH+]C(C)(C)C",
+   "geom_hash": "393efb3a4daec75c",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 6.67,
+    "MACE-OMol": 17.05,
+    "ORB-v3-omol": 16.1
+   },
+   "delta_h_corr_kcal_mol": -2.32,
+   "delta_s_cal_mol_k": 46.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -194.0,
+    "MACE-OMol": -31.0,
+    "ORB-v3-omol": -46.0
+   },
+   "t_loss_median_c": -46.0
+  },
+  {
+   "id": "EXT-ALD-179",
+   "name": "GaMe3[MeO(CH2)2NHtBu]",
+   "ligand": "COCC[NH+]C(C)(C)C",
+   "geom_hash": "778c43761f980f2c",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 6.67,
+    "MACE-OMol": 17.05,
+    "ORB-v3-omol": 16.1
+   },
+   "delta_h_corr_kcal_mol": -2.31,
+   "delta_s_cal_mol_k": 46.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -194.0,
+    "MACE-OMol": -31.0,
+    "ORB-v3-omol": -46.0
+   },
+   "t_loss_median_c": -46.0
+  },
+  {
+   "id": "EXT-ALD-155",
+   "name": "InMe3(MeO(CH2)2NHtBu)",
+   "ligand": "COCC[NH+]C(C)(C)C",
+   "geom_hash": "173f232c78a346fe",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 6.6,
+    "MACE-OMol": 15.67,
+    "ORB-v3-omol": 16.44
+   },
+   "delta_h_corr_kcal_mol": -2.2,
+   "delta_s_cal_mol_k": 43.9,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -189.0,
+    "MACE-OMol": -43.0,
+    "ORB-v3-omol": -30.0
+   },
+   "t_loss_median_c": -43.0
+  },
+  {
+   "id": "EXT-ALD-140",
+   "name": "InMe3(NMe2Bu)",
+   "ligand": "CCCC[N+](C)C",
+   "geom_hash": "eeca1405ef72849e",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 8.48,
+    "MACE-OMol": 17.6,
+    "ORB-v3-omol": 18.88
+   },
+   "delta_h_corr_kcal_mol": -2.14,
+   "delta_s_cal_mol_k": 42.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -155.0,
+    "MACE-OMol": -5.0,
+    "ORB-v3-omol": 16.0
+   },
+   "t_loss_median_c": -5.0
+  },
+  {
+   "id": "series:[Tm(hfaa)3(H2O)2]",
+   "name": "[Tm(hfaa)3(H2O)2]",
+   "series": "S05_Tm_fluoroacac",
+   "outcome": "cond",
+   "hold_reasons": [],
+   "ligand": "O",
+   "geom_hash": "278a4764d43af7da",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 9.4,
+    "MACE-OMol": 15.44,
+    "ORB-v3-omol": 16.74
+   },
+   "delta_h_corr_kcal_mol": -1.81,
+   "delta_s_cal_mol_k": 33.9,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -114.0,
+    "MACE-OMol": 5.0,
+    "ORB-v3-omol": 31.0
+   },
+   "t_loss_median_c": 5.0,
+   "source_temp_c": 100.0
+  },
+  {
+   "id": "EXP_43",
+   "name": "Rh(PF3)4H",
+   "ligand": "FP(F)F",
+   "geom_hash": "6a33ee7532fc57df",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 15.89,
+    "MACE-OMol": 22.64,
+    "ORB-v3-omol": 18.42
+   },
+   "delta_h_corr_kcal_mol": -1.71,
+   "delta_s_cal_mol_k": 41.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -22.0,
+    "MACE-OMol": 94.0,
+    "ORB-v3-omol": 22.0
+   },
+   "t_loss_median_c": 22.0
+  },
+  {
+   "id": "EXP_45",
+   "name": "Pt(PF3)4",
+   "ligand": "FP(F)F",
+   "geom_hash": "2d5506d2dbae086c",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 16.87,
+    "MACE-OMol": 24.45,
+    "ORB-v3-omol": 20.67
+   },
+   "delta_h_corr_kcal_mol": -1.85,
+   "delta_s_cal_mol_k": 43.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -14.0,
+    "MACE-OMol": 113.0,
+    "ORB-v3-omol": 49.0
+   },
+   "t_loss_median_c": 49.0
+  },
+  {
+   "id": "EXP_41",
+   "name": "Ir(PF3)4H",
+   "ligand": "FP(F)F",
+   "geom_hash": "e8f7b407244dd608",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 12.13,
+    "MACE-OMol": 27.45,
+    "ORB-v3-omol": 22.93
+   },
+   "delta_h_corr_kcal_mol": -1.52,
+   "delta_s_cal_mol_k": 41.9,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -83.0,
+    "MACE-OMol": 179.0,
+    "ORB-v3-omol": 101.0
+   },
+   "t_loss_median_c": 101.0
+  },
+  {
+   "id": "series:Ce(thd)3(DMDE)",
+   "name": "Ce(thd)3(DMDE)",
+   "series": "S04_Ce_thd3_adducts",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CN(C)CCO",
+   "geom_hash": "7e1472e6f2084c49",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 7.26,
+    "MACE-OMol": 25.94,
+    "ORB-v3-omol": 26.81
+   },
+   "delta_h_corr_kcal_mol": -2.24,
+   "delta_s_cal_mol_k": 47.4,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -184.0,
+    "MACE-OMol": 105.0,
+    "ORB-v3-omol": 119.0
+   },
+   "t_loss_median_c": 105.0,
+   "source_temp_c": 170.0
+  },
+  {
+   "id": "EXT-ALD-141",
+   "name": "Ir(CO)3(tBu3Cyp)",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "dec12575d1afadac",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 25.11,
+    "MACE-OMol": 23.88,
+    "ORB-v3-omol": 9.72
+   },
+   "delta_h_corr_kcal_mol": -2.16,
+   "delta_s_cal_mol_k": 38.4,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 154.0,
+    "MACE-OMol": 131.0,
+    "ORB-v3-omol": -131.0
+   },
+   "t_loss_median_c": 131.0
+  },
+  {
+   "id": "EXP_46",
+   "name": "Ni(PF3)4",
+   "ligand": "FP(F)F",
+   "geom_hash": "8cc83dc8ce015df9",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 17.83,
+    "MACE-OMol": 27.88,
+    "ORB-v3-omol": 25.09
+   },
+   "delta_h_corr_kcal_mol": -1.88,
+   "delta_s_cal_mol_k": 42.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 6.0,
+    "MACE-OMol": 180.0,
+    "ORB-v3-omol": 131.0
+   },
+   "t_loss_median_c": 131.0
+  },
+  {
+   "id": "series:Ce(thd)3(MOMA)",
+   "name": "Ce(thd)3(MOMA)",
+   "series": "S04_Ce_thd3_adducts",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CNCCOC",
+   "geom_hash": "9f641b350e3484c1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 8.95,
+    "MACE-OMol": 27.56,
+    "ORB-v3-omol": 28.78
+   },
+   "delta_h_corr_kcal_mol": -2.54,
+   "delta_s_cal_mol_k": 46.6,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -161.0,
+    "MACE-OMol": 131.0,
+    "ORB-v3-omol": 151.0
+   },
+   "t_loss_median_c": 131.0,
+   "source_temp_c": 170.0
+  },
+  {
+   "id": "series:[Tm(hfaa)3(DME)]",
+   "name": "[Tm(hfaa)3(DME)]",
+   "series": "S05_Tm_fluoroacac",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "COCCOC",
+   "geom_hash": "956a469dc8bf6a20",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 11.07,
+    "MACE-OMol": 27.95,
+    "ORB-v3-omol": 28.31
+   },
+   "delta_h_corr_kcal_mol": -2.33,
+   "delta_s_cal_mol_k": 47.3,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -126.0,
+    "MACE-OMol": 136.0,
+    "ORB-v3-omol": 142.0
+   },
+   "t_loss_median_c": 136.0,
+   "source_temp_c": 100.0
+  },
+  {
+   "id": "EXP_44",
+   "name": "Ru(PF3)5",
+   "ligand": "FP(F)F",
+   "geom_hash": "0266a262743dded4",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 14.92,
+    "MACE-OMol": 31.71,
+    "ORB-v3-omol": 29.77
+   },
+   "delta_h_corr_kcal_mol": -1.81,
+   "delta_s_cal_mol_k": 42.3,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -42.0,
+    "MACE-OMol": 246.0,
+    "ORB-v3-omol": 212.0
+   },
+   "t_loss_median_c": 212.0
+  },
+  {
+   "id": "series:Ce(thd)3(phen)",
+   "name": "Ce(thd)3(phen)",
+   "series": "S04_Ce_thd3_adducts",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "c1cnc2c(c1)ccc1cccnc12",
+   "geom_hash": "91ba56b2f9162737",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 21.23,
+    "MACE-OMol": 33.46,
+    "ORB-v3-omol": 34.21
+   },
+   "delta_h_corr_kcal_mol": -1.43,
+   "delta_s_cal_mol_k": 49.6,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 33.0,
+    "MACE-OMol": 220.0,
+    "ORB-v3-omol": 232.0
+   },
+   "t_loss_median_c": 220.0,
+   "source_temp_c": 170.0
+  },
+  {
+   "id": "series:Ce(thd)3(MEDA)",
+   "name": "Ce(thd)3(MEDA)",
+   "series": "S04_Ce_thd3_adducts",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "CNCCN",
+   "geom_hash": "72381b3e77697555",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 19.19,
+    "MACE-OMol": 35.87,
+    "ORB-v3-omol": 36.44
+   },
+   "delta_h_corr_kcal_mol": -2.38,
+   "delta_s_cal_mol_k": 47.6,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -5.0,
+    "MACE-OMol": 259.0,
+    "ORB-v3-omol": 269.0
+   },
+   "t_loss_median_c": 259.0,
+   "source_temp_c": 170.0
+  },
+  {
+   "id": "EXP_21",
+   "name": "Cu(hfac)(vtms)",
+   "ligand": "C=C[Si](C)(C)C",
+   "geom_hash": "3579d460e1f50965",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 36.03,
+    "MACE-OMol": 36.34,
+    "ORB-v3-omol": 34.12
+   },
+   "delta_h_corr_kcal_mol": -1.55,
+   "delta_s_cal_mol_k": 47.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 274.0,
+    "MACE-OMol": 279.0,
+    "ORB-v3-omol": 244.0
+   },
+   "t_loss_median_c": 274.0
+  },
+  {
+   "id": "EXP_03",
+   "name": "Mo(CO)6",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "e4aa6b07eb9da7ea",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 35.3,
+    "MACE-OMol": 30.97,
+    "ORB-v3-omol": 27.86
+   },
+   "delta_h_corr_kcal_mol": -1.85,
+   "delta_s_cal_mol_k": 37.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 367.0,
+    "MACE-OMol": 283.0,
+    "ORB-v3-omol": 223.0
+   },
+   "t_loss_median_c": 283.0
+  },
+  {
+   "id": "series:[Ag(NHC)(acac)]",
+   "name": "[Ag(NHC)(acac)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "012f7616ada0dc36",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 38.07,
+    "MACE-OMol": 39.22,
+    "ORB-v3-omol": 40.81
+   },
+   "delta_h_corr_kcal_mol": -1.48,
+   "delta_s_cal_mol_k": 46.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 318.0,
+    "MACE-OMol": 337.0,
+    "ORB-v3-omol": 363.0
+   },
+   "t_loss_median_c": 337.0
+  },
+  {
+   "id": "series:[Ag(NHC)(maac)]",
+   "name": "[Ag(NHC)(maac)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "c2d9f51056c59440",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 39.45,
+    "MACE-OMol": 40.41,
+    "ORB-v3-omol": 42.25
+   },
+   "delta_h_corr_kcal_mol": -1.54,
+   "delta_s_cal_mol_k": 48.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 327.0,
+    "MACE-OMol": 343.0,
+    "ORB-v3-omol": 372.0
+   },
+   "t_loss_median_c": 343.0
+  },
+  {
+   "id": "EXP_06",
+   "name": "W(CO)6",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "5956712afd91ffb9",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 41.17,
+    "MACE-OMol": 34.14,
+    "ORB-v3-omol": 29.33
+   },
+   "delta_h_corr_kcal_mol": -1.59,
+   "delta_s_cal_mol_k": 37.5,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 480.0,
+    "MACE-OMol": 344.0,
+    "ORB-v3-omol": 252.0
+   },
+   "t_loss_median_c": 344.0
+  },
+  {
+   "id": "series:W(CO)6",
+   "name": "W(CO)6",
+   "series": "S01_W_carbonyl_TGA",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "df64b5889275b653",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 41.17,
+    "MACE-OMol": 34.14,
+    "ORB-v3-omol": 29.33
+   },
+   "delta_h_corr_kcal_mol": -1.59,
+   "delta_s_cal_mol_k": 37.5,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 480.0,
+    "MACE-OMol": 344.0,
+    "ORB-v3-omol": 252.0
+   },
+   "t_loss_median_c": 344.0
+  },
+  {
+   "id": "series:[Ag(NHC)(fod)]",
+   "name": "[Ag(NHC)(fod)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "5e948fe05c6f4862",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 39.96,
+    "MACE-OMol": 42.27,
+    "ORB-v3-omol": 44.05
+   },
+   "delta_h_corr_kcal_mol": -1.56,
+   "delta_s_cal_mol_k": 50.9,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 308.0,
+    "MACE-OMol": 344.0,
+    "ORB-v3-omol": 371.0
+   },
+   "t_loss_median_c": 344.0
+  },
+  {
+   "id": "EXT-ALD-052",
+   "name": "Ag(fod)(PEt3)",
+   "ligand": "CCP(CC)CC",
+   "geom_hash": "e93a921bcca3c88e",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 36.24,
+    "MACE-OMol": 40.08,
+    "ORB-v3-omol": 39.91
+   },
+   "delta_h_corr_kcal_mol": -2.02,
+   "delta_s_cal_mol_k": 45.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 289.0,
+    "MACE-OMol": 353.0,
+    "ORB-v3-omol": 350.0
+   },
+   "t_loss_median_c": 350.0
+  },
+  {
+   "id": "series:[Ag(NHC)(dmm)]",
+   "name": "[Ag(NHC)(dmm)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "a0c7814693af915d",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 40.62,
+    "MACE-OMol": 41.64,
+    "ORB-v3-omol": 43.6
+   },
+   "delta_h_corr_kcal_mol": -1.57,
+   "delta_s_cal_mol_k": 47.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 348.0,
+    "MACE-OMol": 365.0,
+    "ORB-v3-omol": 397.0
+   },
+   "t_loss_median_c": 365.0
+  },
+  {
+   "id": "PREC_MET_05",
+   "name": "CCTBA",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "cf760bce7f9a570c",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 36.57,
+    "MACE-OMol": 34.35,
+    "ORB-v3-omol": 38.91
+   },
+   "delta_h_corr_kcal_mol": -1.73,
+   "delta_s_cal_mol_k": 37.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 384.0,
+    "MACE-OMol": 342.0,
+    "ORB-v3-omol": 429.0
+   },
+   "t_loss_median_c": 384.0
+  },
+  {
+   "id": "EXT-ALD-161",
+   "name": "Ru(tBuAMD)2(CO)2",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "c98194d61661cef5",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 37.7,
+    "MACE-OMol": 37.89,
+    "ORB-v3-omol": 37.92
+   },
+   "delta_h_corr_kcal_mol": -1.98,
+   "delta_s_cal_mol_k": 39.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 385.0,
+    "MACE-OMol": 388.0,
+    "ORB-v3-omol": 389.0
+   },
+   "t_loss_median_c": 388.0
+  },
+  {
+   "id": "EXP_49",
+   "name": "Mo(PF3)6",
+   "ligand": "FP(F)F",
+   "geom_hash": "7562c2407140b80d",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 29.55,
+    "MACE-OMol": 40.22,
+    "ORB-v3-omol": 41.84
+   },
+   "delta_h_corr_kcal_mol": -1.68,
+   "delta_s_cal_mol_k": 43.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 204.0,
+    "MACE-OMol": 390.0,
+    "ORB-v3-omol": 418.0
+   },
+   "t_loss_median_c": 390.0
+  },
+  {
+   "id": "series:[Ag(NHC)(hfac)]",
+   "name": "[Ag(NHC)(hfac)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "4335eb4c490495c7",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 43.63,
+    "MACE-OMol": 46.17,
+    "ORB-v3-omol": 47.72
+   },
+   "delta_h_corr_kcal_mol": -1.6,
+   "delta_s_cal_mol_k": 48.6,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 387.0,
+    "MACE-OMol": 428.0,
+    "ORB-v3-omol": 453.0
+   },
+   "t_loss_median_c": 428.0
+  },
+  {
+   "id": "EXP_42",
+   "name": "[RhCl(PF3)2]2",
+   "ligand": "FP(F)F",
+   "geom_hash": "a8b473b597c11b52",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 45.64,
+    "MACE-OMol": 51.35,
+    "ORB-v3-omol": 47.43
+   },
+   "delta_h_corr_kcal_mol": -2.04,
+   "delta_s_cal_mol_k": 46.5,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 436.0,
+    "MACE-OMol": 531.0,
+    "ORB-v3-omol": 466.0
+   },
+   "t_loss_median_c": 466.0
+  },
+  {
+   "id": "series:(1,5-cod)W(CO)4",
+   "name": "(1,5-cod)W(CO)4",
+   "series": "S01_W_carbonyl_TGA",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "b288f4254a3bd860",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 41.19,
+    "MACE-OMol": 51.01,
+    "ORB-v3-omol": 33.76
+   },
+   "delta_h_corr_kcal_mol": -1.83,
+   "delta_s_cal_mol_k": 37.4,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 477.0,
+    "MACE-OMol": 668.0,
+    "ORB-v3-omol": 333.0
+   },
+   "t_loss_median_c": 477.0
+  },
+  {
+   "id": "series:[Cu(NHC)(acac)]",
+   "name": "[Cu(NHC)(acac)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "f3e22d19c6e80ca7",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 47.99,
+    "MACE-OMol": 44.8,
+    "ORB-v3-omol": 46.08
+   },
+   "delta_h_corr_kcal_mol": -1.11,
+   "delta_s_cal_mol_k": 45.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 512.0,
+    "MACE-OMol": 457.0,
+    "ORB-v3-omol": 479.0
+   },
+   "t_loss_median_c": 479.0
+  },
+  {
+   "id": "series:[Cu(NHC)(maac)]",
+   "name": "[Cu(NHC)(maac)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "95da94b5f41b1ca4",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 48.86,
+    "MACE-OMol": 46.2,
+    "ORB-v3-omol": 47.02
+   },
+   "delta_h_corr_kcal_mol": -1.13,
+   "delta_s_cal_mol_k": 46.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 512.0,
+    "MACE-OMol": 467.0,
+    "ORB-v3-omol": 481.0
+   },
+   "t_loss_median_c": 481.0
+  },
+  {
+   "id": "series:[Cu(NHC)(fod)]",
+   "name": "[Cu(NHC)(fod)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "c6c3716e526f65fd",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 50.83,
+    "MACE-OMol": 48.65,
+    "ORB-v3-omol": 50.13
+   },
+   "delta_h_corr_kcal_mol": -1.33,
+   "delta_s_cal_mol_k": 48.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 508.0,
+    "MACE-OMol": 472.0,
+    "ORB-v3-omol": 496.0
+   },
+   "t_loss_median_c": 496.0
+  },
+  {
+   "id": "EXP_48",
+   "name": "Fe(PF3)5",
+   "ligand": "FP(F)F",
+   "geom_hash": "66b2717b72c71485",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 27.43,
+    "MACE-OMol": 64.5,
+    "ORB-v3-omol": 51.93
+   },
+   "delta_h_corr_kcal_mol": -2.14,
+   "delta_s_cal_mol_k": 49.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 115.0,
+    "MACE-OMol": 698.0,
+    "ORB-v3-omol": 497.0
+   },
+   "t_loss_median_c": 497.0
+  },
+  {
+   "id": "EXT-ALD-100",
+   "name": "Ru(DMBD)(CO)3",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "0f10c19178cc1292",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 43.5,
+    "MACE-OMol": 45.89,
+    "ORB-v3-omol": 41.34
+   },
+   "delta_h_corr_kcal_mol": -1.52,
+   "delta_s_cal_mol_k": 39.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 504.0,
+    "MACE-OMol": 549.0,
+    "ORB-v3-omol": 463.0
+   },
+   "t_loss_median_c": 504.0
+  },
+  {
+   "id": "EXP_16",
+   "name": "CpCo(CO)2",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "cbae8c3e6f4f55c6",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 43.83,
+    "MACE-OMol": 42.34,
+    "ORB-v3-omol": 41.17
+   },
+   "delta_h_corr_kcal_mol": -1.67,
+   "delta_s_cal_mol_k": 37.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 535.0,
+    "MACE-OMol": 506.0,
+    "ORB-v3-omol": 483.0
+   },
+   "t_loss_median_c": 506.0
+  },
+  {
+   "id": "series:[Cu(NHC)(dmm)]",
+   "name": "[Cu(NHC)(dmm)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "e8c39b9e6b1068b1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 50.87,
+    "MACE-OMol": 48.37,
+    "ORB-v3-omol": 49.39
+   },
+   "delta_h_corr_kcal_mol": -1.08,
+   "delta_s_cal_mol_k": 46.5,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 542.0,
+    "MACE-OMol": 500.0,
+    "ORB-v3-omol": 517.0
+   },
+   "t_loss_median_c": 517.0
+  },
+  {
+   "id": "EXT-ALD-146",
+   "name": "Ru(TMM)(CO)3",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "2c17b58231a47665",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 48.89,
+    "MACE-OMol": 45.03,
+    "ORB-v3-omol": 42.62
+   },
+   "delta_h_corr_kcal_mol": -1.65,
+   "delta_s_cal_mol_k": 38.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 620.0,
+    "MACE-OMol": 546.0,
+    "ORB-v3-omol": 500.0
+   },
+   "t_loss_median_c": 546.0
+  },
+  {
+   "id": "series:[Cu(NHC)(hfac)]",
+   "name": "[Cu(NHC)(hfac)]",
+   "series": "S07_NHC_Cu_Ag",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "CC(C)(C)N1CN(C(C)(C)C)C=C1",
+   "geom_hash": "29acfe3182e659ce",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 53.3,
+    "MACE-OMol": 51.87,
+    "ORB-v3-omol": 52.56
+   },
+   "delta_h_corr_kcal_mol": -1.46,
+   "delta_s_cal_mol_k": 47.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 568.0,
+    "MACE-OMol": 544.0,
+    "ORB-v3-omol": 555.0
+   },
+   "t_loss_median_c": 555.0
+  },
+  {
+   "id": "EXT-ALD-204",
+   "name": "RuCp(CO)2((CH2)3N(CH3)2)",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "dc2a7b9c7dc41647",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 45.41,
+    "MACE-OMol": 56.67,
+    "ORB-v3-omol": 48.33
+   },
+   "delta_h_corr_kcal_mol": -2.59,
+   "delta_s_cal_mol_k": 39.3,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 514.0,
+    "MACE-OMol": 725.0,
+    "ORB-v3-omol": 569.0
+   },
+   "t_loss_median_c": 569.0
+  },
+  {
+   "id": "EXT-ALD-114",
+   "name": "Ru(CO)2(mhdk)2",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "b2300b83cff66019",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 48.09,
+    "MACE-OMol": 44.45,
+    "ORB-v3-omol": 45.63
+   },
+   "delta_h_corr_kcal_mol": -1.46,
+   "delta_s_cal_mol_k": 37.3,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 621.0,
+    "MACE-OMol": 550.0,
+    "ORB-v3-omol": 573.0
+   },
+   "t_loss_median_c": 573.0
+  },
+  {
+   "id": "EXT-ALD-163",
+   "name": "RuCp(CO)2Et",
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "b01ffbc618dbd63a",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 47.15,
+    "MACE-OMol": 57.78,
+    "ORB-v3-omol": 48.89
+   },
+   "delta_h_corr_kcal_mol": -2.29,
+   "delta_s_cal_mol_k": 39.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 545.0,
+    "MACE-OMol": 744.0,
+    "ORB-v3-omol": 578.0
+   },
+   "t_loss_median_c": 578.0
+  },
+  {
+   "id": "EXP_17",
+   "name": "Co(tBu2DAD)2",
+   "ligand": "CC(C)(C)N=CC=NC(C)(C)C",
+   "geom_hash": "66b5bb4f30ec5f08",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 61.42,
+    "MACE-OMol": 62.05,
+    "ORB-v3-omol": 63.93
+   },
+   "delta_h_corr_kcal_mol": -1.33,
+   "delta_s_cal_mol_k": 54.3,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 601.0,
+    "MACE-OMol": 611.0,
+    "ORB-v3-omol": 639.0
+   },
+   "t_loss_median_c": 611.0
+  },
+  {
+   "id": "EXP_47",
+   "name": "AuCl(PF3)",
+   "ligand": "FP(F)F",
+   "geom_hash": "c3ee5ed446d5431c",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 43.91,
+    "MACE-OMol": 52.42,
+    "ORB-v3-omol": 47.47
+   },
+   "delta_h_corr_kcal_mol": -1.62,
+   "delta_s_cal_mol_k": 36.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 544.0,
+    "MACE-OMol": 714.0,
+    "ORB-v3-omol": 615.0
+   },
+   "t_loss_median_c": 615.0
+  },
+  {
+   "id": "series:(1,5-cod)W(CO)4",
+   "name": "(1,5-cod)W(CO)4",
+   "series": "S01_W_carbonyl_TGA",
+   "outcome": "work",
+   "hold_reasons": [],
+   "ligand": "C1=CCC/C=C/CC1",
+   "geom_hash": "b288f4254a3bd860",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 50.74,
+    "MACE-OMol": 68.9,
+    "ORB-v3-omol": 55.85
+   },
+   "delta_h_corr_kcal_mol": 0.7,
+   "delta_s_cal_mol_k": 49.4,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 532.0,
+    "MACE-OMol": 832.0,
+    "ORB-v3-omol": 616.0
+   },
+   "t_loss_median_c": 616.0
+  },
+  {
+   "id": "EXP_40",
+   "name": "[IrCl(PF3)2]2",
+   "ligand": "FP(F)F",
+   "geom_hash": "938a2b03984bbc26",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 59.92,
+    "MACE-OMol": 67.04,
+    "ORB-v3-omol": 58.06
+   },
+   "delta_h_corr_kcal_mol": -2.1,
+   "delta_s_cal_mol_k": 47.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 667.0,
+    "MACE-OMol": 787.0,
+    "ORB-v3-omol": 636.0
+   },
+   "t_loss_median_c": 667.0
+  },
+  {
+   "id": "EXT-ALD-201",
+   "name": "Ru(thd)2(cod)",
+   "ligand": "C1=CCCC=CCC1",
+   "geom_hash": "767ffb1414545b4b",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 26.09,
+    "MACE-OMol": 65.5,
+    "ORB-v3-omol": 67.31
+   },
+   "delta_h_corr_kcal_mol": -1.28,
+   "delta_s_cal_mol_k": 52.6,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 93.0,
+    "MACE-OMol": 687.0,
+    "ORB-v3-omol": 715.0
+   },
+   "t_loss_median_c": 687.0
+  },
+  {
+   "id": "series:(mes)W(CO)3",
+   "name": "(mes)W(CO)3",
+   "series": "S01_W_carbonyl_TGA",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "[C-]#[O+]",
+   "geom_hash": "69ec8eff73fd66c6",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 50.58,
+    "MACE-OMol": 54.29,
+    "ORB-v3-omol": 45.95
+   },
+   "delta_h_corr_kcal_mol": -0.26,
+   "delta_s_cal_mol_k": 35.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 728.0,
+    "MACE-OMol": 805.0,
+    "ORB-v3-omol": 633.0
+   },
+   "t_loss_median_c": 728.0
+  },
+  {
+   "id": "EXT-ALD-145",
+   "name": "Ru(EBCHD)",
+   "ligand": "CCc1ccccc1",
+   "geom_hash": "953927275de8f802",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 41.46,
+    "MACE-OMol": 62.53,
+    "ORB-v3-omol": 73.6
+   },
+   "delta_h_corr_kcal_mol": 0.68,
+   "delta_s_cal_mol_k": 43.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 455.0,
+    "MACE-OMol": 843.0,
+    "ORB-v3-omol": 1052.0
+   },
+   "t_loss_median_c": 843.0
+  },
+  {
+   "id": "EXT-ALD-128",
+   "name": "Ru(IMBCH)",
+   "ligand": "Cc1ccc(C(C)C)cc1",
+   "geom_hash": "1f896409b0870c64",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 41.59,
+    "MACE-OMol": 64.5,
+    "ORB-v3-omol": 76.39
+   },
+   "delta_h_corr_kcal_mol": 0.55,
+   "delta_s_cal_mol_k": 43.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 456.0,
+    "MACE-OMol": 878.0,
+    "ORB-v3-omol": 1104.0
+   },
+   "t_loss_median_c": 878.0
+  },
+  {
+   "id": "EXT-ALD-145",
+   "name": "Ru(EBCHD)",
+   "ligand": "CCC1=CC=CCC1",
+   "geom_hash": "953927275de8f802",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 61.34,
+    "MACE-OMol": 74.61,
+    "ORB-v3-omol": 84.5
+   },
+   "delta_h_corr_kcal_mol": 0.36,
+   "delta_s_cal_mol_k": 47.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 735.0,
+    "MACE-OMol": 964.0,
+    "ORB-v3-omol": 1137.0
+   },
+   "t_loss_median_c": 964.0
+  },
+  {
+   "id": "EXT-ALD-100",
+   "name": "Ru(DMBD)(CO)3",
+   "ligand": "C=C(C)C(=C)C",
+   "geom_hash": "0f10c19178cc1292",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 57.22,
+    "MACE-OMol": 78.19,
+    "ORB-v3-omol": 91.74
+   },
+   "delta_h_corr_kcal_mol": -0.67,
+   "delta_s_cal_mol_k": 48.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 630.0,
+    "MACE-OMol": 981.0,
+    "ORB-v3-omol": 1211.0
+   },
+   "t_loss_median_c": 981.0
+  },
+  {
+   "id": "EXT-ALD-128",
+   "name": "Ru(IMBCH)",
+   "ligand": "C1=CCCC=C1",
+   "geom_hash": "1f896409b0870c64",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 65.25,
+    "MACE-OMol": 78.37,
+    "ORB-v3-omol": 86.78
+   },
+   "delta_h_corr_kcal_mol": 0.34,
+   "delta_s_cal_mol_k": 46.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 825.0,
+    "MACE-OMol": 1058.0,
+    "ORB-v3-omol": 1209.0
+   },
+   "t_loss_median_c": 1058.0
+  },
+  {
+   "id": "series:(mes)W(CO)3",
+   "name": "(mes)W(CO)3",
+   "series": "S01_W_carbonyl_TGA",
+   "outcome": "fail",
+   "hold_reasons": [],
+   "ligand": "Cc1cc(C)cc(C)c1",
+   "geom_hash": "69ec8eff73fd66c6",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 44.17,
+    "MACE-OMol": 91.39,
+    "ORB-v3-omol": 76.37
+   },
+   "delta_h_corr_kcal_mol": 3.44,
+   "delta_s_cal_mol_k": 44.0,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 546.0,
+    "MACE-OMol": 1450.0,
+    "ORB-v3-omol": 1155.0
+   },
+   "t_loss_median_c": 1155.0
+  },
+  {
+   "id": "EXT-ALD-143",
+   "name": "Ir(CpMe)(CHD)",
+   "ligand": "C1=CCCC=C1",
+   "geom_hash": "f82aed03d32bc0cc",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 88.17,
+    "MACE-OMol": 114.85,
+    "ORB-v3-omol": 113.67
+   },
+   "delta_h_corr_kcal_mol": -0.56,
+   "delta_s_cal_mol_k": 48.1,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 1159.0,
+    "MACE-OMol": 1623.0,
+    "ORB-v3-omol": 1602.0
+   },
+   "t_loss_median_c": 1602.0
+  },
+  {
+   "id": "EXT-ALD-126",
+   "name": "Ir(CpEt)(CHD)",
+   "ligand": "C1=CCCC=C1",
+   "geom_hash": "d246a5d51687fc25",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 88.07,
+    "MACE-OMol": 114.73,
+    "ORB-v3-omol": 113.79
+   },
+   "delta_h_corr_kcal_mol": -0.54,
+   "delta_s_cal_mol_k": 47.7,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 1169.0,
+    "MACE-OMol": 1637.0,
+    "ORB-v3-omol": 1620.0
+   },
+   "t_loss_median_c": 1620.0
+  },
+  {
+   "id": "EXT-ALD-189",
+   "name": "Ir(CpMe)(COD)",
+   "ligand": "C1=CCCC=CCC1",
+   "geom_hash": "2b861b56ab1deadd",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 95.74,
+    "MACE-OMol": 119.49,
+    "ORB-v3-omol": 119.58
+   },
+   "delta_h_corr_kcal_mol": 0.29,
+   "delta_s_cal_mol_k": 51.2,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 1228.0,
+    "MACE-OMol": 1624.0,
+    "ORB-v3-omol": 1625.0
+   },
+   "t_loss_median_c": 1624.0
+  },
+  {
+   "id": "EXT-ALD-142",
+   "name": "Ir(CpEt)(cod)",
+   "ligand": "C1=CCCC=CCC1",
+   "geom_hash": "b438beec3fdaa618",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 96.17,
+    "MACE-OMol": 119.89,
+    "ORB-v3-omol": 120.41
+   },
+   "delta_h_corr_kcal_mol": 0.3,
+   "delta_s_cal_mol_k": 50.8,
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 1245.0,
+    "MACE-OMol": 1643.0,
+    "ORB-v3-omol": 1652.0
+   },
+   "t_loss_median_c": 1643.0
+  }
+ ]
+}
