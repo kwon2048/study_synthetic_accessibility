@@ -263,6 +263,54 @@ def _rot(v, ang):
     return np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]])
 
 
+def place_ligands(mol, metal):
+    """Give ``mol`` 2D coordinates with each ligand laid out on its own and turned to its place around ``metal``.
+
+    A chelate or a pi ligand (dummy star) gets twice the angle of a one-donor ligand. RDKit's own layout puts the
+    third chelate of M(acac)3 on top of the metal.
+    """
+    free = Chem.RWMol(mol)
+    donors = [nb.GetIdx() for nb in mol.GetAtomWithIdx(metal).GetNeighbors()]
+    for d in donors:
+        free.RemoveBond(metal, d)
+    ligands = [(f, [d for d in donors if d in f]) for f in Chem.GetMolFrags(free) if metal not in f]
+    ligands.sort(key=lambda t: -len(t[1]))
+    weights = [2 if len(mine) > 1 or mol.GetAtomWithIdx(mine[0]).GetAtomicNum() == 0 else 1 for _, mine in ligands]
+    conf = Chem.Conformer(mol.GetNumAtoms())
+    conf.Set3D(False)
+    angle = math.pi / 2
+    for k, (ligand, mine) in enumerate(ligands):
+        slot = 2 * math.pi * weights[k] / sum(weights)
+        angle += slot / 2 if k else 0.0
+        keep = sorted([*ligand, metal])
+        part = Chem.RWMol(mol)
+        for i in sorted(set(range(mol.GetNumAtoms())) - set(keep), reverse=True):
+            part.RemoveAtom(i)
+        rdDepictor.Compute2DCoords(part)
+        L = {i: np.array([p.x, p.y]) for i, p in zip(keep, (part.GetConformer().GetAtomPosition(j) for j in range(len(keep))))}
+        L = {i: p - L[metal] for i, p in L.items()}
+        out = np.mean([L[d] for d in mine], axis=0)
+        L = {i: _rot(p, -math.atan2(out[1], out[0])) for i, p in L.items()}  # ligand on the +x axis
+        push = 0.4
+        if len(mine) == 2:
+            path = Chem.GetShortestPath(free, *mine)
+            half = abs(L[mine[0]][1] - L[mine[1]][1]) / 2
+            crowded = len(path) == 3 and slot < 2.2  # three four-membered rings
+            push = max(0.0, half / math.tan(0.45 if crowded else min(0.3 * slot, 0.75)) - np.linalg.norm(out))
+            for d, ring_nb in ((mine[0], path[1]), (mine[1], path[-2])):  # fold the donor substituents outwards
+                cut = Chem.RWMol(free)
+                cut.RemoveBond(d, ring_nb)
+                branch = next(f for f in Chem.GetMolFrags(cut) if d in f)
+                turn = -math.copysign(math.radians(50 if crowded else 30), L[d][1])
+                L.update({i: L[d] + _rot(L[i] - L[d], turn) for i in branch})
+        for i in ligand:
+            x, y = _rot(L[i] + np.array([push, 0.0]), angle)
+            conf.SetAtomPosition(i, Point3D(float(x), float(y), 0.0))
+        angle += slot / 2
+    mol.RemoveAllConformers()
+    mol.AddConformer(conf, assignId=True)
+
+
 def layout(mol):
     """Return ``(draw_mol, extras)`` or ``None``; ``extras`` = lines and circles in molecule coordinates."""
     found = find_hapto_groups(mol)
@@ -296,7 +344,10 @@ def layout(mol):
     skm.UpdatePropertyCache(strict=False)
     Chem.FastFindRings(skm)
     rdDepictor.SetPreferCoordGen(False)
-    rdDepictor.Compute2DCoords(skm)
+    if skm.GetRingInfo().NumAtomRings(mp[m]):
+        place_ligands(skm, mp[m])
+    else:
+        rdDepictor.Compute2DCoords(skm)
     sc = skm.GetConformer()
     P = {}
     origin = np.array([sc.GetAtomPosition(mp[m]).x, sc.GetAtomPosition(mp[m]).y])

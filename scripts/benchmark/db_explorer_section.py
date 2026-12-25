@@ -166,6 +166,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     NOTATION_ALIAS_TARGET = {
         "EXT-ALD-133": "EXT-ALD-121",  # [Ga(NMe2)3]2 == Ga2(NMe2)6
         "EXT-ALD-179": "EXT-ALD-178",  # GaMe3[MeO(CH2)2NHtBu] == GaMe3(CH3OCH2CH2NHtBu)
+        "EXT-ALD-170": "EXT-ALD-149",  # Ga(triaz)3 == Ga(iPr-triaz)3
     }
     pending_notation_aliases = []
 
@@ -750,7 +751,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     _ACAC = "O/C(C)=C\\C(C)=O"
     _HFAC = "O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F"
     _FOD = "O/C(C(C)(C)C)=C\\C(=O)C(F)(F)C(F)(F)C(F)(F)F"
-    _OD = "O/C(CC)=C\\C(=O)CC"
+    _OD = "O/C(C)=C\\C(=O)CCCC"  # octane-2,4-dionate
     _DMAMP = "OC(C)(C)CN(C)C"
     _DMAMB = "OC(C)(CC)CN(C)C"
     # pi-ligand complexes use RDKit dative bonds from every coordinated atom (eta5-Cp^- / pyrrolyl^-,
@@ -792,7 +793,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Ti(OMe)4": "CO[Ti](OC)(OC)OC",
         "V(NEtMe)4": "CCN(C)[V](N(C)CC)(N(C)CC)N(C)CC",
         "ZnMe2": "C[Zn]C",
-        "[Cu(sBuAMD)]2": "CCC(C)N=C(C)N(C(C)CC)[Cu]",
+        "[Cu(sBuAMD)]2": "CCC(C)N1C(C)=N(C(C)CC)->[Cu]N(C(C)CC)C(C)=N(C(C)CC)->[Cu]1",
         "Co(thd)2": f"[Co]({_THD}){_THD}",
         "KOtBu": "[K]OC(C)(C)C",
         "Ni(dmamb)2": f"[Ni]({_DMAMB}){_DMAMB}",
@@ -821,8 +822,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "SbCl3": "Cl[Sb](Cl)Cl",
         "SnEt4": "CC[Sn](CC)(CC)CC",
         "GaNp3": "CC(C)(C)C[Ga](CC(C)(C)C)CC(C)(C)C",
-        "In(triaz)3": "CN=NN(C)[In](N(C)N=NC)N(C)N=NC",
-        "Ga(triaz)3": "CN=NN(C)[Ga](N(C)N=NC)N(C)N=NC",
+        "In(triaz)3": "CC(C)N=NN(C(C)C)[In](N(C(C)C)N=NC(C)C)N(C(C)C)N=NC(C)C",
+        "Ga(triaz)3": "CC(C)N=NN(C(C)C)[Ga](N(C(C)C)N=NC(C)C)N(C(C)C)N=NC(C)C",
         "In(dpguan)3": "CN(C)C(=NC(C)C)N(C(C)C)[In](N(C(C)C)C(=NC(C)C)N(C)C)N(C(C)C)C(=NC(C)C)N(C)C",
         "InMe2(NtBu(CH2)2(CH3)2OMe)": "C[In](C)N(C(C)(C)C)CC(C)(C)OC",
         "Ru(CpEtMe)2": "CC[c]12->[Ru+2]3456789(<-[cH]([cH]->3[c]->41C)[cH-]->52)<-[cH]1[cH]->6[c]->7(C)[c]->8(CC)[cH-]->91",

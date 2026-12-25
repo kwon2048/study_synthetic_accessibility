@@ -258,7 +258,7 @@ def build_ligand_decomposition_card(precursors: List[Dict[str, Any]], mlip_label
           <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:10px 14px; margin-top:12px; font-size:0.8rem; color:#7c2d12; line-height:1.6;">
             <strong>읽는 법과 한계:</strong> (1) 한 프리커서가 여러 계열을 가지면 각 계열에 모두 셉니다. 계열은 첫 번째로 맞는 규칙 하나로 정하므로, 아미노알콕사이드(dmamp)는 알콕사이드, 킬레이트 다이아민은 다이알킬아마이드로 들어갑니다.
             (2) 근거 표시는 <strong>문헌</strong>(해당 리간드 계열을 다룬 논문), <strong>교과서</strong>(Crabtree, <em>The Organometallic Chemistry of the Transition Metals</em>, 6판, Wiley 2014; Hartwig, <em>Organotransition Metal Chemistry</em>, University Science Books 2010 등 일반 유기금속 화학), <strong>본 보고서</strong>(Section 07 CI-NEB와 uMLIP 앙상블)로 나눕니다. "개별 논문 미확인"으로 표시한 행은 일반 지식에 기댄 것이므로 인용 전에 원문 확인이 필요합니다.
-            (3) β-다이케토네이트는 양쪽 O가 결합한 킬레이트(κ<sup>2</sup>)로 계산했습니다. 아미디네이트·트리아제나이드 일부는 아직 SMILES에 한쪽 결합(κ<sup>1</sup>)으로 그려져 있어 BDE<sub>min</sub>이 실제보다 낮게 나올 수 있습니다.
+            (3) β-다이케토네이트·아미디네이트·트리아제나이드·아미노알콕사이드는 SMILES에 한쪽 결합(κ<sup>1</sup>)으로 그려져 있어도 양쪽이 결합한 킬레이트(κ<sup>2</sup>)로 계산했습니다.
             (4) 경로는 기상 단분자 분해 기준입니다. 실제 공정에서는 성장 표면(&ndash;OH, 금속 표면)이 분해를 촉매해 상한 온도가 더 낮아질 수 있습니다.
           </div>
         </div>"""

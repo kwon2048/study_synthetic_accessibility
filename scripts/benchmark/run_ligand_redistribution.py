@@ -38,8 +38,8 @@ import mlip  # noqa: E402
 
 EXT = os.path.join(ROOT, "database", "external")
 GEOMS_IN = mlip.derived_path("ensemble_geoms_198.json")
-# SevenNet species geometries/energies of the active MLIP; MACE/ORB single points were taken on the
-# 7net-0 species geometries (database/mlip/7net-0) and are reused as they are.
+# SevenNet species geometries/energies of the active MLIP; MACE/ORB single points are taken on the same geometries
+# (rerun --mode eval-mace and eval-orb whenever --mode sevenn or refine changes a species).
 SPECIES_OUT = mlip.data_path("ligand_redistribution_species.json")
 MACE_OUT = mlip.data_path("ligand_redistribution_sp.json", "mace")
 ORB_OUT = mlip.data_path("ligand_redistribution_sp.json", "orb-v3-omol")
@@ -85,7 +85,14 @@ def _embed(smi: str, seed: int):
     from rdkit import Chem
     from rdkit.Chem import AllChem
 
-    mol = Chem.AddHs(Chem.MolFromSmiles(smi))
+    from element_physics import chelate_groups, close_kappa1_chelates, find_central_atom_intrinsic
+    from hapticity import embed_chelate_3d
+
+    mol = Chem.AddHs(Chem.MolFromSmiles(close_kappa1_chelates(smi)))
+    center = find_central_atom_intrinsic(mol)[0]
+    pos = embed_chelate_3d(mol, center, seed) if chelate_groups(mol, center) else None
+    if pos is not None:
+        return [a.GetSymbol() for a in mol.GetAtoms()], pos
     params = AllChem.ETKDGv3()
     params.randomSeed = seed
     ok = AllChem.EmbedMolecule(mol, params)
@@ -95,10 +102,9 @@ def _embed(smi: str, seed: int):
         params.enforceChirality = False
         ok = AllChem.EmbedMolecule(mol, params)
     if ok < 0:
-        from element_physics import find_central_atom_intrinsic
         from tmc_sa_scorer import build_coordination_template_3d
 
-        tpl = build_coordination_template_3d(mol, find_central_atom_intrinsic(mol)[0])
+        tpl = build_coordination_template_3d(mol, center)
         if tpl is None:
             return None
         mol = tpl[0]
@@ -106,8 +112,10 @@ def _embed(smi: str, seed: int):
 
 
 def _relax_species(smi: str) -> Dict[str, Any]:
+    import torch
     from run_phase2_sevenn_features import relax_atoms_sevenn
 
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     best: Optional[Dict[str, Any]] = None
     tried = 0
     for seed in SEEDS:
@@ -155,9 +163,11 @@ def run_sevenn(workers: int) -> None:
 
 def _refine_one(sp: Dict[str, Any]) -> Dict[str, Any]:
     """Continue SevenNet-0 relaxation from the stored best geometry (LBFGS 800 steps, FIRE fallback)."""
+    import torch
     from ase import Atoms
     from ase.optimize import FIRE, LBFGS
 
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     atoms = Atoms(symbols=sp["syms"], positions=np.asarray(sp["pos"], dtype=float),
                   cell=[50.0] * 3, pbc=[False] * 3)
     atoms.calc = _CALC
@@ -197,12 +207,14 @@ def run_refine(workers: int) -> None:
 
 def _relax_variant(job: Tuple[str, Tuple[int, ...]]) -> Dict[str, Any]:
     """Build one eta5/eta1 hapticity variant from the stored geometry and relax it with SevenNet-0."""
+    import torch
     from ase import Atoms
     from ase.optimize import FIRE, LBFGS
     from rdkit import Chem
     from element_physics import find_central_atom_intrinsic
     from hapticity import build_variant, cp_ligands, measure_hapticity
 
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     smi, eta5 = job
     sp = _SPECIES[smi]
     mol = Chem.AddHs(Chem.MolFromSmiles(smi))
@@ -393,9 +405,11 @@ def _pm_hapticity(syms: List[str], pos: np.ndarray, c: int, rings: List[List[int
 
 
 def _pm_relax(job: Tuple[str, int, Dict[str, Any]]) -> Dict[str, Any]:
+    import torch
     from ase import Atoms
     from ase.optimize import FIRE, LBFGS
 
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     smi, k, st = job
     atoms = Atoms(symbols=st["syms"], positions=np.asarray(st["pos"], dtype=float), cell=[50.0] * 3, pbc=[False] * 3)
     if _PM_OMOL:
@@ -450,16 +464,18 @@ def run_permodel_relax(model: str, workers: int) -> None:
 def _depiction_flags(smiles: str) -> List[str]:
     """Flag reactions whose SMILES cannot encode the real bonding (hapticity / neutral olefins)."""
     from rdkit import Chem
-    from element_physics import find_central_atom_intrinsic
+    from element_physics import find_central_atom_intrinsic, hapto_groups
 
     mol = Chem.MolFromSmiles(smiles)
     c = find_central_atom_intrinsic(mol)[0]
+    pi_atoms = {i for g in hapto_groups(mol, c) for i in g}
     flags = set()
     for nb in mol.GetAtomWithIdx(c).GetNeighbors():
         if nb.GetSymbol() != "C":
             continue
         unsat = nb.GetIsAromatic() or any(
             b.GetBondType() != Chem.BondType.SINGLE for b in nb.GetBonds()
+            if nb.GetIdx() in pi_atoms or b.GetOtherAtomIdx(nb.GetIdx()) != c  # not the CH2(-)->M of a chelate
         ) or any(
             b.GetBondType() != Chem.BondType.SINGLE
             for x in nb.GetNeighbors() if x.GetIdx() != c for b in x.GetBonds()

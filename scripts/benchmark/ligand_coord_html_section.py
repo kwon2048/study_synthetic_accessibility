@@ -758,7 +758,7 @@ def build_ligand_coord_technical_html(
           <div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #d97706; border-radius:6px; padding:12px 14px; font-size:0.82rem; color:#78350f; line-height:1.6;">
             <strong>2D SMILES 기반 다중 배위수 판정의 알려진 경계 (인식 한계 및 3D ECoN 고도화 방향):</strong>
             (1) 다핵 알카인 가교 클러스터 <code>CCTBA</code>($\text{Co}_2(\text{CO})_6(\mu\text{-}\eta^2\text{-}t\text{BuC}\equiv\text{CH})$)는 $\text{Co}_2\text{C}_2$ 사면체 케이지 내 3원 고리가 중복 계수되어 $\eta_{\pi}=4$, $CN_{\text{eff}}=14.0$으로 과대 산출되나, $R_{\text{eff}}$ 상한 <code>clip(1.22 r_cov)</code>($1.533\,\text{\AA}$)가 수치 발산을 방어합니다.
-            (2) <code>Co(AMD)2</code>와 같이 아미디네이트(<code>N-C=N</code>) 리간드의 두 번째 배위 질소가 SMILES에 <code>&lt;-</code> 화살표 없이 단일결합만으로 표기된 경우 그래프 연결 수 기준 $CN_{\text{eff}}=2.0$으로 낮게 인식됩니다.
+            (2) <code>Co(AMD)2</code>처럼 두 자리 리간드를 한쪽 결합으로만 그린 SMILES는 계산 전에 두 번째 공여 원자를 금속에 연결해 $CN_{\text{eff}}=4.0$으로 셉니다(아미디네이트·트리아제나이드·β-다이케토네이트·아미노알콕사이드 등 규칙에 등록된 고리만). <code>Cu(I)</code>·<code>Ag(I)</code> 아미디네이트는 두 금속을 잇는 가교이므로 연결하지 않습니다.
             (3) 이합체 <code>Ga2(NMe2)6</code>(<code>EXT-ALD-121</code>)는 가교 $\text{Ga}_2\text{N}_2$ 4원 고리가 $\eta_{\pi}=1$ 및 $N_{\text{chel}}=1$로 이중 집계됩니다. 향후 <code>SevenNet</code> 3D 이완 좌표를 직접 입력받는 <strong>Hoppe 유효 배위수(ECoN) 및 보로노이 연속 가중 배위수</strong>로 대체하면 2D SMILES 표기 의존성을 완전히 제거할 수 있습니다.
           </div>
         </div>

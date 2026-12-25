@@ -18,7 +18,7 @@ def build_sec03_fig01_svg() -> str:
         ("Cp / Olefin / Arene", 64, "9.1%", "#f59e0b"),
         ("&#946;-Diketonate", 52, "7.4%", "#3b82f6"),
         ("Carbonyl (CO)", 37, "5.3%", "#64748b"),
-        ("Amidinate / DAD", 10, "1.4%", "#8b5cf6"),
+        ("Amidinate / DAD", 11, "1.6%", "#8b5cf6"),
     ]
     bar_rows = []
     for i, (lbl, cnt, pct, col) in enumerate(bars):
@@ -35,7 +35,6 @@ def build_sec03_fig01_svg() -> str:
         for v in (0, 25, 50, 75, 100, 125, 150, 175, 200)
     )
     failed_items = [
-        ("In/Ga(triaz)3 (2) &#8594; Me2N3H", "CN=NNC", "SA 4.48 · N=N-N Chain", "#dc2626"),
         ("In/GaMe3(Amine) (3) &#8594; Amine+", "COCC[NH+]C(C)(C)C", "SA 4.19 · [NH+] Adduct", "#d97706"),
         ("InMe3(NMe2Bu) (1) &#8594; NMe2Bu+", "CCCC[N+](C)C", "SA 4.78 · [N+] Adduct", "#d97706"),
         ("InMe3(THF) (1) &#8594; THF+", "C1CC[O+]C1", "SA 6.12 · [O+] Adduct", "#d97706"),
@@ -43,7 +42,7 @@ def build_sec03_fig01_svg() -> str:
     ]
     fail_cards = []
     for idx, (title, smi, note, col) in enumerate(failed_items):
-        cx = 40 + idx * 298
+        cx = 189 + idx * 298
         mol_svg = _rdkit_mol_svg_inner(smi, 224, 92)
         fail_cards.append(
             f'<rect x="{cx}" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>'
@@ -59,7 +58,7 @@ def build_sec03_fig01_svg() -> str:
   <line x1="248" y1="78" x2="248" y2="492" stroke="#475569" stroke-width="1.8"/>
   <line x1="248" y1="492" x2="825" y2="492" stroke="#475569" stroke-width="1.8"/>
   {''.join(bar_rows)}
-  <text x="530" y="552" font-size="16.5" font-weight="700" fill="#334155" text-anchor="middle">Ligand Occurrence Frequency (703 Instances / 77 Unique Ligands)</text>
+  <text x="530" y="552" font-size="16.5" font-weight="700" fill="#334155" text-anchor="middle">Ligand Occurrence Frequency (704 Instances / 77 Unique Ligands)</text>
 
   <text x="1220" y="42" font-size="21.5" font-weight="700" fill="#0f172a" text-anchor="middle">B. Coordination Mode &amp; Pro-Ligand Split Effect</text>
   <rect x="920" y="78" width="600" height="196" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
@@ -79,12 +78,12 @@ def build_sec03_fig01_svg() -> str:
 
   <text x="954" y="436" font-size="16" font-weight="700" fill="#047857">Pro-Ligand Split</text>
   <rect x="1104" y="412" width="382" height="34" rx="6" fill="#e2e8f0"/>
-  <rect x="1104" y="412" width="369" height="34" rx="6" fill="#10b981"/>
-  <text x="1289" y="435" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="middle">96.5% (219/227)</text>
-  <text x="1220" y="476" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">96.5% Within Organic SA Domain &#8594; Track 1 Ready</text>
+  <rect x="1104" y="412" width="372" height="34" rx="6" fill="#10b981"/>
+  <text x="1289" y="435" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="middle">97.4% (221/227)</text>
+  <text x="1220" y="476" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">97.4% Within Organic SA Domain &#8594; Track 1 Ready</text>
 
   <line x1="40" y1="576" x2="1520" y2="576" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="780" y="610" font-size="19.5" font-weight="700" fill="#991b1b" text-anchor="middle">C. 8 Exceptions Exceeding SA &gt; 4.0 After Pro-Ligand Split (3.5%, 5 Ligand Classes)</text>
+  <text x="780" y="610" font-size="19.5" font-weight="700" fill="#991b1b" text-anchor="middle">C. 6 Exceptions Exceeding SA &gt; 4.0 After Pro-Ligand Split (2.6%, 4 Ligand Classes)</text>
   {''.join(fail_cards)}
 </svg>
 """
@@ -356,9 +355,9 @@ def build_sec04_fig01_svg() -> str:
   <text x="952" y="59" font-size="21" font-weight="700" fill="#ffffff">SAPIENS 3축 분리 구조 (267건)</text>
 
   <text x="952" y="138" font-size="19.5" font-weight="700" fill="#0f172a">프리커서 227건 통과율</text>
-  <text x="1472" y="138" font-size="19.5" font-weight="700" fill="#047857" text-anchor="end">96.5% (219/227)</text>
+  <text x="1472" y="138" font-size="19.5" font-weight="700" fill="#047857" text-anchor="end">97.4% (221/227)</text>
   <rect x="952" y="156" width="520" height="30" rx="15" fill="#e2e8f0"/>
-  <rect x="952" y="156" width="502" height="30" rx="15" fill="#10b981"/>
+  <rect x="952" y="156" width="506" height="30" rx="15" fill="#10b981"/>
 
   <text x="952" y="236" font-size="19.5" font-weight="700" fill="#0f172a">합성 불가 대조군 40건 차단율</text>
   <text x="1472" y="236" font-size="19.5" font-weight="700" fill="#065f46" text-anchor="end">100.0% (40/40)</text>
@@ -366,7 +365,7 @@ def build_sec04_fig01_svg() -> str:
   <rect x="952" y="254" width="520" height="30" rx="15" fill="#047857"/>
 
   <rect x="952" y="328" width="520" height="146" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
-  <text x="976" y="368" font-size="18.5" font-weight="800" fill="#047857">개선 효과: 통과율 19.8% &#8594; 96.5% &#183; 차단율 50% &#8594; 100%</text>
+  <text x="976" y="368" font-size="18.5" font-weight="800" fill="#047857">개선 효과: 통과율 19.8% &#8594; 97.4% &#183; 차단율 50% &#8594; 100%</text>
   <text x="976" y="408" font-size="16.5" fill="#334155">1차 SA 필터(리간드 분리) 통과 + 화학 규칙으로 대조군 차단.</text>
   <text x="976" y="438" font-size="16.5" fill="#334155">2차 물리 필터(uMLIP 앙상블)는 독립 리스크 경고로 분리.</text>
 </svg>

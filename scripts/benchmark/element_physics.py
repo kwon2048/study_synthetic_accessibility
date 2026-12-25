@@ -27,7 +27,7 @@ import numpy as np
 from ase import Atoms
 from ase.data import atomic_masses, atomic_numbers, covalent_radii
 from rdkit import Chem
-from rdkit.Chem import AllChem, rdMolDescriptors
+from rdkit.Chem import AllChem, rdDistGeom, rdMolDescriptors
 
 import mlip
 
@@ -310,33 +310,89 @@ def chelate_groups(mol: Chem.Mol, center_idx: int) -> List[List[int]]:
     return groups
 
 
-# Bound donor D1, free donor D2 of a 1,3-dicarbonyl-type anion (beta-diketonate, ketoiminate, diketiminate)
-_OPEN_DIKETONATE = Chem.MolFromSmarts("[#7,#8:1]-[#6]=[#6]-[#6]=[#7X2,#8X1:2]")
+def bridging_ligands(mol: Chem.Mol, center_idx: int) -> List[Tuple[List[int], List[int]]]:
+    """``(donor atoms, metals)`` of each ligand that ties ``center_idx`` to another metal through at least one
+    dative bond ([Cu(amidinate)]2). As for :func:`chelate_groups`, no single M-L bond splits it off."""
+    centers = {a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())
+               and a.GetAtomicNum() not in _METALLOID_Z}
+    free = Chem.RWMol(mol)
+    bound = []  # (ligand atom, center, bond type)
+    for b in mol.GetBonds():
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        if (i in centers) != (j in centers):
+            free.RemoveBond(i, j)
+            bound.append((i, j, b.GetBondType()) if j in centers else (j, i, b.GetBondType()))
+    out = []
+    for ligand in Chem.GetMolFrags(free):
+        ties = [t for t in bound if t[0] in ligand]
+        metals = sorted({t[1] for t in ties})
+        if len(metals) >= 2 and center_idx in metals and any(t[2] == Chem.BondType.DATIVE for t in ties):
+            out.append((sorted({t[0] for t in ties}), metals))
+    return out
+
+
+# Ligands that chelate through a bound donor (first atom) and a free donor (last atom), by ring size
+_OPEN_CHELATES = tuple((ring, Chem.MolFromSmarts(s)) for ring, s in (
+    (6, "[#7,#8]-[#6]=[#6]-[#6]=[#7X2,#8X1]"),  # beta-diketonate, ketoiminate, diketiminate
+    (4, "[#7]-[#6,#7]=[#7X2,#8X1]"),  # amidinate, guanidinate, triazenide, amidate
+    (5, "[#8X2,#7X3]-[#6X4]-[#6X4]-[#7X3,#8X2]"),  # amino- and alkoxy-alkoxide or -amide (dmamp, dmap)
+    (5, "[#6X4]-[#6X4]-[#6X4]-[#7X3]"),  # 3-aminopropyl
+))
+_METALLOID_Z = frozenset({5, 14, 32, 33, 51, 52})  # B, Si, Ge, As, Sb, Te: the second donor stays free (MSTFA)
+
+
+def _donor_pair_electron_count(mol: Chem.Mol, center_idx: int) -> Optional[int]:
+    """Valence electrons of a d-block metal in the ionic count: d electrons, 2 per sigma donor and bond order, one
+    per pi-bound atom plus one per anionic charge of the pi-ligand (Cp 6, diene 4). ``None`` outside the d-block."""
+    from hapticity import d_electron_count
+
+    n_d = d_electron_count(mol, center_idx)
+    if n_d is None:
+        return None
+    pi_atoms = {i for grp in hapto_groups(mol, center_idx) for i in grp}
+    donated = 0
+    for b in mol.GetAtomWithIdx(center_idx).GetBonds():
+        nb = b.GetOtherAtomIdx(center_idx)
+        if nb in pi_atoms:
+            donated += 1 - min(0, mol.GetAtomWithIdx(nb).GetFormalCharge())
+        else:
+            donated += 2 if b.GetBondType() == Chem.BondType.DATIVE else 2 * int(round(b.GetBondTypeAsDouble()))
+    return n_d + donated
 
 
 def close_kappa1_chelates(smiles: str) -> str:
     """
-    Rewrite a beta-diketonate-type ligand drawn through one donor (``M-O-C=C-C=O``) as a chelate: both donors
-    get a dative bond to the metal, with the anion charge on the ligand and its counter-charge on the metal
-    (as for pi-ligands; RDKit rejects six covalent-type bonds on neutral Ga or In). The C=C direction is
-    dropped, because an E-drawn arm keeps the second donor out of reach. Four-ring chelates (amidinate,
-    triazenide) are not touched: with Cu(I) and Ag(I) they bridge two metals. A SMILES with nothing to close
-    is returned as given.
+    Rewrite a chelating ligand drawn through one donor (``M-O-C=C-C=O``, ``M-N-C=N``, ``M-O-C-C-NR2``; see
+    ``_OPEN_CHELATES``) as a chelate: both donors get a dative bond to the metal, with the anion charge on the
+    ligand and its counter-charge on the metal (as for pi-ligands; RDKit rejects six covalent-type bonds on
+    neutral Ga or In). The C=C direction is dropped, because an E-drawn arm keeps the second donor out of reach.
+    Left open: a donor that would take a d-block metal past 18 electrons (the amine arm of RuCp(CO)2(CH2)3NMe2),
+    and four-ring ligands on Cu(I), Ag(I), Au(I), which bridge two metals. A SMILES with nothing to close is
+    returned as given.
     """
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return smiles
 
     def metals(i: int) -> List[int]:
-        return [nb.GetIdx() for nb in mol.GetAtomWithIdx(i).GetNeighbors()
+        return [nb.GetIdx() for nb in rw.GetAtomWithIdx(i).GetNeighbors()
                 if is_coordination_center_atom(nb.GetSymbol(), nb.GetAtomicNum())]
 
     rw = Chem.RWMol(mol)
     closed = False
-    for d1, c1, c2, _, d2 in mol.GetSubstructMatches(_OPEN_DIKETONATE):
+    for ring, match in ((ring, m) for ring, patt in _OPEN_CHELATES for m in mol.GetSubstructMatches(patt, uniquify=False)):
+        d1, c1, c2, d2 = match[0], match[1], match[2], match[-1]
         if len(metals(d1)) != 1 or metals(d2):
             continue
         metal = metals(d1)[0]
+        m_atom = rw.GetAtomWithIdx(metal)
+        if m_atom.GetAtomicNum() in _METALLOID_Z or rw.GetBondBetweenAtoms(d1, metal).GetBondType() != Chem.BondType.SINGLE:
+            continue
+        if ring == 4 and m_atom.GetSymbol() in ("Cu", "Ag", "Au") and m_atom.GetDegree() == 1:
+            continue
+        n_ve = _donor_pair_electron_count(rw, metal)
+        if n_ve is not None and n_ve + 2 > 18:
+            continue
         rw.RemoveBond(d1, metal)
         rw.AddBond(d1, metal, Chem.BondType.DATIVE)
         rw.AddBond(d2, metal, Chem.BondType.DATIVE)
@@ -535,11 +591,31 @@ ETKDG_DETACHED_RATIO = 1.3  # M-donor / (R_cov(M) + R_cov(X)) above which an emb
 ETKDG_N_SEEDS = 10  # ETKDG seeds tried (42, 43, ...) while a donor is detached
 
 
-def _etkdg_uff_positions(mol_h: Chem.Mol, seed: int) -> Optional[np.ndarray]:
+def bridge_bounds(mol_h: Chem.Mol, c_idx: int) -> Optional[np.ndarray]:
+    """Distance bounds (A) with the M-donor distances of each ligand that holds two metals through several donors set
+    to the R_cov sum +- 5 %, or None without such a ligand. RDKit's own bounds left one Cu-N of [Cu(amidinate)]2 at
+    1.3 x R_cov for every seed."""
+    from ase.data import covalent_radii
+
+    ties = [(d, m) for donors, metals in bridging_ligands(mol_h, c_idx) if len(donors) > 1
+            for d in donors for m in metals if mol_h.GetBondBetweenAtoms(d, m) is not None]
+    if not ties:
+        return None
+    bounds = rdDistGeom.GetMoleculeBoundsMatrix(mol_h)
+    for pair in ties:
+        i, j = sorted(pair)
+        r = sum(float(covalent_radii[mol_h.GetAtomWithIdx(k).GetAtomicNum()]) for k in pair)  # units: A
+        bounds[i, j], bounds[j, i] = 1.05 * r, 0.95 * r  # upper, lower
+    return bounds
+
+
+def _etkdg_uff_positions(mol_h: Chem.Mol, seed: int, bounds: Optional[np.ndarray] = None) -> Optional[np.ndarray]:
     """One ETKDGv3 (random-coordinate fallback) + UFF embedding of ``mol_h`` in place; positions (A) or None."""
     params = AllChem.ETKDGv3()
     params.randomSeed = seed
     params.useRandomCoords = True
+    if bounds is not None:
+        params.SetBoundsMat(bounds)
     try:
         cid = AllChem.EmbedMolecule(mol_h, params)
     except Exception:
@@ -645,8 +721,9 @@ def embed_etkdg_3d(smiles: str, detached_ratio: float = ETKDG_DETACHED_RATIO) ->
     # sum, e.g. a Cu(hfac) O at 1.35), keeping the least stretched embedding; a single-donor ligand still
     # detached after the last seed (a CCTBA CO at 1.36) is pulled in to the R_cov sum.
     best_pos, best_ratio = None, float("inf")
+    bounds = bridge_bounds(mol_h, c_idx)
     for seed in range(42, 42 + ETKDG_N_SEEDS):
-        pos = _etkdg_uff_positions(mol_h, seed)
+        pos = _etkdg_uff_positions(mol_h, seed, bounds)
         if pos is None:
             if seed == 42:
                 return None

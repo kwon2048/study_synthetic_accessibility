@@ -3,6 +3,8 @@
 Uses ``sevennet-nano-5.5`` with ``enable_flash=True`` (CLAUDE.md); values are not physics results.
 """
 
+import contextlib
+import importlib
 import json
 import os
 import sys
@@ -103,3 +105,29 @@ def test_feature_record_carries_relax_provenance():
         else:
             bdes.append((cut["stretched"]["e_ev"] - rel["mono"]["e_ev"]) * 23.0605)
     assert bdes and abs(min(bdes) - p["bde_min"]) < 0.01
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA")
+@pytest.mark.parametrize("module, func, args", [
+    ("run_phase2_sevenn_features", "compute_precursor_physical_features", (None, None)),
+    ("run_tiered_dimer_reeval", "_eval_one_molecule", (None,)),
+    ("run_dimer_ensemble_v2", "_sevenn_one", (None,)),
+    ("run_dimer_ensemble_v2", "_ref_one", (None,)),
+    ("run_ligand_redistribution", "_relax_species", (None,)),
+    ("run_ligand_redistribution", "_refine_one", (None,)),
+    ("run_ligand_redistribution", "_relax_variant", (None,)),
+    ("run_ligand_redistribution", "_pm_relax", (None,)),
+    ("run_refinement_and_rxn_check", "_smiles_to_ase_relaxed", (None, None)),
+    ("run_sevenn_decomp_neb_benchmark", "run_single_ci_neb", (None, None)),
+    ("run_sevenn_decomp_neb_benchmark", "run_path_resolution", ([None], None, None)),
+])
+def test_each_molecule_starts_with_an_empty_gpu_cache(module, func, args):
+    """The per-molecule functions first release the GPU memory PyTorch kept from earlier molecules. The invalid
+    input stops each function right after that, so no model is needed."""
+    fn = getattr(importlib.import_module(module), func)
+    block = torch.empty(64 * 2**20, dtype=torch.uint8, device="cuda")
+    del block
+    before = torch.cuda.memory_reserved()
+    with contextlib.suppress(Exception):
+        fn(*args)
+    assert before - torch.cuda.memory_reserved() >= 64 * 2**20

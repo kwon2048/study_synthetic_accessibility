@@ -228,6 +228,37 @@ def _try_tris_4ring_chelate_2d(mol: Chem.Mol) -> bool:
     return True
 
 
+def _plain_chelate_mol(smi: str) -> Chem.Mol | None:
+    """Molecule to draw for a chelate the database writes through one donor (``M-O-C=C-C=O``): the closed chelate
+    the calculations use, with plain M-L bonds and neutral atoms so that RDKit lays the rings out. ``None`` if
+    there is nothing to close or the metal also binds a pi-ligand (``hapto_depict`` draws those)."""
+    from element_physics import close_kappa1_chelates, hapto_groups
+
+    closed = close_kappa1_chelates(smi)
+    if closed == smi:
+        return None
+    mol = Chem.RWMol(Chem.MolFromSmiles(closed))
+    dative = [b for b in mol.GetBonds() if b.GetBondType() == Chem.BondType.DATIVE]
+    if any(hapto_groups(mol, m) for m in {b.GetEndAtomIdx() for b in dative}):
+        return None
+    for a in mol.GetAtoms():
+        a.SetNumExplicitHs(a.GetTotalNumHs())
+        a.SetNoImplicit(True)
+    for b in dative:
+        if b.GetBeginAtom().GetSymbol() == "C" and b.GetBeginAtom().GetFormalCharge() < 0 and any(
+                x.GetBondType() == Chem.BondType.TRIPLE for x in b.GetBeginAtom().GetBonds()):
+            continue  # CO keeps its usual [C-]#[O+] drawing
+        for a in (b.GetBeginAtom(), b.GetEndAtom()):
+            a.SetFormalCharge(0)
+            a.SetNumRadicalElectrons(0)
+        b.SetBondType(Chem.BondType.SINGLE)
+    out = mol.GetMol()
+    out.UpdatePropertyCache(strict=False)
+    Chem.FastFindRings(out)
+    hapto_depict.place_ligands(out, dative[0].GetEndAtomIdx())
+    return out
+
+
 def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
     """Render a compact standalone RDKit 2D SVG for a SMILES string.
 
@@ -247,13 +278,18 @@ def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
     """
     if not smi:
         return ""
-    mol = Chem.MolFromSmiles(smi)
+    plain = _plain_chelate_mol(smi)
+    if plain is None:
+        from element_physics import close_kappa1_chelates
+
+        smi = close_kappa1_chelates(smi)
+    mol = plain or Chem.MolFromSmiles(smi)
     if mol is None:
         mol = Chem.MolFromSmiles(smi, sanitize=False)
         if mol is None:
             return ""
         mol.UpdatePropertyCache(strict=False)
-    else:
+    elif plain is None:
         # Canonicalize atom order so identical graphs always receive identical 2D layouts
         try:
             canon = Chem.MolToSmiles(mol, canonical=True)
@@ -267,7 +303,7 @@ def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
         a.GetAtomicNum() not in _ORGANIC_ONLY_Z for a in mol.GetAtoms()
     ) or any(b.GetBondType() == Chem.BondType.DATIVE for b in mol.GetBonds())
     try:
-        if _try_tris_4ring_chelate_2d(mol):
+        if plain is not None or _try_tris_4ring_chelate_2d(mol):
             pass
         elif has_metal_or_dative:
             # Native RDKit layout preserves radial star symmetry for metal/chelate complexes
@@ -293,7 +329,7 @@ def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
         o.minFontSize = 11
         return d
 
-    if has_metal_or_dative:
+    if has_metal_or_dative and plain is None:
         # pi ligands (Cp, arenes, dienes, COD) drawn as in papers: one metal-to-centre line per ligand
         drawer = _new_drawer()
         try:
@@ -304,6 +340,7 @@ def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
         except Exception:
             pass
     drawer = _new_drawer()
+    drawer.drawOptions().prepareMolsBeforeDrawing = plain is None  # three-bonded O of a plain chelate drawing
     drawer.DrawMolecule(mol)
     drawer.FinishDrawing()
     return minify_rdkit_svg(drawer.GetDrawingText())

@@ -51,9 +51,9 @@
   <text x="952" y="59" font-size="21" font-weight="700" fill="#ffffff">SAPIENS 3축 분리 구조 (267건)</text>
 
   <text x="952" y="138" font-size="19.5" font-weight="700" fill="#0f172a">프리커서 227건 통과율</text>
-  <text x="1472" y="138" font-size="19.5" font-weight="700" fill="#047857" text-anchor="end">96.5% (219/227)</text>
+  <text x="1472" y="138" font-size="19.5" font-weight="700" fill="#047857" text-anchor="end">97.4% (221/227)</text>
   <rect x="952" y="156" width="520" height="30" rx="15" fill="#e2e8f0"/>
-  <rect x="952" y="156" width="502" height="30" rx="15" fill="#10b981"/>
+  <rect x="952" y="156" width="506" height="30" rx="15" fill="#10b981"/>
 
   <text x="952" y="236" font-size="19.5" font-weight="700" fill="#0f172a">합성 불가 대조군 40건 차단율</text>
   <text x="1472" y="236" font-size="19.5" font-weight="700" fill="#065f46" text-anchor="end">100.0% (40/40)</text>
@@ -61,7 +61,7 @@
   <rect x="952" y="254" width="520" height="30" rx="15" fill="#047857"/>
 
   <rect x="952" y="328" width="520" height="146" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
-  <text x="976" y="368" font-size="18.5" font-weight="800" fill="#047857">개선 효과: 통과율 19.8% &#8594; 96.5% &#183; 차단율 50% &#8594; 100%</text>
+  <text x="976" y="368" font-size="18.5" font-weight="800" fill="#047857">개선 효과: 통과율 19.8% &#8594; 97.4% &#183; 차단율 50% &#8594; 100%</text>
   <text x="976" y="408" font-size="16.5" fill="#334155">1차 SA 필터(리간드 분리) 통과 + 화학 규칙으로 대조군 차단.</text>
   <text x="976" y="438" font-size="16.5" fill="#334155">2차 물리 필터(uMLIP 앙상블)는 독립 리스크 경고로 분리.</text>
 </svg>

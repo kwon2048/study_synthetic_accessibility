@@ -20,6 +20,7 @@ import sys
 from typing import Any, Dict, List
 
 import numpy as np
+import torch
 from ase import Atoms
 from ase.build import bulk
 from ase.filters import FrechetCellFilter
@@ -164,6 +165,7 @@ def evaluate_adaptive_tmc_sa_v2(m: Dict[str, Any], topo: Dict[str, Any]) -> Dict
 
 
 def _smiles_to_ase_relaxed(smiles: str, calc: Any) -> float:
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     mol = Chem.MolFromSmiles(smiles)
     assert mol is not None, f"Invalid SMILES: {smiles}"
     mol_h = Chem.AddHs(mol)

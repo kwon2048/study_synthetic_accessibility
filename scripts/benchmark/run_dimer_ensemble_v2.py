@@ -80,8 +80,10 @@ def _init_sevenn(workers: int = 1) -> None:
 
 
 def _sevenn_one(rec: Dict[str, Any]) -> Dict[str, Any]:
+    import torch
     from dimer_search_v2 import search_dimer
 
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     t0 = time.time()
     try:
         res = search_dimer(rec["syms"], np.asarray(rec["pos"], dtype=float), _center_index(rec), _CALC)
@@ -93,8 +95,10 @@ def _sevenn_one(rec: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _ref_one(args: Any) -> Dict[str, Any]:
+    import torch
     from dimer_search_v2 import refine_reference
 
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     syms, r = args
     t0 = time.time()
     try:

@@ -59,6 +59,7 @@ def _init_worker(workers: int = 1) -> None:
 def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]:
     """Worker routine: relax monomer, compute v_void + %V_bur^D2, run Tier 1/2 dimer."""
     global _WORKER_CALC
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     mol_id, name, smi, old_de, coord_smi = task
     t0 = time.time()
 

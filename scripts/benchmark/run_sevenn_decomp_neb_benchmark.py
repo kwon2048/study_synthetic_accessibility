@@ -1215,6 +1215,7 @@ def run_single_ci_neb(
 ) -> Dict[str, Any]:
     """Construct endpoints, run IDPP + NEB + CI-NEB, and diagnose transition state."""
     t0 = time.perf_counter()
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier reactions (LOG.md 2026-12-25)
     pair = REACTION_BUILDERS[spec.reaction_id](calc)
     symbols: List[str] = pair["symbols"]
 
@@ -2081,6 +2082,7 @@ def run_path_resolution(results: List[Dict[str, Any]], calc: SevenNetCalculator,
                         maxstep: float = 0.05) -> None:
     """Stages 2-3 for every result: attach the records and write the trajectories."""
     for res in results:
+        torch.cuda.empty_cache()  # release what PyTorch kept from earlier reactions (LOG.md 2026-12-25)
         rid = res["spec"]["reaction_id"]
         print(f"Resolving path of {rid} ...")
         record, stat_frames, land_frames = resolve_reaction_path(res, calc, n_intermediate, k_spring,

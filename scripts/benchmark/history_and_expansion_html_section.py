@@ -141,7 +141,7 @@ def build_analysis_history_technical_html(
             "전이금속 다중 배위수·리간드 조합 통계",
             "102 프리커서 / 16 중심금속 / 51 리간드 조각",
             "ligand_coord_html_section.py",
-            "CN_eff=1~14 분포 및 Top-30 리간드 94.1% 부분 커버리지 정량화; 연속 M×L 결합 대리모델 5-CV/LOMO-5 비교(CCTBA·Co(AMD)2 한계 명시).",
+            "CN_eff=1~14 분포 및 Top-30 리간드 94.1% 부분 커버리지 정량화; 연속 M×L 결합 대리모델 5-CV/LOMO-5 비교(CCTBA 한계 명시).",
             "Sec 18 / Step 4-2",
         ),
         (
@@ -165,7 +165,7 @@ def build_analysis_history_technical_html(
             "특허·문헌 DB 확장 P + 49종 SevenNet-0 전수 계산",
             "+39 신규 프리커서 (10 신규 원소) + 10 인히비터",
             "run_patent_lit_expansion.py / run_patent_expansion_sevenn.py",
-            "Mo/W/Nb/Ni/Cu/La/Y/Ge/Sn/Pt 공백 해소 및 49종 전수 7net-0 LBFGS 완료 (0 Fallback); PDMAT(93.5%->79.2%)·Ge(NMe2)4(90.5%->77.0%) 이완 구제 및 정준 DB(C 334종) 통합.",
+            "Mo/W/Nb/Ni/Cu/La/Y/Ge/Sn/Pt 공백 해소 및 49종 전수 7net-0 LBFGS 완료 (0 Fallback); PDMAT(93.5%->79.2%)·Ge(NMe2)4(90.5%->77.0%) 이완 구제 및 정준 DB(C 333종) 통합.",
             "Sec 21~22 / Step 4-5",
         ),
     ]

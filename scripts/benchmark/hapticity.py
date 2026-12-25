@@ -20,7 +20,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 from ase.data import atomic_numbers, covalent_radii
 from rdkit import Chem
-from rdkit.Chem import AllChem
+from rdkit.Chem import AllChem, rdMolTransforms
+from scipy.spatial.distance import pdist
 
 CENTROID_OFFSET_A = 0.40  # units: A, added to R_cov(M) for the initial M-centroid distance
 
@@ -226,7 +227,7 @@ def _core_directions(mol_h: Chem.Mol, center: int, frags: List[List[int]], seed:
     Chem.SanitizeMol(m, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES)
     from element_physics import chelate_groups  # local import: element_physics imports this module lazily
 
-    chelated = embed_chelate_3d(m, c_new) if chelate_groups(m, c_new) else None
+    chelated = embed_chelate_3d(m, c_new, seed) if chelate_groups(m, c_new) else None
     if chelated is not None:  # ETKDG left Ru-O of Ru(thd)2(cod) at 1.17-1.37 x R_cov for 20 seeds
         donors = [chelated[nb.GetIdx()] for nb in m.GetAtomWithIdx(c_new).GetNeighbors() if nb.GetIdx() < len(core)]
         unit = [v / float(np.linalg.norm(v)) for v in [chelated[k] for k in ph] + donors]
@@ -293,7 +294,11 @@ def _spread_pi_directions(dirs: List[np.ndarray], sig: List[np.ndarray], w_pi: f
 
 
 def _best_ligand_conformer(lig: Chem.Mol, donors: List[int], seed: int) -> np.ndarray:
-    """Free-ligand conformer whose donor atoms are most planar and compact (s-cis diene, tub COD)."""
+    """Free-ligand conformer whose donor atoms are most planar and compact (s-cis diene, tub COD).
+
+    An open donor chain is turned cis at every bond first (s-cis diene, U-shaped pentadienyl): 12 conformers of
+    dimethylbutadiene and dimethylpentadienyl held none, and the end carbons then stayed 3.1-4.1 A from Ru.
+    """
     params = AllChem.ETKDGv3()
     params.randomSeed = seed
     cids = list(AllChem.EmbedMultipleConfs(lig, numConfs=12, params=params))
@@ -302,11 +307,19 @@ def _best_ligand_conformer(lig: Chem.Mol, donors: List[int], seed: int) -> np.nd
         cids = list(AllChem.EmbedMultipleConfs(lig, numConfs=12, params=params))
     if not cids:
         raise RuntimeError("pi-ligand embedding failed")
+    open_chain = [(i, j, k, l) for i, j, k, l in itertools.permutations(donors, 4) if i < l
+                  and all(lig.GetBondBetweenAtoms(a, b) is not None and not lig.GetBondBetweenAtoms(a, b).IsInRing()
+                          for a, b in ((i, j), (j, k), (k, l)))]
+    hydrogens = [a.GetIdx() for a in lig.GetAtoms() if a.GetAtomicNum() == 1]
     best, best_score = None, 1e9
     for cid in cids:
+        for quad in open_chain:
+            rdMolTransforms.SetDihedralDeg(lig.GetConformer(cid), *quad, 0.0)
         X = lig.GetConformer(cid).GetPositions()
         D = X[donors] - X[donors].mean(axis=0)
         score = float(np.linalg.svd(D)[1][-1]) + float(np.max(np.linalg.norm(D, axis=1)))
+        if open_chain and len(hydrogens) > 1 and pdist(X[hydrogens]).min() < 1.3:  # units: A
+            score += 100.0  # the inner H of a U-shaped pentadienyl overlap in this conformer
         if score < best_score:
             best, best_score = X, score
     return best
@@ -314,6 +327,7 @@ def _best_ligand_conformer(lig: Chem.Mol, donors: List[int], seed: int) -> np.nd
 
 SIGMA_BOND_TOL = 0.15  # |d(M-X) / (R_cov(M) + R_cov(X)) - 1| above which a sigma donor is moved to the R_cov sum
 SIGMA_CLASH_VDW = 0.60  # a sigma donor closer than this x Bondi vdW sum to another ligand's atom is a clash
+LIGAND_OVERLAP_VDW = 0.75  # two one-atom ligands of a center closer than this overlap (cis Cl of MCl5: 0.91)
 N_EMBED_SEEDS = 10  # core embeddings tried (seed, seed+1, ...) until the sigma donors are clear
 
 
@@ -430,9 +444,11 @@ def regularize_monodentate_centers(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarr
     (the ETKDG tilt left two F of the PF3 in AuCl(PF3) 2.9 A from Au, and the relaxation bound F to Au and
     dropped PF3); then ``set_sigma_bond_lengths`` puts each M-L at the R_cov sum. A covalent bond to a larger ligand is excluded
     because SMILES often draws a chelate kappa1 (Ru(CO)2(mhdk)2, Ag(fod)(PEt3)): its graph CN is not the real
-    one. Returns new positions (A).
+    one. A center without a dative bond is handled the same way if ETKDG put two of its one-atom ligands on top of
+    each other (MoCl5: Cl-Cl 1.47 A, and the relaxation dropped a Cl). ``aim_flipped_donors`` then turns the
+    donors at the remaining centers. Returns new positions (A).
     """
-    from element_physics import hapto_groups, is_coordination_center_atom
+    from element_physics import BONDI_VDW_RADII, hapto_groups, is_coordination_center_atom
     from tmc_sa_scorer import _ideal_coordination_unit_vectors
 
     pos = np.asarray(pos, dtype=float).copy()
@@ -441,11 +457,16 @@ def regularize_monodentate_centers(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarr
         c = atom.GetIdx()
         if not is_coordination_center_atom(atom.GetSymbol(), atom.GetAtomicNum()):
             continue
-        if not any(b.GetBondType() == Chem.BondType.DATIVE for b in atom.GetBonds()) or hapto_groups(mol_h, c):
+        nbs = [nb.GetIdx() for nb in atom.GetNeighbors()]
+        dative = any(b.GetBondType() == Chem.BondType.DATIVE for b in atom.GetBonds())
+        if hapto_groups(mol_h, c) or not (dative or any(
+                np.linalg.norm(pos[i] - pos[j]) < LIGAND_OVERLAP_VDW * (
+                    BONDI_VDW_RADII.get(mol_h.GetAtomWithIdx(i).GetSymbol(), 0.0)
+                    + BONDI_VDW_RADII.get(mol_h.GetAtomWithIdx(j).GetSymbol(), 0.0))
+                for i, j in itertools.combinations(nbs, 2))):
             continue
         if any(b.GetBondType() != Chem.BondType.DATIVE and b.GetOtherAtom(atom).GetDegree() > 1 for b in atom.GetBonds()):
             continue  # covalent bond to a polyatomic ligand: possibly a kappa1-drawn chelate
-        nbs = [nb.GetIdx() for nb in atom.GetNeighbors()]
         if not 2 <= len(nbs) <= 6:
             continue
         branches = []
@@ -478,6 +499,51 @@ def regularize_monodentate_centers(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarr
                     turn = _rotation(lp / np.linalg.norm(lp), out / np.linalg.norm(out))
                     pos[br] = (pos[br] - pos[x]) @ turn.T + pos[x]
         pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
+    return aim_flipped_donors(mol_h, pos)
+
+
+def aim_flipped_donors(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarray:
+    """Turn each terminal dative ligand that has a substituent nearer to the metal than its donor atom about the
+    donor, so that the substituents point away from the metal, then put the M-L bonds at the R_cov sum.
+
+    ETKDG started [RhCl(PF3)2]2 and [IrCl(PF3)2]2 with two F of one PF3 at 2.7-2.8 A from the metal and its P at
+    2.96 A; the relaxation pushed that PF3 off (Rh-P 4.57 A, 46 kcal/mol above the intact dimer). The bridging Cl
+    keeps these centers out of the polyhedron fit of ``regularize_monodentate_centers``. Positions in A.
+    """
+    from element_physics import is_coordination_center_atom
+
+    pos = np.asarray(pos, dtype=float).copy()
+    every = list(range(mol_h.GetNumAtoms()))
+    for atom in mol_h.GetAtoms():
+        c = atom.GetIdx()
+        if not is_coordination_center_atom(atom.GetSymbol(), atom.GetAtomicNum()):
+            continue
+        turned = False
+        for b in atom.GetBonds():
+            x = b.GetOtherAtomIdx(c)
+            if b.GetBondType() != Chem.BondType.DATIVE or b.GetEndAtomIdx() != c:
+                continue
+            branch, stack = {x}, [x]
+            while stack:
+                for y in mol_h.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                    j = y.GetIdx()
+                    if j != c and j not in branch:
+                        branch.add(j)
+                        stack.append(j)
+            if any(mol_h.GetBondBetweenAtoms(c, j) is not None for j in branch - {x}) or any(
+                    mol_h.GetAtomWithIdx(j).GetAtomicNum() not in _NONMETAL_Z for j in branch):
+                continue  # chelate, pi-ligand or bridge
+            subs = [y.GetIdx() for y in mol_h.GetAtomWithIdx(x).GetNeighbors() if y.GetIdx() != c]
+            out = pos[x] - pos[c]
+            if not subs or min(np.linalg.norm(pos[s] - pos[c]) for s in subs) >= np.linalg.norm(out):
+                continue
+            away = pos[subs].mean(axis=0) - pos[x]
+            br = sorted(branch)
+            turn = _rotation(away / np.linalg.norm(away), out / np.linalg.norm(out))
+            pos[br] = (pos[br] - pos[x]) @ turn.T + pos[x]
+            turned = True
+        if turned:
+            pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
     return pos
 
 
@@ -508,12 +574,14 @@ def _donor_directions(n: int, bites: Dict[Tuple[int, int], float], planar: bool)
     return unit(min(runs, key=lambda r: r.fun).x)
 
 
-def embed_chelate_3d(mol_h: Chem.Mol, center: int) -> Optional[np.ndarray]:
+def embed_chelate_3d(mol_h: Chem.Mol, center: int, first_seed: int = 42) -> Optional[np.ndarray]:
     """3D coordinates (A) of a complex with dative chelates (``element_physics.chelate_groups``), or ``None``.
 
     ETKDG leaves the L-M-L angles of a dative metal center open: 20 seeds of Ir(acac)3 were 17-32 deg (rms) off
     the octahedron, and the relaxation then dropped one O. The donors are therefore placed first (repulsion
-    model, bond lengths at the R_cov sum; square planar for d8 CN4) and ETKDG embeds the ligands around them.
+    model, bond lengths at the R_cov sum; square planar for CN4 with d8 or with d9 of group 11: Cu(thd)2
+    relaxed from a tetrahedral start stays 5 kcal/mol above the planar one; see-saw for Sn(II) and Pb(II),
+    whose lone pair takes a place: from a tetrahedral start one amine of Sn(dmamp)2 stayed at 3.1 A, 9 kcal/mol higher) and ETKDG embeds the ligands around them.
     The distance geometry only approximates the placed donors (Ga(acac)3 seed 42: Ga-O 0.82 x R_cov), so seeds
     are tried until every donor is within SIGMA_BOND_TOL, keeping the closest embedding.
     """
@@ -532,12 +600,23 @@ def embed_chelate_3d(mol_h: Chem.Mol, center: int) -> Optional[np.ndarray]:
             i, j = sorted((donors.index(a), donors.index(b)))
             ring_size = len(Chem.GetShortestPath(free, a, b)) + 1
             bites[(i, j)] = CHELATE_BITE_ANG.get(ring_size, 2.9) / float(r[i] + r[j]) * 2.0
-    dirs = _donor_directions(len(donors), bites, planar=len(donors) == 4 and d_electron_count(mol_h, center) == 8)
+    n_d = d_electron_count(mol_h, center)
+    planar = len(donors) == 4 and (n_d == 8 or n_d == 9 and mol_h.GetAtomWithIdx(center).GetAtomicNum() in (29, 47, 79))
+    atom = mol_h.GetAtomWithIdx(center)
+    ox = atom.GetFormalCharge() + sum(int(round(b.GetBondTypeAsDouble())) for b in atom.GetBonds()
+                                      if b.GetBondType() != Chem.BondType.DATIVE)
+    neutral = [k for k, i in enumerate(donors) if mol_h.GetAtomWithIdx(i).GetFormalCharge() == 0]
+    if atom.GetAtomicNum() in (50, 82) and ox == 2 and len(donors) == 4 and len(neutral) == len(bites) == 2:
+        dirs = np.zeros((4, 3))  # Sn(II), Pb(II): see-saw around the lone pair, neutral donors on the axis
+        dirs[neutral] = [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]
+        dirs[[k for k in range(4) if k not in neutral]] = [[0.64, 0.77, 0.0], [0.64, -0.77, 0.0]]
+    else:
+        dirs = _donor_directions(len(donors), bites, planar=planar)
     fixed = {center: Point3D(0.0, 0.0, 0.0)}
     fixed.update({i: Point3D(*(float(x) for x in dirs[k] * r[k])) for k, i in enumerate(donors)})
     mol = Chem.Mol(mol_h)
     best, best_dev = None, np.inf
-    for seed in range(42, 42 + N_EMBED_SEEDS):
+    for seed in range(first_seed, first_seed + N_EMBED_SEEDS):
         try:
             if AllChem.EmbedMolecule(mol, coordMap=fixed, randomSeed=seed, ignoreSmoothingFailures=True) < 0:
                 continue

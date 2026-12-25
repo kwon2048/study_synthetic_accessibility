@@ -4,8 +4,8 @@
   <line x1="248.0" y1="78" x2="248.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="248.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">0</text><line x1="318.0" y1="78" x2="318.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="318.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">25</text><line x1="388.0" y1="78" x2="388.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="388.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">50</text><line x1="458.0" y1="78" x2="458.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="458.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">75</text><line x1="528.0" y1="78" x2="528.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="528.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">100</text><line x1="598.0" y1="78" x2="598.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="598.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">125</text><line x1="668.0" y1="78" x2="668.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="668.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">150</text><line x1="738.0" y1="78" x2="738.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="738.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">175</text><line x1="808.0" y1="78" x2="808.0" y2="492" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="808.0" y="514" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">200</text>
   <line x1="248" y1="78" x2="248" y2="492" stroke="#475569" stroke-width="1.8"/>
   <line x1="248" y1="492" x2="825" y2="492" stroke="#475569" stroke-width="1.8"/>
-  <text x="234" y="111" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Alkyl (Me, Et, tBu)</text><rect x="248" y="90" width="450.8" height="32" rx="4" fill="#0284c7"/><text x="706.8" y="111" font-size="15.5" font-weight="700" fill="#0f172a">161 (22.9%)</text><text x="234" y="160" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Amide / Amine (NR2)</text><rect x="248" y="139" width="436.8" height="32" rx="4" fill="#0d9488"/><text x="692.8" y="160" font-size="15.5" font-weight="700" fill="#0f172a">156 (22.2%)</text><text x="234" y="209" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Alkoxide (OR)</text><rect x="248" y="188" width="316.4" height="32" rx="4" fill="#06b6d4"/><text x="572.4" y="209" font-size="15.5" font-weight="700" fill="#0f172a">113 (16.1%)</text><text x="234" y="258" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Halide (Cl, F, Br, I)</text><rect x="248" y="237" width="308.0" height="32" rx="4" fill="#14b8a6"/><text x="564.0" y="258" font-size="15.5" font-weight="700" fill="#0f172a">110 (15.6%)</text><text x="234" y="307" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Cp / Olefin / Arene</text><rect x="248" y="286" width="179.2" height="32" rx="4" fill="#f59e0b"/><text x="435.2" y="307" font-size="15.5" font-weight="700" fill="#0f172a">64 (9.1%)</text><text x="234" y="356" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">&#946;-Diketonate</text><rect x="248" y="335" width="145.6" height="32" rx="4" fill="#3b82f6"/><text x="401.6" y="356" font-size="15.5" font-weight="700" fill="#0f172a">52 (7.4%)</text><text x="234" y="405" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Carbonyl (CO)</text><rect x="248" y="384" width="103.6" height="32" rx="4" fill="#64748b"/><text x="359.6" y="405" font-size="15.5" font-weight="700" fill="#0f172a">37 (5.3%)</text><text x="234" y="454" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Amidinate / DAD</text><rect x="248" y="433" width="28.0" height="32" rx="4" fill="#8b5cf6"/><text x="284.0" y="454" font-size="15.5" font-weight="700" fill="#0f172a">10 (1.4%)</text>
-  <text x="530" y="552" font-size="16.5" font-weight="700" fill="#334155" text-anchor="middle">Ligand Occurrence Frequency (703 Instances / 77 Unique Ligands)</text>
+  <text x="234" y="111" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Alkyl (Me, Et, tBu)</text><rect x="248" y="90" width="450.8" height="32" rx="4" fill="#0284c7"/><text x="706.8" y="111" font-size="15.5" font-weight="700" fill="#0f172a">161 (22.9%)</text><text x="234" y="160" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Amide / Amine (NR2)</text><rect x="248" y="139" width="436.8" height="32" rx="4" fill="#0d9488"/><text x="692.8" y="160" font-size="15.5" font-weight="700" fill="#0f172a">156 (22.2%)</text><text x="234" y="209" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Alkoxide (OR)</text><rect x="248" y="188" width="316.4" height="32" rx="4" fill="#06b6d4"/><text x="572.4" y="209" font-size="15.5" font-weight="700" fill="#0f172a">113 (16.1%)</text><text x="234" y="258" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Halide (Cl, F, Br, I)</text><rect x="248" y="237" width="308.0" height="32" rx="4" fill="#14b8a6"/><text x="564.0" y="258" font-size="15.5" font-weight="700" fill="#0f172a">110 (15.6%)</text><text x="234" y="307" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Cp / Olefin / Arene</text><rect x="248" y="286" width="179.2" height="32" rx="4" fill="#f59e0b"/><text x="435.2" y="307" font-size="15.5" font-weight="700" fill="#0f172a">64 (9.1%)</text><text x="234" y="356" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">&#946;-Diketonate</text><rect x="248" y="335" width="145.6" height="32" rx="4" fill="#3b82f6"/><text x="401.6" y="356" font-size="15.5" font-weight="700" fill="#0f172a">52 (7.4%)</text><text x="234" y="405" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Carbonyl (CO)</text><rect x="248" y="384" width="103.6" height="32" rx="4" fill="#64748b"/><text x="359.6" y="405" font-size="15.5" font-weight="700" fill="#0f172a">37 (5.3%)</text><text x="234" y="454" font-size="16.5" font-weight="600" fill="#1e293b" text-anchor="end">Amidinate / DAD</text><rect x="248" y="433" width="30.8" height="32" rx="4" fill="#8b5cf6"/><text x="286.8" y="454" font-size="15.5" font-weight="700" fill="#0f172a">11 (1.6%)</text>
+  <text x="530" y="552" font-size="16.5" font-weight="700" fill="#334155" text-anchor="middle">Ligand Occurrence Frequency (704 Instances / 77 Unique Ligands)</text>
 
   <text x="1220" y="42" font-size="21.5" font-weight="700" fill="#0f172a" text-anchor="middle">B. Coordination Mode &amp; Pro-Ligand Split Effect</text>
   <rect x="920" y="78" width="600" height="196" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
@@ -25,84 +25,13 @@
 
   <text x="954" y="436" font-size="16" font-weight="700" fill="#047857">Pro-Ligand Split</text>
   <rect x="1104" y="412" width="382" height="34" rx="6" fill="#e2e8f0"/>
-  <rect x="1104" y="412" width="369" height="34" rx="6" fill="#10b981"/>
-  <text x="1289" y="435" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="middle">96.5% (219/227)</text>
-  <text x="1220" y="476" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">96.5% Within Organic SA Domain &#8594; Track 1 Ready</text>
+  <rect x="1104" y="412" width="372" height="34" rx="6" fill="#10b981"/>
+  <text x="1289" y="435" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="middle">97.4% (221/227)</text>
+  <text x="1220" y="476" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">97.4% Within Organic SA Domain &#8594; Track 1 Ready</text>
 
   <line x1="40" y1="576" x2="1520" y2="576" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="780" y="610" font-size="19.5" font-weight="700" fill="#991b1b" text-anchor="middle">C. 8 Exceptions Exceeding SA &gt; 4.0 After Pro-Ligand Split (3.5%, 5 Ligand Classes)</text>
-  <rect x="40" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="181" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">In/Ga(triaz)3 (2) &#8594; Me2N3H</text><g transform="translate(69, 664)">
-<!-- END OF HEADER -->
-<path class='bond-0 atom-0 atom-1' d='M 17.9,71.4 L 36.4,60.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-0 atom-0 atom-1' d='M 36.4,60.7 L 54.9,50.1' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-1 atom-1 atom-2' d='M 77.0,46.5 L 103.9,62.1' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-1 atom-1 atom-2' d='M 72.9,53.6 L 99.8,69.1' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-2 atom-2 atom-3' d='M 122.0,65.6 L 148.9,50.1' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-3 atom-3 atom-4' d='M 169.0,50.1 L 187.4,60.7' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-3 atom-3 atom-4' d='M 187.4,60.7 L 205.9,71.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='atom-1' d='M 60.1 33.4
-L 67.2 44.9
-Q 67.9 46.1, 69.1 48.1
-Q 70.2 50.2, 70.3 50.3
-L 70.3 33.4
-L 73.2 33.4
-L 73.2 55.2
-L 70.2 55.2
-L 62.5 42.5
-Q 61.6 41.1, 60.7 39.4
-Q 59.8 37.7, 59.5 37.2
-L 59.5 55.2
-L 56.7 55.2
-L 56.7 33.4
-L 60.1 33.4
-' fill='#0000FF'/>
-<path class='atom-2' d='M 107.1 60.5
-L 114.2 72.0
-Q 114.9 73.2, 116.1 75.2
-Q 117.2 77.3, 117.3 77.4
-L 117.3 60.5
-L 120.2 60.5
-L 120.2 82.3
-L 117.2 82.3
-L 109.5 69.7
-Q 108.6 68.2, 107.7 66.5
-Q 106.8 64.8, 106.5 64.3
-L 106.5 82.3
-L 103.7 82.3
-L 103.7 60.5
-L 107.1 60.5
-' fill='#0000FF'/>
-<path class='atom-3' d='M 154.1 33.4
-L 161.2 44.9
-Q 161.9 46.1, 163.1 48.1
-Q 164.2 50.2, 164.3 50.3
-L 164.3 33.4
-L 167.2 33.4
-L 167.2 55.2
-L 164.2 55.2
-L 156.5 42.5
-Q 155.6 41.1, 154.7 39.4
-Q 153.8 37.7, 153.5 37.2
-L 153.5 55.2
-L 150.7 55.2
-L 150.7 33.4
-L 154.1 33.4
-' fill='#0000FF'/>
-<path class='atom-3' d='M 150.4 9.4
-L 153.4 9.4
-L 153.4 18.7
-L 164.5 18.7
-L 164.5 9.4
-L 167.4 9.4
-L 167.4 31.2
-L 164.5 31.2
-L 164.5 21.1
-L 153.4 21.1
-L 153.4 31.2
-L 150.4 31.2
-L 150.4 9.4
-' fill='#0000FF'/>
-</g><rect x="62" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#dc2626" stroke-width="1.4"/><text x="181" y="783" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">SA 4.48 · N=N-N Chain</text><rect x="338" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="479" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">In/GaMe3(Amine) (3) &#8594; Amine+</text><g transform="translate(367, 664)">
+  <text x="780" y="610" font-size="19.5" font-weight="700" fill="#991b1b" text-anchor="middle">C. 6 Exceptions Exceeding SA &gt; 4.0 After Pro-Ligand Split (2.6%, 4 Ligand Classes)</text>
+  <rect x="189" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="330" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">In/GaMe3(Amine) (3) &#8594; Amine+</text><g transform="translate(218, 664)">
 <!-- END OF HEADER -->
 <path class='bond-0 atom-0 atom-1' d='M 17.9,47.2 L 30.2,41.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-0 atom-0 atom-1' d='M 30.2,41.5 L 42.5,35.8' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
@@ -182,7 +111,7 @@ L 135.6 81.0
 L 135.6 66.7
 ' fill='#0000FF'/>
 <path class='atom-4' d='M 158.4,58.1 L 158.4,58.2 L 158.4,58.2 L 158.4,58.3 L 158.3,58.4 L 158.3,58.4 L 158.3,58.5 L 158.3,58.5 L 158.2,58.6 L 158.2,58.6 L 158.1,58.7 L 158.1,58.7 L 158.0,58.7 L 158.0,58.8 L 157.9,58.8 L 157.9,58.8 L 157.8,58.8 L 157.7,58.8 L 157.7,58.8 L 157.6,58.8 L 157.6,58.8 L 157.5,58.8 L 157.4,58.8 L 157.4,58.8 L 157.3,58.7 L 157.3,58.7 L 157.2,58.7 L 157.2,58.6 L 157.1,58.6 L 157.1,58.6 L 157.1,58.5 L 157.0,58.4 L 157.0,58.4 L 157.0,58.3 L 157.0,58.3 L 157.0,58.2 L 157.0,58.2 L 157.0,58.1 L 157.0,58.0 L 157.0,58.0 L 157.0,57.9 L 157.0,57.9 L 157.0,57.8 L 157.1,57.7 L 157.1,57.7 L 157.1,57.6 L 157.2,57.6 L 157.2,57.6 L 157.3,57.5 L 157.3,57.5 L 157.4,57.5 L 157.4,57.4 L 157.5,57.4 L 157.6,57.4 L 157.6,57.4 L 157.7,57.4 L 157.7,57.4 L 157.8,57.4 L 157.9,57.4 L 157.9,57.5 L 158.0,57.5 L 158.0,57.5 L 158.1,57.5 L 158.1,57.6 L 158.2,57.6 L 158.2,57.7 L 158.3,57.7 L 158.3,57.8 L 158.3,57.8 L 158.3,57.9 L 158.4,57.9 L 158.4,58.0 L 158.4,58.1 L 158.4,58.1 L 157.7,58.1 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
-</g><rect x="360" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/><text x="479" y="783" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">SA 4.19 · [NH+] Adduct</text><rect x="636" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="777" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">InMe3(NMe2Bu) (1) &#8594; NMe2Bu+</text><g transform="translate(665, 664)">
+</g><rect x="211" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/><text x="330" y="783" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">SA 4.19 · [NH+] Adduct</text><rect x="487" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="628" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">InMe3(NMe2Bu) (1) &#8594; NMe2Bu+</text><g transform="translate(516, 664)">
 <!-- END OF HEADER -->
 <path class='bond-0 atom-0 atom-1' d='M 205.9,47.0 L 169.3,71.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-1 atom-1 atom-2' d='M 169.3,71.0 L 130.2,51.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
@@ -227,7 +156,7 @@ L 64.5 51.3
 L 64.5 50.1
 ' fill='#0000FF'/>
 <path class='atom-4' d='M 75.6,55.7 L 75.6,55.8 L 75.6,55.8 L 75.6,55.9 L 75.6,56.0 L 75.5,56.1 L 75.5,56.1 L 75.5,56.2 L 75.4,56.3 L 75.4,56.3 L 75.3,56.4 L 75.3,56.4 L 75.2,56.4 L 75.1,56.5 L 75.1,56.5 L 75.0,56.5 L 74.9,56.6 L 74.8,56.6 L 74.8,56.6 L 74.7,56.6 L 74.6,56.6 L 74.5,56.5 L 74.5,56.5 L 74.4,56.5 L 74.3,56.5 L 74.3,56.4 L 74.2,56.4 L 74.2,56.3 L 74.1,56.3 L 74.1,56.2 L 74.0,56.2 L 74.0,56.1 L 73.9,56.0 L 73.9,56.0 L 73.9,55.9 L 73.9,55.8 L 73.9,55.7 L 73.9,55.7 L 73.9,55.6 L 73.9,55.5 L 73.9,55.4 L 73.9,55.4 L 74.0,55.3 L 74.0,55.2 L 74.1,55.2 L 74.1,55.1 L 74.2,55.1 L 74.2,55.0 L 74.3,55.0 L 74.3,54.9 L 74.4,54.9 L 74.5,54.9 L 74.5,54.8 L 74.6,54.8 L 74.7,54.8 L 74.8,54.8 L 74.8,54.8 L 74.9,54.8 L 75.0,54.9 L 75.1,54.9 L 75.1,54.9 L 75.2,54.9 L 75.3,55.0 L 75.3,55.0 L 75.4,55.1 L 75.4,55.1 L 75.5,55.2 L 75.5,55.3 L 75.5,55.3 L 75.6,55.4 L 75.6,55.5 L 75.6,55.5 L 75.6,55.6 L 75.6,55.7 L 74.8,55.7 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
-</g><rect x="658" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/><text x="777" y="783" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">SA 4.78 · [N+] Adduct</text><rect x="934" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="1075" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">InMe3(THF) (1) &#8594; THF+</text><g transform="translate(963, 664)">
+</g><rect x="509" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/><text x="628" y="783" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">SA 4.78 · [N+] Adduct</text><rect x="785" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="926" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">InMe3(THF) (1) &#8594; THF+</text><g transform="translate(814, 664)">
 <!-- END OF HEADER -->
 <path class='bond-0 atom-0 atom-1' d='M 154.7,45.9 L 126.7,7.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-1 atom-1 atom-2' d='M 126.7,7.4 L 81.5,22.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
@@ -274,7 +203,7 @@ L 93.1 64.7
 L 93.1 63.4
 ' fill='#FF0000'/>
 <path class='atom-3' d='M 70.8,69.7 L 70.8,69.7 L 70.8,69.8 L 70.8,69.9 L 70.7,70.0 L 70.7,70.1 L 70.7,70.1 L 70.6,70.2 L 70.6,70.3 L 70.5,70.3 L 70.5,70.4 L 70.4,70.4 L 70.3,70.5 L 70.3,70.5 L 70.2,70.5 L 70.1,70.6 L 70.0,70.6 L 70.0,70.6 L 69.9,70.6 L 69.8,70.6 L 69.7,70.6 L 69.6,70.6 L 69.5,70.6 L 69.5,70.5 L 69.4,70.5 L 69.3,70.4 L 69.3,70.4 L 69.2,70.3 L 69.1,70.3 L 69.1,70.2 L 69.0,70.2 L 69.0,70.1 L 69.0,70.0 L 68.9,69.9 L 68.9,69.9 L 68.9,69.8 L 68.9,69.7 L 68.9,69.6 L 68.9,69.5 L 68.9,69.5 L 68.9,69.4 L 69.0,69.3 L 69.0,69.2 L 69.0,69.1 L 69.1,69.1 L 69.1,69.0 L 69.2,69.0 L 69.3,68.9 L 69.3,68.9 L 69.4,68.8 L 69.5,68.8 L 69.5,68.8 L 69.6,68.7 L 69.7,68.7 L 69.8,68.7 L 69.9,68.7 L 70.0,68.7 L 70.0,68.7 L 70.1,68.7 L 70.2,68.8 L 70.3,68.8 L 70.3,68.8 L 70.4,68.9 L 70.5,68.9 L 70.5,69.0 L 70.6,69.0 L 70.6,69.1 L 70.7,69.2 L 70.7,69.3 L 70.7,69.3 L 70.8,69.4 L 70.8,69.5 L 70.8,69.6 L 70.8,69.7 L 69.9,69.7 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
-</g><rect x="956" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/><text x="1075" y="783" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">SA 6.12 · [O+] Adduct</text><rect x="1232" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="1373" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">P(NMe2)3 (1, Intact)</text><g transform="translate(1261, 664)">
+</g><rect x="807" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/><text x="926" y="783" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">SA 6.12 · [O+] Adduct</text><rect x="1083" y="628" width="282" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><text x="1224" y="654" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">P(NMe2)3 (1, Intact)</text><g transform="translate(1112, 664)">
 <!-- END OF HEADER -->
 <path class='bond-0 atom-0 atom-1' d='M 89.7,84.4 L 98.4,79.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-0 atom-0 atom-1' d='M 98.4,79.3 L 107.2,74.3' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
@@ -361,5 +290,5 @@ L 85.8 38.2
 L 85.8 27.9
 L 87.4 27.9
 ' fill='#0000FF'/>
-</g><rect x="1254" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/><text x="1373" y="783" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">SA 8.72 · P-Center Unsplit</text>
+</g><rect x="1105" y="764" width="238" height="28" rx="14" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/><text x="1224" y="783" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">SA 8.72 · P-Center Unsplit</text>
 </svg>

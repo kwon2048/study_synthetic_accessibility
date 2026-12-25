@@ -222,7 +222,7 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "False Negative (Type II Error in Synthesis Screening)",
         "실제로 합성과 박막 증착이 가능한 유효한 반도체 Precursor를 모델이 합성 불가로 잘못 기각하는 오류입니다.",
         "기존 SAScore처럼 의약화학 데이터 편향으로 인해 시판 출발 시약이나 반도체용 금속–리간드 골격을 낮게 평가해 탈락시키는 경우가 대표적입니다. "
-        "SAPIENS는 BR-SAScore 분리 조회와 프로리간드 분리를 통해 False Negative를 대폭 줄여 유효 프리커서 통과율 96.5%(219/227)를 달성했습니다.",
+        "SAPIENS는 BR-SAScore 분리 조회와 프로리간드 분리를 통해 False Negative를 대폭 줄여 유효 프리커서 통과율 97.4%(221/227)를 달성했습니다.",
     ),
 ]
 

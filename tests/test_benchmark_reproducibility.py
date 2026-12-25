@@ -1023,8 +1023,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(db_meta["n_backfilled_atomiclimits"], 14)
         self.assertEqual(db_meta["n_net_new_patent"], 35)
         self.assertEqual(db_meta["n_merged_dual_role_reagents"], 10)
-        self.assertEqual(db_meta["n_merged_notation_aliases"], 2)
-        self.assertEqual(len(db_recs), 346)
+        self.assertEqual(db_meta["n_merged_notation_aliases"], 3)  # Ga(triaz)3 is Ga(iPr-triaz)3 (2026-12-25)
+        self.assertEqual(len(db_recs), 345)
 
         # Assert zero canonical SMILES duplicates across all non-reaction molecular DB records
         non_rxn_cs = []

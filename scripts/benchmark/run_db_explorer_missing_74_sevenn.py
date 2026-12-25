@@ -143,7 +143,7 @@ def main() -> None:
         # with the SMILES the DB explorer holds now (corrected SMILES included)
         with open(ref_path, "r", encoding="utf-8") as fh:
             ref = json.load(fh)
-        cur_smi = {str(r["id"]): (r.get("smiles") or "").strip() for r in recs}
+        cur_smi = {str(i): (r.get("smiles") or "").strip() for r in recs for i in [*(r.get("secondary_ids") or []), r["id"]]}
         for r in ref["records"] + ref.get("failed", []):
             smi = cur_smi.get(str(r["id"])) or str(r["smiles"])
             tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), smi))

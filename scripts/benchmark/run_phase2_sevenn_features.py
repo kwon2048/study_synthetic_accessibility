@@ -457,7 +457,7 @@ def relax_start_geometry(smi: str):
             return -1
 
     # Dative pi-ligands (eta3-eta6): face-on placement (see hapticity.embed_hapto_3d)
-    from element_physics import chelate_groups, find_central_atom_intrinsic as _fca, hapto_groups
+    from element_physics import bridge_bounds, chelate_groups, find_central_atom_intrinsic as _fca, hapto_groups
     _c_pi = _fca(mol)[0]
     pi_groups = hapto_groups(mol, _c_pi)
     hapto_pos = None
@@ -476,6 +476,9 @@ def relax_start_geometry(smi: str):
     else:
         params = AllChem.ETKDGv3()
         params.randomSeed = 42
+        bounds = bridge_bounds(mol, _c_pi)
+        if bounds is not None:
+            params.SetBoundsMat(bounds)
         embed_res = _embed(params)
     if embed_res < 0:
         embed_res = _embed(useRandomCoords=True, randomSeed=42)
@@ -510,11 +513,12 @@ def relax_start_geometry(smi: str):
 
 def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
     """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
-    from element_physics import (chelate_groups, close_kappa1_chelates, find_central_atom_intrinsic, hapto_groups,
-                                 is_coordination_center_atom)
+    from element_physics import (bridging_ligands, chelate_groups, close_kappa1_chelates, find_central_atom_intrinsic,
+                                 hapto_groups, is_coordination_center_atom)
 
     if frag_cache is None:
         frag_cache = {}  # canonical fragment key -> (relaxed energy [eV], geometry entry)
+    torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (LOG.md 2026-12-25)
     smi = close_kappa1_chelates(smi)  # stored as ``relax_smiles``
     start = relax_start_geometry(smi)
     if start is None:
@@ -546,7 +550,8 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         pos_aligned = align_principal_axes(positions)
         mono_steps = 0
         mono_fmax = 999.0
-    mono_detached = [symbols[i] + str(i) for i in detached_donors(mol, pos_aligned, _c_pi)]
+    metal_centers = {_c_pi} | {a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())}
+    mono_detached = [symbols[i] + str(i) for c in sorted(metal_centers) for i in detached_donors(mol, pos_aligned, c)]
     if mono_detached:
         print(f"  [warn] ligand donor(s) {mono_detached} left the metal during monomer relaxation: {smi}")
 
@@ -569,7 +574,7 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
 
     # 5. Bond dissociation energy (BDE_min) via symmetry-deduplicated core bond cleavage:
     #    - Acyclic bonds: true relaxed complementary fragment dissociation E(ML_{n-1}) + E(L) - E(ML_n)
-    #    - pi-ligands and chelates with a dative bond: the whole ligand is dissociated
+    #    - pi-ligands, and chelating or bridging ligands with a dative bond: the whole ligand is dissociated
     #    - Cyclic bonds: constrained FixAtoms ring stretch after exocyclic subtree displacement
     bdes = []
     bde_modes = []
@@ -580,8 +585,8 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
     if not np.isnan(e_eq):
         ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=False))
         seen_sigs = set()
-        # pi-ligand (dative group) or chelate: dissociate the whole ligand, as the eta1 M-C cut did
-        for grp in pi_groups + chelates:
+        # pi-ligand (dative group), chelate or bridge: dissociate the whole ligand, as the eta1 M-C cut did
+        for grp, metals in [(g, [_c_pi]) for g in pi_groups + chelates] + bridging_ligands(mol, _c_pi):
             sig = ("ligand", tuple(sorted(ranks[i] for i in grp)))
             if sig in seen_sigs:
                 continue
@@ -589,7 +594,7 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
             lig, stack = set(grp), list(grp)
             while stack:
                 for nb in mol.GetAtomWithIdx(stack.pop()).GetNeighbors():
-                    if nb.GetIdx() != _c_pi and nb.GetIdx() not in lig:
+                    if nb.GetIdx() not in metals and nb.GetIdx() not in lig:
                         lig.add(nb.GetIdx())
                         stack.append(nb.GetIdx())
             f_lig = sorted(lig)
