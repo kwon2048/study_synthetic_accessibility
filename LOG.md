@@ -395,3 +395,10 @@
 - T_loss (C, 1 Torr, median of three models) against the source temperature of the paper: Ce(thd)3 DMDE 105, MOMA 131, phen 220, MEDA 259 (170); Tm(tfaa)3 DME -81, H2O -49, Tm(hfaa)3 H2O 5, DME 136 (100). All seven work/fail outcomes are on the right side. SevenNet alone puts all four Ce adducts at or below 33 C.
 - With T_loss in place of BDE < 25 for the neutral ligands (150 C when the paper gives no temperature): 5 of 27 and 0 of 41. BDE < 25 on the three-model median: 3 of 27 and 0 of 41, so the change from one model to three removes the false alarms and T_loss keeps the two Ce failures.
 - DB: T_loss < 150 C holds for the 9 precursors with a low-BDE flag and for Ni(PF3)4 (131). The two controls with that flag (NEG-003, NEG-008) have no neutral ligand. Flags not changed.
+
+## 2026-12-25 — aggregation of the fragment left by a neutral ligand: validation not passed
+
+- `run_fragment_association.py`: 2 R -> R2 for 15 fragments with T_loss < 300 C and for La, Gd, Er, Yb(thd)3. Bridged M2L2n starts by distance geometry (10 seeds), ORB-v3-omol relaxation, MACE-OMol single points, 1 process, 3.2 GB, about 50 min for the 10 chelated fragments. No entropy. ORB total energies are float32, so values step by 0.36 kcal/mol.
+- Validation (ORB / MACE): La -48.5 / -52.1, Gd -22.7 / -31.8, Er -23.8 / -35.8, Yb -22.7 / -29.0. Expected Gd strong, Er and Yb weak. The two lowest starts differ by up to 4.5. Not usable as a criterion.
+- Others: Ce(thd)3 -38.9 / -47.0; Tm fragments -19.8 to -27.0 / -28.2 to -35.9; Cu(hfac) -42.9 / -41.6; InMe3 -11.3 / -8.4; GaMe3 -6.0 / -7.0. PF3 and CO fragments: the models disagree by 3 to 57 kcal/mol (Ir(PF3)3H -32.4 / +24.4).
+- Two search errors on the way: Hookean pulling of finished monomers does not give the bridged dimer, and choosing starts by the energy after 60 steps drops all bridged ones (La: +27 after 60 steps, -44 at the end).
