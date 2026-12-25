@@ -206,7 +206,7 @@ def find_central_atom_intrinsic(mol: Chem.Mol) -> Tuple[int, str, int]:
     Identify the central atom via continuous periodic & coordination-state propensity
     (replacing static ``METAL_SET`` whitelists and single ``chi <= 2.40`` cutoffs).
     """
-    candidates: List[Tuple[int, float, int, float, float, int, int, str, int]] = []
+    candidates: List[Tuple[int, int, float, int, float, float, int, int, str, int]] = []
     for a in mol.GetAtoms():
         idx = a.GetIdx()
         sym = a.GetSymbol()
@@ -216,9 +216,10 @@ def find_central_atom_intrinsic(mol: Chem.Mol) -> Tuple[int, str, int]:
         deg = a.GetDegree()
         st = compute_coordination_state(mol, idx, pi_hapticity=0)
         is_coord = 1 if (st["coord_propensity"] >= 0.50 or is_coordination_center_atom(sym, z)) else 0
-        candidates.append((is_coord, st["coord_propensity"], deg, rcov, -chi, -idx, idx, sym, z))
+        is_metal = 1 if (is_coord and z not in _NONMETAL_Z and z not in _METALLOID_Z) else 0  # before Si of a SiMe3 group
+        candidates.append((is_metal, is_coord, st["coord_propensity"], deg, rcov, -chi, -idx, idx, sym, z))
     best = max(candidates)
-    return int(best[6]), str(best[7]), int(best[8])
+    return int(best[7]), str(best[8]), int(best[9])
 
 
 def get_element_properties(sym: str, z: int) -> Dict[str, float]:

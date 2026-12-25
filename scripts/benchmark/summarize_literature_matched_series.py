@@ -1,7 +1,7 @@
 """Summary statistics of database/external/literature_matched_series_eval.json from its stored per-record values.
 
-The per-record filter and physics values (lig_min, gate_reasons, filter_pass, bde_min_kcal_mol,
-delta_e_dimer_kcal_mol) were computed on 2026-12-18 by scratch scripts; this script only recomputes
+The filter values (lig_min, gate_reasons, filter_pass) were computed on 2026-12-18 by scratch scripts, the physics
+values (bde_min_kcal_mol, delta_e_dimer_kcal_mol) by run_literature_matched_series.py; this script only recomputes
 the summary from them, so a relabel of the outcomes does not need the GPU run again.
 
     python scripts/benchmark/summarize_literature_matched_series.py            # print, outcome_verified
@@ -14,7 +14,7 @@ the higher pro-ligand score, lower BDE_min, more negative Delta E_dimer); ties c
 correlation uses every record with a residue, whatever its outcome. Flags: BDE_min < 25 and
 Delta E_dimer < -25 kcal/mol (single model, the project thresholds).
 
---check-first-pass recomputes with the first-pass fields (outcome, tga_residue_pct) and compares the
+--check-first-pass recomputes with the first-pass fields (outcome, tga_residue_pct, *_first_pass physics) and compares the
 result with metadata.summary_first_pass (exit 1 on a difference): the reproduction check of this script.
 """
 import argparse
@@ -41,8 +41,10 @@ def rows_from(records, first_pass):
         else:
             outcome = r["outcome_verified"]
             residue = r["tga_residue_pct_verified"] if "tga_residue_pct_verified" in r else r["tga_residue_pct"]
+        suffix = "_first_pass" if first_pass else ""
         rows.append({"series": r["series"], "name": r["name"], "outcome": outcome, "residue": residue,
-                     "lig_min": r["lig_min"], "bde": r["bde_min_kcal_mol"], "dimer": r["delta_e_dimer_kcal_mol"],
+                     "lig_min": r["lig_min"], "bde": r["bde_min_kcal_mol" + suffix],
+                     "dimer": r["delta_e_dimer_kcal_mol" + suffix],
                      "track1_pass": r["lig_min"] <= LIG_MAX, "gate_reasons": r["gate_reasons"]})
     return rows
 

@@ -282,3 +282,14 @@ def test_stored_monomers_keep_every_ligand():
             if pos is not None and rid not in WEAK_ARM_IDS and _broken(mol, pos):
                 bad[f"{rid} {tag}"] = _broken(mol, pos)
     assert bad == {}
+
+
+def test_metal_is_the_center_of_a_silyl_metallocene():
+    """Two SiMe3 groups on ruthenocene made Si the center, and the rings were embedded without the sandwich."""
+    from element_physics import find_central_atom_intrinsic
+
+    smi = ("C[Si](C)(C)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)"
+           "<-[c]1([Si](C)(C)C)[cH]->6[cH]->7[cH-]->8[cH]->91")
+    mol = Chem.MolFromSmiles(smi)
+    assert find_central_atom_intrinsic(mol)[1] == "Ru"
+    assert find_central_atom_intrinsic(Chem.AddHs(mol))[1] == "Ru"

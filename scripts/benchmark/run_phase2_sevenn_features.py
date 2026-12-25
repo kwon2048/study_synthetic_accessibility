@@ -511,6 +511,20 @@ def relax_start_geometry(smi: str):
     return mol, positions
 
 
+def relax_bound_monomer(mol: Chem.Mol, symbols: list, positions: np.ndarray, calc, centers: set, first: tuple) -> tuple:
+    """Second try for a monomer that lost a donor (``first``: energy, positions, steps, fmax of the free relaxation):
+    relax with springs that hold every donor within the R_cov sum, release them, and keep the lower minimum.
+    [Cu(NHC)(maac)] lost one arm of the chelate on the way and stopped 19 kcal/mol above the chelate."""
+    from ase.constraints import Hookean
+
+    springs = [Hookean(c, nb.GetIdx(), k=15.0,  # eV/A^2
+                       rt=float(covalent_radii[mol.GetAtomWithIdx(c).GetAtomicNum()] + covalent_radii[nb.GetAtomicNum()]))
+               for c in sorted(centers) for nb in mol.GetAtomWithIdx(c).GetNeighbors() if nb.GetAtomicNum() != 1]
+    held = relax_atoms_sevenn(symbols, positions, calc, fmax=0.1, steps=150, constraint=springs)
+    second = relax_atoms_sevenn(symbols, held[1], calc, fmax=MONO_RELAX["fmax"], steps=MONO_RELAX["steps"])
+    return second if second[0] < first[0] else first
+
+
 def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
     """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
     from element_physics import (bridging_ligands, chelate_groups, close_kappa1_chelates, find_central_atom_intrinsic,
@@ -551,7 +565,18 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         mono_steps = 0
         mono_fmax = 999.0
     metal_centers = {_c_pi} | {a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())}
-    mono_detached = [symbols[i] + str(i) for c in sorted(metal_centers) for i in detached_donors(mol, pos_aligned, c)]
+
+    def _detached() -> list:
+        return [symbols[i] + str(i) for c in sorted(metal_centers) for i in detached_donors(mol, pos_aligned, c)]
+
+    mono_detached = _detached()
+    if mono_detached and not np.isnan(e_eq):
+        e_eq, pos_rel, mono_steps, mono_fmax = relax_bound_monomer(
+            mol, symbols, positions, calc, metal_centers, (e_eq, pos_rel, mono_steps, mono_fmax))
+        pos_aligned = align_principal_axes(pos_rel)
+        for i in range(mol.GetNumAtoms()):
+            conf.SetAtomPosition(i, pos_aligned[i].tolist())
+        mono_detached = _detached()
     if mono_detached:
         print(f"  [warn] ligand donor(s) {mono_detached} left the metal during monomer relaxation: {smi}")
 

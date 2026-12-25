@@ -252,3 +252,37 @@ def test_permodel_prep_keeps_existing_starts(tmp_path, monkeypatch):
     out = {x["smiles"]: x for x in json.loads(starts.read_text())["species"]}
     assert out[old_smi] == kept
     assert [st["eta5_ligands"] for st in out[new_smi]["starts"]] == [[], [0]]
+
+class _SpinCalc(LennardJones):
+    """LJ plus an energy that depends on the requested spin only (0.05 eV per atom for a singlet)."""
+
+    def get_potential_energy(self, atoms=None, force_consistent=False):
+        extra = 0.05 * len(atoms) if atoms.info["spin"] == 1 else 0.0
+        return super().get_potential_energy(atoms, force_consistent) + extra
+
+
+def test_open_shell_dimer_reference_has_the_spin_of_the_dimer():
+    """Two doublets make a dimer calculated as a singlet; the spin offset must not count as interaction."""
+    import run_dimer_ensemble_v2 as v2
+
+    pos = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 3.5]])
+    lj = 4.0 * ((1 / 3.5) ** 12 - (1 / 3.5) ** 6) - 4.0 * ((1 / 10.0) ** 12 - (1 / 10.0) ** 6)
+    got = v2._interaction_kcal(_SpinCalc(rc=10.0), ["H"], pos, True)  # one electron per half
+    assert got == pytest.approx(lj * v2.EV_TO_KCAL, abs=1e-6)
+    got = v2._interaction_kcal(_SpinCalc(rc=10.0), ["He"], pos, True)  # closed shell: halves
+    assert got == pytest.approx(lj * v2.EV_TO_KCAL, abs=1e-6)
+
+
+@pytest.mark.parametrize("e_second, kept", [(-2.0, "second"), (-0.5, "first")])
+def test_monomer_that_lost_a_donor_keeps_the_lower_minimum(monkeypatch, e_second, kept):
+    mol = p2.Chem.MolFromSmiles("Cl[Zn]Cl")
+    calls = []
+
+    def fake_relax(symbols, positions, calc, constraint=None, **kwargs):
+        calls.append(constraint)
+        return e_second, "second", 1, 0.0
+
+    monkeypatch.setattr(p2, "relax_atoms_sevenn", fake_relax)
+    got = p2.relax_bound_monomer(mol, ["Cl", "Zn", "Cl"], np.zeros((3, 3)), None, {1}, (-1.0, "first", 1, 0.0))
+    assert got[1] == kept
+    assert len(calls[0]) == 2 and calls[1] is None  # both Zn-Cl held, then released

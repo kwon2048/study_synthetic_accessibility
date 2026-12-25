@@ -340,7 +340,8 @@
 - Report text: the presentation tab still had the counts from before idea 1 (15 low BDE, 24 dimer); updated. Ligand instances 703 -> 704 is the old count plus the difference; the script that counted 703 is not in the repository (`_ligand_fragments` gives 597).
 - test_20 is lower again: leave-one-metal-out R2 of Delta E_form per bond 0.47 (bound 0.6; 0.56 before). The error hardly changed (RMSE 22.9 -> 23.4 kcal/mol), the target variance fell (1208 -> 1036), because the kappa1 records divided six bonds by three. The bound waits for a decision.
 - test_34 found one Cu-N of the [Cu(sBuAMD)]2 start at 1.33 x R_cov: RDKit's dative distance bounds are loose and no seed of 40 closes all four; `bridge_bounds` fixes it, and only this record moved.
-- Found, not fixed: MACE-OMol/ORB dimer energies of open-shell metals are +20 to +100 kcal/mol (Co, Cu, Yb, ...), because `_sp` gives the even-electron dimer a singlet while each half is a doublet; no flag depends on it. 22 DB-explorer precursors have no 3D structure. NEG-003 silacyclobutadiene relaxed with a cross-ring C-Si bond (1.93 A). Duplicates: EXT-ALD-121 = 133, 178 = 179.
+- Fixed afterwards: MACE-OMol/ORB dimer energies of the 22 odd-electron molecules used two doublets as the reference of a singlet dimer (Co(AMD)2 +71/+45, Yb(thd)3 +101/+48 kcal/mol, constant with distance). `run_dimer_ensemble_v2._interaction_kcal` now subtracts the same dimer pulled 20 A apart: 19 of 22 are within 10 kcal/mol of zero in both models, none is below -5 (MoCl5 MACE +12, Cu(acac)2 and Cu(hfac)2 ORB +18/+24 remain). Flags and confidence grades unchanged. Even-electron outliers above +10 (ORB 14, MACE 5; RuO4, [RhCl(PF3)2]2, Ir(acac)3) vanish 3 A further out, so they are model error, not the reference.
+- Found, not fixed: 22 DB-explorer precursors have no 3D structure. NEG-003 silacyclobutadiene relaxed with a cross-ring C-Si bond (1.93 A). Duplicates: EXT-ALD-121 = 133, 178 = 179.
 
 ## 2026-12-25 — GPU cache released before each molecule (README decision 2026-12-25)
 
@@ -349,3 +350,31 @@
 - Dimer v2 of INHIB-006, 012, 015 again: dE_dimer equal to the stored values (-15.625, -0.742, -0.85 kcal/mol). Not measured: the peak of a 2-worker dimer run (4.75 GB before), so the limit of 1 worker stays.
 - Found, not fixed: `run_refinement_and_rxn_check.py` sets no GPU memory cap.
 - `pytest tests` (parallel parts): 142 passed, 3 failed (test_05, test_09, test_20: the known ones).
+
+## 2026-12-25 — the three ensemble MLIPs against each other and against experiment
+
+- `python scripts/benchmark/compare_mlip_experiment.py` (stored values only); reference values and 298 K corrections in `database/external/experimental_bde_reference.json`.
+- Between models (same SevenNet geometries, medians): BDE_min MACE-OMol - Omni +9.7, ORB - Omni +13.7, ORB - MACE-OMol +2.8 kcal/mol; Omni is the odd one out in 73 % of 294 molecules (E_coh 81 %, Delta E_dimer 50 %). The BDE gap is largest for diketonates (+28/+29) and Cp/pi complexes (+26/+28), +7 to +14 elsewhere. MACE-OMol and ORB share their training data (OMol25), so their agreement is not independent, and the ensemble median and the 2/3 vote mostly follow it.
+- Against 18 measured bond enthalpies (MAE Omni / MACE-OMol / ORB, kcal/mol): CO loss 4.9 / 9.2 / 12.3 (n = 3), ferrocene 4 / 31 / 34 (n = 1), organic, Si and Zn/Cd alkyl 4.7 / 4.1 / 3.5 (n = 10), GaX and InCl 12.6 / 7.8 / 13.5 (n = 4), all 6.5 / 7.2 / 8.8; each model is the closest one 6 times. Mean error -5.4 / -1.5 / +4.6. No overall winner.
+- Al2Cl6 dimerization (NIST-JANAF -30.2, correction +1.2): -24.9 / -34.8 / -36.6. Spearman BDE_min vs curated T_dec (n = 32): 0.48 / 0.39 / 0.40; the bootstrap interval of the Omni - MACE-OMol difference includes zero.
+- Limits: no measured bond enthalpy was found for a diketonate, where the models differ most. MACE-OMol/ORB use the lowest spin for every fragment, which may explain part of the ferrocene error; the ferrocene reference (91) was read in a search summary only. Six JANAF halides are listed but not averaged (all models about 12 high).
+- The Hessians behind the corrections were scratch scripts. All use Omni, because the geometries are its minima; ORB forces there are 0.3-1.7 eV/A, so ORB frequencies on them are not valid. Seven corrections first taken from ORB or from another molecule moved by at most 0.4 kcal/mol. Relaxing with ORB changes its Delta E by 0.5 kcal/mol or less for 5 bonds and by about +1 for ferrocene (relaxation stopped at 60 steps, not converged), so the single-point geometry does not explain the errors; MACE-OMol was not relaxed. The ferrocene correction stays +5.7 with ORB after that relaxation (Omni -0.6): its C-H stretches are 3050 cm-1 in ferrocene against 3250-3270 in free Cp, a property of the model, not of the geometry.
+
+## 2026-12-25 — matched series recomputed with closed chelates
+
+- `python scripts/benchmark/run_literature_matched_series.py --write`, then `summarize_literature_matched_series.py --write` (`--check-first-pass`: True). The old values stay as `*_first_pass`. Of the 42 records without a chelate to close, 4 moved by more than 2 kcal/mol: Ge(acac)(mpa) and Ge(tmhd)(edpa) (BDE), Ge(tmhd)(mpa) (dimer), [Ag(tBu2N3)] (BDE 12.1 -> 16.7); (C5H4SiMe3)2Ru is separate below.
+- Failures caught 5 -> 7 of 29, working compounds flagged 3 -> 6 of 44. New low-BDE flags are neutral ligands leaving: Ce(thd)3(MOMA, DMDE) 9.0/7.3 and Tm(tfaa)3(DME) 2.5 (fail), Ce(thd)3(phen, MEDA) 21.2/19.2 and Tm(hfaa)3(DME) 11.1 (work); [Ag(NHC)(acac)] lost its flag (15.1 -> 38.1). Pair concordance BDE_min 0.579 -> 0.596, Delta E_dimer 0.461 -> 0.544. Residue vs BDE_min rho -0.419 -> -0.018 (p 0.90).
+- Three relaxed structures were wrong. (C5H4SiMe3)2Ru: Si was taken as the center, BDE 46.0 -> 83.7 after the fix. [Cu(NHC)(maac)]: one arm lost, 19.0 kcal/mol above the chelate, 64.0 -> 48.9 with the retry. [Tm(tfaa)3(DME)]: one DME arm leaves in both tries, kept.
+- The only DB precursor with a lost donor, EXT-ALD-183 In(dmamp)3 (In-N 2.77 A, limit 2.769), closes with the retry: 0.13 kcal/mol lower, BDE_min 70.3 -> 58.6. The stored record still has the old geometry; no flag depends on it.
+- `pytest tests` in four parts: all pass except test_05, test_09 (environment) and test_20 (R2 0.473, bound 0.6, decision open).
+- Not stored: kappa2 forms of 12 Ge(II) and 4 Au(III) dithiocarbamates and eta6 (mes)W(CO)3 (all drawn open). 10 of 17 are 15 to 77 kcal/mol lower; the flag counts stay 7/29 and 6/44.
+
+## 2026-12-25 — MACE/ORB on the GPU, MACE-OMol in float64 (README decision 2026-12-25)
+
+- Time for EXT-ALD-152 (97 atoms; 3 BDE points + 3 dimer points, up to 194 atoms, forces included, 6 CPU threads), CPU / GPU: ORB float32 7.0 / 3.6 s, float64 12.2 / 9.1 s; MACE-OMol float32 21.2 / about 2.8 s, float64 37.7 s / dimer out of memory at 3 GB (BDE 3.6 s). MACE-OMol energy only, same values: CPU float64 12.5 s, GPU float32 1.6 s.
+- `run_umlip_ensemble_198.py --mode eval-bde-mace --force` (295 records, 137 s) and `run_dimer_ensemble_v2.py --mode eval-mace` (295 records, about 3.5 min) in float64; peak 3.4 GB in total. ORB values not recomputed.
+- MACE-OMol float64 against float32 (kcal/mol): 442 BDE cuts median 0.07, 95th percentile 1.75, max 4.43 (EXT-ALD-107); 295 dimers median 0.40, 95th percentile 3.31, max 5.09 (EXT-ALD-051). Dimer median by monomer size: 0.08 up to 20 atoms, 0.69 up to 40, 1.31 up to 60, 1.70 above.
+- Aggregate: confidence grades unchanged (104/152/39). Two dimer flags changed, both at the -25 threshold: INHIB-017 ODPA set (MACE-OMol -22.7 -> -26.1), EXT-ALD-044 LiN(SiMe3)2 cleared (-25.5 -> -24.6). Precursors flagged 26 -> 25 of 227, controls 6/40. `index.html` and the figures are not regenerated.
+- The float64 GPU values equal float64 CPU values on 3 molecules, the 16 redistribution species checked (already float64) and one per-model minimum. `compare_mlip_experiment.py` moves little: BDE_min MACE-OMol - Omni +9.9, Delta E_dimer odd one out Omni 59 % (was 50 %).
+- Not recomputed: the float32 MACE-OMol values of the archived 7net-0 tag and the v1 start-geometry single points (`database/mlip/mace/ensemble_sp_198.json`, fallback only).
+- `pytest tests` in four parts: all pass except test_05, test_09 (environment) and test_20 (decision open).
