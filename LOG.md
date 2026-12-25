@@ -402,3 +402,10 @@
 - Validation (ORB / MACE): La -48.5 / -52.1, Gd -22.7 / -31.8, Er -23.8 / -35.8, Yb -22.7 / -29.0. Expected Gd strong, Er and Yb weak. The two lowest starts differ by up to 4.5. Not usable as a criterion.
 - Others: Ce(thd)3 -38.9 / -47.0; Tm fragments -19.8 to -27.0 / -28.2 to -35.9; Cu(hfac) -42.9 / -41.6; InMe3 -11.3 / -8.4; GaMe3 -6.0 / -7.0. PF3 and CO fragments: the models disagree by 3 to 57 kcal/mol (Ir(PF3)3H -32.4 / +24.4).
 - Two search errors on the way: Hookean pulling of finished monomers does not give the bridged dimer, and choosing starts by the energy after 60 steps drops all bridged ones (La: +27 after 60 steps, -44 at the end).
+
+## 2026-12-26 — reduction to the metal, first test on Cu/Ag(NHC)(diketonate)
+
+- `run_metal_reduction.py`: 224 relaxations (28 SMILES, 8 seeds, fmax 0.02, 2 workers, 1.6 GB), MACE-OMol/ORB single points on every conformer, solids with relaxed cell (Cu 3.627, Ag 4.151 A). No structure gained a bond.
+- B, M(NHC)L -> M(s) + NHC + 1/2 L-L, SevenNet absolute (kcal/mol): Cu acac 17.8, hfac 29.6, fod 28.7, dmm 7.3, maac 9.0; Ag 7.6, 21.1, 18.4, -3.5, 0.0. Criterion for Cu passed by all three models; smallest margin maac below acac 1.3 (ORB), 2.5 (MACE), 8.8 (SevenNet, its maac-maac minimum was found by one start only).
+- A, disproportionation to Cu(s) + Cu(II)L2: dmm and maac lie 0.5 to 2.9 above acac in every model, criterion not passed.
+- All Ag residues are near or above the metal content (fod 17.0 against 18.5 wt% Ag, others 29 to 40 against 22 to 28), so the residue does not rank the Ag complexes.

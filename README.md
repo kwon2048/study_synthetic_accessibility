@@ -188,6 +188,7 @@ synth_acc/
 │       ├── run_literature_matched_series.py # BDE_min and simple dimer of the 78 matched-series compounds (single model), --write stores them
 │       ├── run_neutral_ligand_loss.py  # temperature at which a complex loses a neutral ligand (CO, PF3, amine, ...): frequencies, three-model energies
 │       ├── run_fragment_association.py # dimer energy of the fragment left by a neutral ligand (validation not passed, not a criterion)
+│       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)(diketonate) to the metal (first test, not a criterion)
 │       ├── summarize_literature_matched_series.py # summary of literature_matched_series_eval.json from its stored per-record values
 │       ├── run_patent_expansion_sevenn.py # SevenNet-0 LBFGS relaxation, BDE, Dimer & dEf/vM enrichment for 38 expansion candidates
 │       ├── history_and_expansion_html_section.py # Section 21 analysis history & Section 22 / Step 4-5 patent-lit expansion builder
