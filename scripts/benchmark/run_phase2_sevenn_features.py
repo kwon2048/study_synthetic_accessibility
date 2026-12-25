@@ -435,14 +435,16 @@ def detached_donors(mol: Chem.Mol, pos: np.ndarray, center: int) -> list:
 
 
 def relax_start_geometry(smi: str):
-    """Start geometry of the feature relaxation: dative pi-ligands face-on (``hapticity.embed_hapto_3d``), else
+    """Start geometry of the feature relaxation: dative pi-ligands face-on (``hapticity.embed_hapto_3d``), dative
+    chelates on the least-repulsion polyhedron (``hapticity.embed_chelate_3d``), else
     ETKDGv3 (seed 42) with fallbacks and the coordination template; monodentate dative centers are then put on
-    the ideal polyhedron (``hapticity.regularize_monodentate_centers``). Returns ``(mol with H, positions [A])``
+    the ideal polyhedron (``hapticity.regularize_monodentate_centers``). A diketonate drawn through one O is
+    closed first (``element_physics.close_kappa1_chelates``). Returns ``(mol with H, positions [A])``
     or ``None`` for an unparsable SMILES."""
-    from element_physics import find_central_atom_intrinsic
+    from element_physics import close_kappa1_chelates, find_central_atom_intrinsic
     from hapticity import regularize_monodentate_centers
 
-    mol_heavy = Chem.MolFromSmiles(smi)
+    mol_heavy = Chem.MolFromSmiles(close_kappa1_chelates(smi))
     if not mol_heavy:
         return None
     mol = Chem.AddHs(mol_heavy)  # AddHs appends H atoms, so heavy-atom indices are unchanged
@@ -455,13 +457,16 @@ def relax_start_geometry(smi: str):
             return -1
 
     # Dative pi-ligands (eta3-eta6): face-on placement (see hapticity.embed_hapto_3d)
-    from element_physics import find_central_atom_intrinsic as _fca, hapto_groups
+    from element_physics import chelate_groups, find_central_atom_intrinsic as _fca, hapto_groups
     _c_pi = _fca(mol)[0]
     pi_groups = hapto_groups(mol, _c_pi)
     hapto_pos = None
     if pi_groups:
         from hapticity import embed_hapto_3d
         hapto_pos = embed_hapto_3d(mol, _c_pi)
+    elif chelate_groups(mol, _c_pi):
+        from hapticity import embed_chelate_3d
+        hapto_pos = embed_chelate_3d(mol, _c_pi)
     if hapto_pos is not None:
         conf0 = Chem.Conformer(mol.GetNumAtoms())
         for i, xyz in enumerate(hapto_pos):
@@ -505,10 +510,12 @@ def relax_start_geometry(smi: str):
 
 def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
     """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
-    from element_physics import find_central_atom_intrinsic, hapto_groups, is_coordination_center_atom
+    from element_physics import (chelate_groups, close_kappa1_chelates, find_central_atom_intrinsic, hapto_groups,
+                                 is_coordination_center_atom)
 
     if frag_cache is None:
         frag_cache = {}  # canonical fragment key -> (relaxed energy [eV], geometry entry)
+    smi = close_kappa1_chelates(smi)  # stored as ``relax_smiles``
     start = relax_start_geometry(smi)
     if start is None:
         return None
@@ -562,17 +569,20 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
 
     # 5. Bond dissociation energy (BDE_min) via symmetry-deduplicated core bond cleavage:
     #    - Acyclic bonds: true relaxed complementary fragment dissociation E(ML_{n-1}) + E(L) - E(ML_n)
+    #    - pi-ligands and chelates with a dative bond: the whole ligand is dissociated
     #    - Cyclic bonds: constrained FixAtoms ring stretch after exocyclic subtree displacement
     bdes = []
     bde_modes = []
     cuts = []  # relaxed geometries behind each entry of bdes (MACE/ORB BDE v2 single points)
     pi_donors = {i for g in pi_groups for i in g}
+    chelates = chelate_groups(mol, _c_pi)
+    chelate_donors = {i for g in chelates for i in g}
     if not np.isnan(e_eq):
         ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=False))
         seen_sigs = set()
-        # pi-ligand (dative group): dissociate the whole ligand, as the eta1 M-C cut did
-        for grp in pi_groups:
-            sig = ("pi", tuple(sorted(ranks[i] for i in grp)))
+        # pi-ligand (dative group) or chelate: dissociate the whole ligand, as the eta1 M-C cut did
+        for grp in pi_groups + chelates:
+            sig = ("ligand", tuple(sorted(ranks[i] for i in grp)))
             if sig in seen_sigs:
                 continue
             seen_sigs.add(sig)
@@ -610,6 +620,8 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
             if sym1 == 'H' or sym2 == 'H':
                 continue
             if b.GetBondType() == Chem.BondType.DATIVE and (a1 in pi_donors or a2 in pi_donors):
+                continue  # covered by the whole-ligand cut above
+            if _c_pi in (a1, a2) and (a1 in chelate_donors or a2 in chelate_donors):
                 continue  # covered by the whole-ligand cut above
             is_core_bond = (
                 a1 == center_idx or a2 == center_idx

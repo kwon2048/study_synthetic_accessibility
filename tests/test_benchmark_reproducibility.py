@@ -951,8 +951,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         with open(exp_7n_path, "r", encoding="utf-8") as fh:
             exp_7n_data = json.load(fh)
         self.assertEqual(exp_7n_data["metadata"]["total_molecules_computed"], 49)
-        # Known BDE fallbacks per MLIP (LOG 2026-12-12: omni finds no BDE for Co(tBu2DAD)2, default 60 kcal/mol).
-        known_fallbacks = {"7net-0": set(), "7net-omni_matpes_pbe": {"EXP_17"}}[mlip.ACTIVE]
+        # No BDE fallback: Co(tBu2DAD)2 (omni, default 60 kcal/mol until 2026-12-25) is cut as a whole chelate now.
+        known_fallbacks = set()
         self.assertEqual(exp_7n_data["metadata"]["fallback_count"], len(known_fallbacks))
         self.assertEqual(len(exp_7n_data["features"]), 49)
 

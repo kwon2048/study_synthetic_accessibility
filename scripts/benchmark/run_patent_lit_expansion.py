@@ -24,6 +24,7 @@ import mlip  # noqa: E402
 
 from element_physics import (  # noqa: E402
     MAIN_NONMETALS,
+    close_kappa1_chelates,
     compute_intrinsic_topology,
     universal_vbur_lower_bound,
 )
@@ -612,12 +613,13 @@ def build_expansion_dataset(
         br_val = round(float(br_scorer.calculateScore(smi)[0]), 3) if br_scorer is not None else sa_val
         lig_sa = _ligand_sa_score(smi, ttype, sa_val, br_val, br_scorer)
 
-        topo = compute_intrinsic_topology(smi)
-        g = compute_design12_geometry_metrics(smi)
-        desc = compute_chemical_coord_descriptors(smi)
+        coord_smi = close_kappa1_chelates(smi)  # coordination descriptors: diketonates as closed chelates
+        topo = compute_intrinsic_topology(coord_smi)
+        g = compute_design12_geometry_metrics(coord_smi)
+        desc = compute_chemical_coord_descriptors(coord_smi)
         vbur_d2 = float(g["vbur_d2_percent"])
         v_min = universal_vbur_lower_bound(int(topo["pi_hapticity_index"]))
-        center_h = mol.GetAtomWithIdx(int(topo["center_idx"])).GetTotalNumHs()
+        center_h = Chem.MolFromSmiles(coord_smi).GetAtomWithIdx(int(topo["center_idx"])).GetTotalNumHs()
 
         tmc_sa = compute_tmc_sa_score(
             lig_sa,
@@ -629,7 +631,7 @@ def build_expansion_dataset(
             chi_pauling=float(g["chi_pauling"]),
             center_h=int(center_h),
         )
-        gate = evaluate_coord_chem_gate(smi, lig_sa, desc, topo, include_design2=True)
+        gate = evaluate_coord_chem_gate(coord_smi, lig_sa, desc, topo, include_design2=True)
         unified_pass = bool(gate["passed"] and tmc_sa <= 4.0)
 
         # Merge SevenNet-0 3D LBFGS physical descriptors when available

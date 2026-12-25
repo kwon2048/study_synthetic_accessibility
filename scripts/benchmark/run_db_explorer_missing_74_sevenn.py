@@ -53,6 +53,7 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
 
     from element_physics import (
         calc_design2_steric_electronic_metrics,
+        close_kappa1_chelates,
         compute_coordination_state,
         compute_refined_pi_hapticity,
         compute_stat_mech_tdelta_s_dimer,
@@ -83,6 +84,7 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
     except Exception as exc:
         return {"id": rid, "name": name, "smiles": smi, "ok": False, "error": f"7net_exc: {exc}"}
 
+    mol_nh = Chem.MolFromSmiles(close_kappa1_chelates(smi))  # coordination as in the relaxed geometry
     c_idx_nh, c_sym, _c_z = find_central_atom_intrinsic(mol_nh)
     pi_h = compute_refined_pi_hapticity(mol_nh, c_idx_nh)
     cstate = compute_coordination_state(mol_nh, c_idx_nh, pi_hapticity=pi_h)
@@ -153,10 +155,11 @@ def main() -> None:
         if r.get("bde_min") is None and smi:
             tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), smi))
 
+    from element_physics import close_kappa1_chelates
     from run_phase2_sevenn_features import relax_is_current
 
     # a checkpoint line is reused only if it was relaxed from the current start geometry and settings of its SMILES
-    task_smiles = {t[0]: t[3] for t in tasks}
+    task_smiles = {t[0]: close_kappa1_chelates(t[3]) for t in tasks}
     results_by_id: Dict[str, Dict[str, Any]] = {}
     if os.path.exists(CKPT_PATH):
         with open(CKPT_PATH, "r", encoding="utf-8") as cf:

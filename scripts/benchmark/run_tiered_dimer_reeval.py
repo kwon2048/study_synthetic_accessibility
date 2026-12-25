@@ -30,6 +30,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import mlip  # noqa: E402
+from element_physics import close_kappa1_chelates  # noqa: E402
 from hapticity_meta import dative_smiles_by_id  # noqa: E402
 
 CACHE_FILES = [
@@ -84,7 +85,7 @@ def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]
             "error": "invalid_smiles",
             "elapsed_s": round(time.time() - t0, 2),
         }
-    # The geometry and the probe radius (and so the tier) need the pi-ligands, which only the dative SMILES carries
+    # The geometry and the probe radius (and so the tier) need the pi-ligands and closed chelates, which only the dative SMILES carries
     mol_coord = Chem.MolFromSmiles(coord_smi)
     c_idx_nh, _c_sym_nh, _c_z_nh = find_central_atom_intrinsic(mol_coord)
     pi_h = compute_refined_pi_hapticity(mol_coord, c_idx_nh)
@@ -194,7 +195,7 @@ def main(workers: int) -> None:
                 str(rec.get("name", rec["id"])),
                 str(rec["smiles"]),
                 float(rec.get("delta_e_dimer_kcal_mol", 0.0)),
-                dative_smiles.get(str(rec["id"]), str(rec["smiles"])),
+                close_kappa1_chelates(dative_smiles.get(str(rec["id"]), str(rec["smiles"]))),
             ))
 
     # Load any existing checkpointed results

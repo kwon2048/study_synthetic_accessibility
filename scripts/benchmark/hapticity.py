@@ -224,6 +224,13 @@ def _core_directions(mol_h: Chem.Mol, center: int, frags: List[List[int]], seed:
     m = m.GetMol()
     m.UpdatePropertyCache(strict=False)
     Chem.SanitizeMol(m, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES)
+    from element_physics import chelate_groups  # local import: element_physics imports this module lazily
+
+    chelated = embed_chelate_3d(m, c_new) if chelate_groups(m, c_new) else None
+    if chelated is not None:  # ETKDG left Ru-O of Ru(thd)2(cod) at 1.17-1.37 x R_cov for 20 seeds
+        donors = [chelated[nb.GetIdx()] for nb in m.GetAtomWithIdx(c_new).GetNeighbors() if nb.GetIdx() < len(core)]
+        unit = [v / float(np.linalg.norm(v)) for v in [chelated[k] for k in ph] + donors]
+        return chelated[: len(core)], _spread_pi_directions(unit[: len(ph)], unit[len(ph):])
     params = AllChem.ETKDGv3()
     params.randomSeed = seed
     params.useRandomCoords = True
@@ -472,6 +479,78 @@ def regularize_monodentate_centers(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarr
                     pos[br] = (pos[br] - pos[x]) @ turn.T + pos[x]
         pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
     return pos
+
+
+# Donor-donor distance of a chelate by chelate-ring size (typical acetate, en/bipy and acac values; units: A)
+CHELATE_BITE_ANG = {4: 2.2, 5: 2.7, 6: 2.85}
+
+
+def _donor_directions(n: int, bites: Dict[Tuple[int, int], float], planar: bool) -> np.ndarray:
+    """Unit vectors of ``n`` donors with the least mutual repulsion (Kepert model: sum of d^-6 over the donor
+    pairs of different ligands), each chelate pair held at its normalized bite ``bites[(i, j)]``."""
+    from scipy.optimize import minimize
+
+    pairs = np.array(list(itertools.combinations(range(n), 2)))
+    bite = np.array([bites.get((i, j), 0.0) for i, j in pairs])
+    axes = np.array([1.0, 1.0, 0.0 if planar else 1.0])
+
+    def unit(x: np.ndarray) -> np.ndarray:
+        v = x.reshape(n, 3) * axes
+        return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+    def energy(x: np.ndarray) -> float:
+        v = unit(x)
+        d = np.linalg.norm(v[pairs[:, 0]] - v[pairs[:, 1]], axis=1)
+        return float(np.sum(np.maximum(d[bite == 0], 0.1) ** -6.0) + 200.0 * np.sum((d - bite)[bite > 0] ** 2))
+
+    rng = np.random.default_rng(0)
+    runs = [minimize(energy, rng.normal(size=3 * n), method="L-BFGS-B") for _ in range(12)]
+    return unit(min(runs, key=lambda r: r.fun).x)
+
+
+def embed_chelate_3d(mol_h: Chem.Mol, center: int) -> Optional[np.ndarray]:
+    """3D coordinates (A) of a complex with dative chelates (``element_physics.chelate_groups``), or ``None``.
+
+    ETKDG leaves the L-M-L angles of a dative metal center open: 20 seeds of Ir(acac)3 were 17-32 deg (rms) off
+    the octahedron, and the relaxation then dropped one O. The donors are therefore placed first (repulsion
+    model, bond lengths at the R_cov sum; square planar for d8 CN4) and ETKDG embeds the ligands around them.
+    The distance geometry only approximates the placed donors (Ga(acac)3 seed 42: Ga-O 0.82 x R_cov), so seeds
+    are tried until every donor is within SIGMA_BOND_TOL, keeping the closest embedding.
+    """
+    from rdkit.Geometry import Point3D
+    from element_physics import chelate_groups
+
+    donors = [nb.GetIdx() for nb in mol_h.GetAtomWithIdx(center).GetNeighbors()]
+    r_m = float(covalent_radii[mol_h.GetAtomWithIdx(center).GetAtomicNum()])
+    r = np.array([r_m + float(covalent_radii[mol_h.GetAtomWithIdx(i).GetAtomicNum()]) for i in donors])  # units: A
+    free = Chem.RWMol(mol_h)
+    for i in donors:
+        free.RemoveBond(center, i)
+    bites = {}
+    for group in chelate_groups(mol_h, center):
+        for a, b in itertools.combinations(group, 2):
+            i, j = sorted((donors.index(a), donors.index(b)))
+            ring_size = len(Chem.GetShortestPath(free, a, b)) + 1
+            bites[(i, j)] = CHELATE_BITE_ANG.get(ring_size, 2.9) / float(r[i] + r[j]) * 2.0
+    dirs = _donor_directions(len(donors), bites, planar=len(donors) == 4 and d_electron_count(mol_h, center) == 8)
+    fixed = {center: Point3D(0.0, 0.0, 0.0)}
+    fixed.update({i: Point3D(*(float(x) for x in dirs[k] * r[k])) for k, i in enumerate(donors)})
+    mol = Chem.Mol(mol_h)
+    best, best_dev = None, np.inf
+    for seed in range(42, 42 + N_EMBED_SEEDS):
+        try:
+            if AllChem.EmbedMolecule(mol, coordMap=fixed, randomSeed=seed, ignoreSmoothingFailures=True) < 0:
+                continue
+        except RuntimeError:  # RDKit >= 2026.09 raises on inconsistent bounds instead of returning -1
+            continue
+        pos = mol.GetConformer().GetPositions()
+        pos = pos - pos[center]
+        dev = sigma_bond_deviation(mol_h, center, pos, set())
+        if dev < best_dev:
+            best, best_dev = pos, dev
+        if dev <= SIGMA_BOND_TOL:
+            break
+    return best
 
 
 def sigma_donor_clearance(mol_h: Chem.Mol, center: int, pos: np.ndarray, pi_atoms: set) -> float:

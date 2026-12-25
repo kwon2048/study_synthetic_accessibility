@@ -159,49 +159,49 @@
         "cv5_balanced_acc": 0.583,
         "cv5_tpr_sensitivity": 0.967,
         "cv5_tnr_specificity": 0.2,
-        "loocv_roc_auc": 0.551,
+        "loocv_roc_auc": 0.555,
         "loocv_balanced_acc": 0.633,
         "loocv_tpr_sensitivity": 0.967,
         "loocv_tnr_specificity": 0.3
       },
       "SVC_RBF": {
-        "cv5_roc_auc": 0.697,
+        "cv5_roc_auc": 0.691,
         "cv5_balanced_acc": 0.492,
         "cv5_tpr_sensitivity": 0.983,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.72,
+        "loocv_roc_auc": 0.721,
         "loocv_balanced_acc": 0.6,
         "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.2
       },
       "MLP_NeuralNet": {
-        "cv5_roc_auc": 0.431,
+        "cv5_roc_auc": 0.415,
         "cv5_balanced_acc": 0.496,
         "cv5_tpr_sensitivity": 0.992,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.616,
+        "loocv_roc_auc": 0.607,
         "loocv_balanced_acc": 0.596,
         "loocv_tpr_sensitivity": 0.992,
         "loocv_tnr_specificity": 0.2
       },
       "RandomForest": {
-        "cv5_roc_auc": 0.644,
+        "cv5_roc_auc": 0.637,
         "cv5_balanced_acc": 0.5,
         "cv5_tpr_sensitivity": 1.0,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.699,
+        "loocv_roc_auc": 0.693,
         "loocv_balanced_acc": 0.55,
         "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.1
       },
       "ExtraTrees": {
-        "cv5_roc_auc": 0.619,
+        "cv5_roc_auc": 0.608,
         "cv5_balanced_acc": 0.596,
         "cv5_tpr_sensitivity": 0.992,
         "cv5_tnr_specificity": 0.2,
-        "loocv_roc_auc": 0.608,
-        "loocv_balanced_acc": 0.646,
-        "loocv_tpr_sensitivity": 0.992,
+        "loocv_roc_auc": 0.61,
+        "loocv_balanced_acc": 0.65,
+        "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.3
       },
       "GradientBoosting": {
@@ -209,74 +209,74 @@
         "cv5_balanced_acc": 0.492,
         "cv5_tpr_sensitivity": 0.983,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.642,
+        "loocv_roc_auc": 0.653,
         "loocv_balanced_acc": 0.596,
         "loocv_tpr_sensitivity": 0.992,
         "loocv_tnr_specificity": 0.2
       },
       "XGBoost_Weighted": {
-        "cv5_roc_auc": 0.689,
-        "cv5_balanced_acc": 0.571,
-        "cv5_tpr_sensitivity": 0.842,
+        "cv5_roc_auc": 0.687,
+        "cv5_balanced_acc": 0.579,
+        "cv5_tpr_sensitivity": 0.858,
         "cv5_tnr_specificity": 0.3,
-        "loocv_roc_auc": 0.665,
-        "loocv_balanced_acc": 0.471,
-        "loocv_tpr_sensitivity": 0.842,
+        "loocv_roc_auc": 0.668,
+        "loocv_balanced_acc": 0.458,
+        "loocv_tpr_sensitivity": 0.817,
         "loocv_tnr_specificity": 0.1
       },
       "IsolationForest_OneClass": {
-        "cv5_roc_auc": 0.588,
+        "cv5_roc_auc": 0.622,
         "cv5_balanced_acc": 0.529,
         "cv5_tpr_sensitivity": 0.858,
         "cv5_tnr_specificity": 0.2
       },
       "OneClassSVM_RBF": {
-        "cv5_roc_auc": 0.741,
-        "cv5_balanced_acc": 0.621,
-        "cv5_tpr_sensitivity": 0.642,
+        "cv5_roc_auc": 0.739,
+        "cv5_balanced_acc": 0.629,
+        "cv5_tpr_sensitivity": 0.658,
         "cv5_tnr_specificity": 0.6
       }
     },
     "rf_top10_features": [
       [
         "mw",
-        0.1222
+        0.1201
       ],
       [
         "heavy_atoms",
-        0.0665
+        0.0673
       ],
       [
         "e_coh_ev_per_atom",
-        0.06
-      ],
-      [
-        "scscore",
-        0.0535
+        0.0586
       ],
       [
         "tpsa",
-        0.0534
+        0.0549
+      ],
+      [
+        "scscore",
+        0.0531
       ],
       [
         "vbur_x_bde",
-        0.0524
-      ],
-      [
-        "sascore",
-        0.0488
+        0.0525
       ],
       [
         "metal_hetero_frac",
-        0.0464
-      ],
-      [
-        "br_sascore",
-        0.0444
+        0.0456
       ],
       [
         "rascore",
-        0.0441
+        0.0449
+      ],
+      [
+        "vbur_percent",
+        0.044
+      ],
+      [
+        "sascore",
+        0.0433
       ]
     ]
   },

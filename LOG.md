@@ -306,3 +306,24 @@
 
 - `LOG.md` conflict: both sides kept. The two HTML files were regenerated with `generate_html.py`, not merged by hand.
 - `pytest tests`: 90 passed, 2 failed (test_05, test_09, environment-only). DB explorer cards (Cp, COD, DOI pills) checked in the browser pane.
+
+## 2026-12-25 — kappa1-drawn beta-diketonates closed to kappa2 (physics filter idea 1, code and first two molecules)
+
+- Cause of the false `low_bde` flags of Ir(acac)3 and Rh(acac)3: SMILES draw each diketonate through one O, and 52 of 73 arms with a drawn C=C direction in the ensemble set are E, so the second O cannot reach the metal at all.
+- `element_physics.close_kappa1_chelates` (30 of 295 ensemble records, 38 of 78 matched-series records), `chelate_groups`, `hapticity.embed_chelate_3d`; the feature BDE now dissociates a dative chelate as a whole. Before, RDKit 2026.09 ring perception ignored the dative bond, the cut was skipped and BDE_min fell back to 60: the stored 60.0 of EXP_17 Co(tBu2DAD)2 is that placeholder.
+- ETKDG start geometries were 17-32 deg (rms) off the octahedron for 20 seeds, and the relaxation then dropped one O (BDE_min 11.2 / 57.1, not usable). With donors placed by the repulsion model all six M-O are 2.02-2.04 A.
+- BDE_min (kcal/mol; SevenNet-Omni / MACE-OMol / ORB-v3-omol), kappa1 -> kappa2: Ir(acac)3 13.9 / 6.9 / 14.1 -> 60.7 / 92.1 / 91.0; Rh(acac)3 7.6 / -22.7 / -14.3 -> 58.9 / 78.1 / 78.6. Neither is flagged any more (threshold 25).
+- Still open: Ir(acac)3 (median 91.0) stays below Ir(CpMe)(COD) (109.8), opposite to the reported vapor stability, so BDE_min alone does not rank them.
+
+## 2026-12-25 — kappa2 diketonates applied to the stored data (README decision 2026-12-25)
+
+- `relax_is_current` marked exactly the 32 records (33 entries; EXT-ALD-201 is in two files). GPU: backfill 21 (2 workers), then elements 8 and patent 3 + hapto EXT-ALD-201 side by side (cap 0.3 each), about 10-30 s per molecule, peak 3.0 GB total; tiered dimer 11 (109 s); dimer v2 32 (1 worker, 663 s) + reference pass (83 s). CPU: BDE v2 MACE 162 s, ORB 88 s, dimer single points. AsH3 (no BDE cut) was recomputed as a fallback too and restored.
+- Second pass for Ga(acac)3 and Ru(thd)2(cod): test_34 showed start distances of 0.82 x R_cov (Ga-O) and 1.17-1.22 x (Ru-O). `embed_chelate_3d` now tries seeds until every donor is within 15 %, and `_core_directions` uses it for a pi complex with chelates; only these two starts moved. BDE_min 66.7 -> 63.4 and 28.1 -> 26.4 kcal/mol; no flag changed.
+- `chelate_ring_count` also counts chelates closed by a dative bond (RDKit ring perception leaves them out): 0 -> 2 or 3 for the 8 diketonates of the unified 160. The gate does not read it.
+- Checks: no fallback, no detached donor (largest M-donor ratio 1.16 x R_cov, Pb-O); no ensemble record outside the 32 changed; no negative single-model BDE is left. Tiers 137/72 -> 138/71.
+- The old dimers of Ga/In/Rh(acac)3 (-24 to -63 kcal/mol) were an artifact of the open site: rescored against the kappa2 monomers they lie 110-145 kcal/mol above two monomers.
+- Restrained test for a missed bridge (Hookean on two M-O' pairs, then free relaxation, 2 poses, SevenNet-Omni): Ca(thd)2 -17.6 and Sr(thd)2 -24.7 kcal/mol bound, Pb(thd)2 not bound; Mg(thd)2 and La(thd)3 ended in tangled structures (+179 or more), so the test says nothing about them. Not stored: the method is not reliable enough.
+- The v1 start-geometry single points (`ensemble_sp_198.json`) were not redone; every record of the active tag uses BDE v2 and dimer v2.
+- test_20 fails and waits for a decision: leave-one-metal-out R2 of Delta E_form per bond is 0.56 (bound 0.6; 0.71 before). The model did not get worse: the squared error of the 8 diketonates fell from 3552 to 948 and that of the other 94 stayed (53927 -> 53269). The target variance fell (1914 -> 1209), because the old values divided six M-O bonds by three. test_23 now expects 0 BDE fallbacks instead of 1 (EXP_17 is computed).
+- Found, not fixed: `zenodo_external_validation.json` `thermal_correlation_matched` still holds BDE_min values from before 2026-12-16 for 17 of its 34 records (e.g. Nb(OEt)5 89.5, cache 73.0); the report quotes r = 0.261 from it. `compute_coordination_state` counts a neutral eta4 diene as 5 electrons (Ru(thd)2(cod) 19 instead of 18).
+- `pytest tests` (4 parallel parts): 105 passed, 3 failed (test_05 and test_09, environment-only; test_20, above).

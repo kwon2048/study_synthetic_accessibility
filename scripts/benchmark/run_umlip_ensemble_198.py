@@ -108,7 +108,7 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
     single-donor single/dative M-L bond moved to the R_cov sum if more than 15 % off, at every
     coordination center (``hapticity.set_sigma_bond_lengths``). A complex with dative pi-ligands is
     embedded with ``embed_hapto_3d(require_bonded=True)``, which also rejects seeds that leave a
-    chelating donor off its covalent distance.
+    chelating donor off its covalent distance; one with only dative chelates by ``embed_chelate_3d``.
 
     ETKDG without UFF parameters left the CCTBA carbonyls at Co-C 2.55-2.78 A and Ir/Rh/Ru-PF3 at
     0.76 x R_cov; the hapto embed left a Cu(hfac)(vtms) hfac O at 2.66 A. If a chelate donor is still more
@@ -120,9 +120,10 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
     """
     from rdkit import Chem
 
-    from element_physics import embed_etkdg_3d, find_central_atom_intrinsic, hapto_groups, is_coordination_center_atom
-    from hapticity import (SIGMA_BOND_TOL, embed_hapto_3d, regularize_monodentate_centers, set_sigma_bond_lengths,
-                           sigma_bond_deviation)
+    from element_physics import (chelate_groups, embed_etkdg_3d, find_central_atom_intrinsic, hapto_groups,
+                                 is_coordination_center_atom)
+    from hapticity import (SIGMA_BOND_TOL, embed_chelate_3d, embed_hapto_3d, regularize_monodentate_centers,
+                           set_sigma_bond_lengths, sigma_bond_deviation)
     from tmc_sa_scorer import build_coordination_template_3d
 
     mol = Chem.MolFromSmiles(smi)
@@ -130,7 +131,10 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
         return None
     c_idx, c_sym, c_z = find_central_atom_intrinsic(mol)
     mol_h = Chem.AddHs(mol)
-    hpos = embed_hapto_3d(mol_h, c_idx, require_bonded=True) if hapto_groups(mol_h, c_idx) else None
+    if hapto_groups(mol_h, c_idx):
+        hpos = embed_hapto_3d(mol_h, c_idx, require_bonded=True)
+    else:
+        hpos = embed_chelate_3d(mol_h, c_idx) if chelate_groups(mol_h, c_idx) else None
     if hpos is not None:
         emb = (mol_h, hpos, [a.GetSymbol() for a in mol_h.GetAtoms()], c_idx, c_sym, c_z)
     else:
@@ -175,7 +179,7 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
 def _combined_records() -> List[Dict[str, Any]]:
     """Ensemble records (id, source set, SMILES, SA inputs, %V_bur, active-SevenNet BDE/E_coh/dE_dimer) from the
     active tag's caches: unified 160, patent 38, Zenodo 12, DB explorer 74, then the dative pi-ligand values."""
-    from element_physics import get_element_properties
+    from element_physics import close_kappa1_chelates, get_element_properties
 
     with open(mlip.derived_path("benchmark_unified_latest_160.json"), "r", encoding="utf-8") as fh:
         u160 = json.load(fh)["records"]
@@ -308,6 +312,8 @@ def _combined_records() -> List[Dict[str, Any]]:
             "sevenn_0": {"bde_min": hd["bde_min_kcal_mol"], "e_coh": hd["e_coh_ev_per_atom"], "de_dimer": hd["delta_e_dimer_kcal_mol"]},
             "hapto_dative": True,
         })
+    for item in combined:
+        item["smiles"] = close_kappa1_chelates(item["smiles"])  # as in the SevenNet relaxation
     return combined
 
 

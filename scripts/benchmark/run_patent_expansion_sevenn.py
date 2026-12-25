@@ -31,6 +31,7 @@ import mlip  # noqa: E402
 from element_physics import (  # noqa: E402
     calc_buried_volume_sphere,
     calc_design2_steric_electronic_metrics,
+    close_kappa1_chelates,
     compute_coordination_state,
     compute_formation_energy_metrics,
     compute_intrinsic_topology,
@@ -77,6 +78,7 @@ def design2_formation_fields(smi: str, p_data: Dict[str, Any]) -> Dict[str, Any]
 
     ``p_data`` is ``compute_precursor_physical_features(smi, ..., return_coords=True)``.
     """
+    smi = close_kappa1_chelates(smi)  # coordination as in the relaxed geometry
     mol_no_h = Chem.MolFromSmiles(smi)
     topo = compute_intrinsic_topology(smi)
     c_idx_nh, c_sym, c_z = find_central_atom_intrinsic(mol_no_h)

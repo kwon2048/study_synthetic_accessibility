@@ -36,6 +36,7 @@ from syba.syba import SybaClassifier  # type: ignore
 
 from element_physics import (
     DELTA_R_SHELL_ANG,
+    close_kappa1_chelates,
     compute_formation_energy_metrics,
     compute_intrinsic_topology,
     universal_vbur_lower_bound,
@@ -172,9 +173,10 @@ def main() -> None:
         assert mol is not None, f"Invalid SMILES: {smi}"
         formula = rdMolDescriptors.CalcMolFormula(mol)
 
-        # Coordination descriptors read pi-ligands from the dative SMILES; the eta1 string stays for the
-        # Phase-1 baseline scorers (SAScore, SYBA, BR-SAScore), as in docs/HAPTICITY_MIGRATION.md.
-        coord_smi = dative_smiles.get(mid, smi)
+        # Coordination descriptors read pi-ligands from the dative SMILES and diketonates as closed chelates; the
+        # eta1/kappa1 string stays for the Phase-1 baseline scorers (SAScore, SYBA, BR-SAScore), as in
+        # docs/HAPTICITY_MIGRATION.md.
+        coord_smi = close_kappa1_chelates(dative_smiles.get(mid, smi))
         coord_mol = Chem.MolFromSmiles(coord_smi)
         desc = compute_chemical_coord_descriptors(coord_smi)
         topo = compute_intrinsic_topology(coord_smi)

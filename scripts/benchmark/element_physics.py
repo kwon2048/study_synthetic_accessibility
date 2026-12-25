@@ -282,6 +282,76 @@ def hapto_groups(mol: Chem.Mol, center_idx: int) -> List[List[int]]:
     return groups
 
 
+def chelate_groups(mol: Chem.Mol, center_idx: int) -> List[List[int]]:
+    """
+    Donor atoms of each sigma-ligand that chelates ``center_idx`` through at least one dative bond.
+
+    RDKit ring perception ignores dative bonds, so such a chelate has no ring bond to the metal and no
+    acyclic bond that splits it off either; it can only be removed as a whole. Rings of covalent bonds
+    only, pi-ligands (:func:`hapto_groups`) and ligands bridging to a second metal are left out.
+    """
+    centers = {a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())}
+    centers.add(center_idx)
+    pi_atoms = {i for grp in hapto_groups(mol, center_idx) for i in grp}
+    free = Chem.RWMol(mol)
+    bound = []  # (ligand atom, center, bond type)
+    for b in mol.GetBonds():
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        if i in centers or j in centers:
+            free.RemoveBond(i, j)
+            bound.append((i, j, b.GetBondType()) if j in centers else (j, i, b.GetBondType()))
+    groups = []
+    for ligand in Chem.GetMolFrags(free):
+        ties = [t for t in bound if t[0] in ligand]
+        donors = sorted(t[0] for t in ties)
+        if (len(donors) >= 2 and all(t[1] == center_idx for t in ties) and not pi_atoms & set(donors)
+                and any(t[2] == Chem.BondType.DATIVE for t in ties)):
+            groups.append(donors)
+    return groups
+
+
+# Bound donor D1, free donor D2 of a 1,3-dicarbonyl-type anion (beta-diketonate, ketoiminate, diketiminate)
+_OPEN_DIKETONATE = Chem.MolFromSmarts("[#7,#8:1]-[#6]=[#6]-[#6]=[#7X2,#8X1:2]")
+
+
+def close_kappa1_chelates(smiles: str) -> str:
+    """
+    Rewrite a beta-diketonate-type ligand drawn through one donor (``M-O-C=C-C=O``) as a chelate: both donors
+    get a dative bond to the metal, with the anion charge on the ligand and its counter-charge on the metal
+    (as for pi-ligands; RDKit rejects six covalent-type bonds on neutral Ga or In). The C=C direction is
+    dropped, because an E-drawn arm keeps the second donor out of reach. Four-ring chelates (amidinate,
+    triazenide) are not touched: with Cu(I) and Ag(I) they bridge two metals. A SMILES with nothing to close
+    is returned as given.
+    """
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return smiles
+
+    def metals(i: int) -> List[int]:
+        return [nb.GetIdx() for nb in mol.GetAtomWithIdx(i).GetNeighbors()
+                if is_coordination_center_atom(nb.GetSymbol(), nb.GetAtomicNum())]
+
+    rw = Chem.RWMol(mol)
+    closed = False
+    for d1, c1, c2, _, d2 in mol.GetSubstructMatches(_OPEN_DIKETONATE):
+        if len(metals(d1)) != 1 or metals(d2):
+            continue
+        metal = metals(d1)[0]
+        rw.RemoveBond(d1, metal)
+        rw.AddBond(d1, metal, Chem.BondType.DATIVE)
+        rw.AddBond(d2, metal, Chem.BondType.DATIVE)
+        rw.GetAtomWithIdx(d1).SetFormalCharge(-1)
+        rw.GetAtomWithIdx(metal).SetFormalCharge(rw.GetAtomWithIdx(metal).GetFormalCharge() + 1)
+        rw.GetBondBetweenAtoms(c1, c2).SetStereo(Chem.BondStereo.STEREONONE)
+        for b in list(rw.GetAtomWithIdx(c1).GetBonds()) + list(rw.GetAtomWithIdx(c2).GetBonds()):
+            b.SetBondDir(Chem.BondDir.NONE)
+        closed = True
+    if not closed:
+        return smiles
+    Chem.SanitizeMol(rw)
+    return Chem.MolToSmiles(rw)
+
+
 def ligand_attachment_atoms(mol: Chem.Mol, center_idx: int) -> List[Chem.Atom]:
     """Neighbors of ``center_idx`` with each pi-ligand collapsed to one attachment (its first donor)."""
     skip = {i for grp in hapto_groups(mol, center_idx) for i in grp[1:]}
@@ -359,6 +429,7 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
             hetero_donors = sum(1 for i in ring if mol.GetAtomWithIdx(i).GetAtomicNum() in (7, 8, 15, 16))
             if hetero_donors >= 2:
                 chelate_ring_count += 1
+    chelate_ring_count += len(chelate_groups(mol, c_idx))  # ring perception leaves out rings closed by a dative bond
 
     nbrs = ligand_attachment_atoms(mol, c_idx)
     # Exclude Group 12 d10 closed-shell centers (Zn=30, Cd=48, Hg=80) which lack empty d-orbitals
