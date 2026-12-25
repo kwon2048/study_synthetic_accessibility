@@ -344,18 +344,18 @@ _METALLOID_Z = frozenset({5, 14, 32, 33, 51, 52})  # B, Si, Ge, As, Sb, Te: the 
 
 def _donor_pair_electron_count(mol: Chem.Mol, center_idx: int) -> Optional[int]:
     """Valence electrons of a d-block metal in the ionic count: d electrons, 2 per sigma donor and bond order, one
-    per pi-bound atom plus one per anionic charge of the pi-ligand (Cp 6, diene 4). ``None`` outside the d-block."""
+    per pi-bound atom minus the charge of the pi-ligand (Cp- 6, diene 4, C3R3+ 2). ``None`` outside the d-block."""
     from hapticity import d_electron_count
 
     n_d = d_electron_count(mol, center_idx)
     if n_d is None:
         return None
     pi_atoms = {i for grp in hapto_groups(mol, center_idx) for i in grp}
-    donated = 0
+    donated = mol.GetAtomWithIdx(center_idx).GetTotalNumHs()  # an implicit H: one d electron less, two donated
     for b in mol.GetAtomWithIdx(center_idx).GetBonds():
         nb = b.GetOtherAtomIdx(center_idx)
         if nb in pi_atoms:
-            donated += 1 - min(0, mol.GetAtomWithIdx(nb).GetFormalCharge())
+            donated += 1 - mol.GetAtomWithIdx(nb).GetFormalCharge()
         else:
             donated += 2 if b.GetBondType() == Chem.BondType.DATIVE else 2 * int(round(b.GetBondTypeAsDouble()))
     return n_d + donated
@@ -407,6 +407,49 @@ def close_kappa1_chelates(smiles: str) -> str:
         return smiles
     Chem.SanitizeMol(rw)
     return Chem.MolToSmiles(rw)
+
+
+# Atoms with a lone pair that can bind a metal: O, S, P, imine-type N and trialkylamine N (not amide or NHC N)
+_LONE_PAIR_DONOR = Chem.MolFromSmarts(
+    "[$([#7X1,#7X2]),$([#7X3]([#6X4,#1])([#6X4,#1])[#6X4,#1]),#8X1,#8X2,#16X1,#16X2,#15X3;+0]")
+_P_BLOCK_METAL_Z = frozenset({13, 31, 32, 49, 50, 51, 81, 82, 83})  # Al, Ga, Ge, In, Sn, Sb, Tl, Pb, Bi
+_GROUP_8_TO_11_Z = frozenset((*range(26, 30), *range(44, 48), *range(76, 80)))
+
+
+def missing_donor_centers(smiles: str) -> List[str]:
+    """
+    Metal centers that look drawn with a donor missing, as ``"Ir 12 e-, 3 ligands"``; empty if none.
+
+    Two conditions: the center is electron-poor (below 16 electrons for groups 8-11 and for any d6-d10 metal
+    except group 12, below 8 for a p-block metal), and the molecule still holds a donor bound to no metal (a lone
+    pair, or a C=C next to a metal-bound carbon). The second keeps real electron-poor molecules, whose donors are
+    all bound: Co(thd)2 (15), IrF6 (15), AuCl(PF3) (14), AlMe3 (6). Other early transition metals and s- and
+    f-block metals follow no such count and are not checked. Pass the SMILES that was relaxed (chelates closed).
+    """
+    from hapticity import d_electron_count
+
+    mol = Chem.MolFromSmiles(smiles)
+    centers = [a for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())]
+    bound = {nb.GetIdx() for a in centers for nb in a.GetNeighbors()}
+    near_bound_c = {i for i in bound if mol.GetAtomWithIdx(i).GetAtomicNum() == 6}
+    near_bound_c |= {nb.GetIdx() for i in near_bound_c for nb in mol.GetAtomWithIdx(i).GetNeighbors()}
+    free_lone_pair = any(i not in bound for (i,) in mol.GetSubstructMatches(_LONE_PAIR_DONOR))
+    free_pi = any(not set(m) <= bound and near_bound_c & set(m)
+                  for m in mol.GetSubstructMatches(Chem.MolFromSmarts("[#6]=,:[#6]")))
+    out = []
+    for a in centers:
+        idx, z = a.GetIdx(), a.GetAtomicNum()
+        n_d = d_electron_count(mol, idx)
+        if n_d is not None:
+            checked = z in _GROUP_8_TO_11_Z or (n_d >= 6 and z not in (30, 48, 80))
+            n_ve, poor = _donor_pair_electron_count(mol, idx), 16
+        else:
+            checked = z in _P_BLOCK_METAL_Z
+            n_ve, poor = int(compute_coordination_state(mol, idx)["n_ve"]), 8
+        if checked and n_ve < poor and (free_lone_pair or (free_pi and n_d is not None)):
+            n_lig = len(ligand_attachment_atoms(mol, idx)) + a.GetTotalNumHs()
+            out.append(f"{a.GetSymbol()} {n_ve} e-, {n_lig} ligand{'s' if n_lig > 1 else ''}")
+    return out
 
 
 def ligand_attachment_atoms(mol: Chem.Mol, center_idx: int) -> List[Chem.Atom]:

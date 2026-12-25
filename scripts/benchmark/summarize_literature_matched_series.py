@@ -12,7 +12,8 @@ work = 0, fail = 1; cond and insufficient are left out of the pair counts. Pair 
 (fail, work) pair in the same series, the fraction where the descriptor points the right way (fail has
 the higher pro-ligand score, lower BDE_min, more negative Delta E_dimer); ties count 0.5. The TGA residue
 correlation uses every record with a residue, whatever its outcome. Flags: BDE_min < 25 and
-Delta E_dimer < -25 kcal/mol (single model, the project thresholds).
+Delta E_dimer < -25 kcal/mol (single model, the project thresholds). A record with hold_reasons (its relaxed
+structure is not the molecule) counts as "held": its physics values are left out, its gate result is not.
 
 --check-first-pass recomputes with the first-pass fields (outcome, tga_residue_pct, *_first_pass physics) and compares the
 result with metadata.summary_first_pass (exit 1 on a difference): the reproduction check of this script.
@@ -42,9 +43,10 @@ def rows_from(records, first_pass):
             outcome = r["outcome_verified"]
             residue = r["tga_residue_pct_verified"] if "tga_residue_pct_verified" in r else r["tga_residue_pct"]
         suffix = "_first_pass" if first_pass else ""
-        rows.append({"series": r["series"], "name": r["name"], "outcome": outcome, "residue": residue,
-                     "lig_min": r["lig_min"], "bde": r["bde_min_kcal_mol" + suffix],
-                     "dimer": r["delta_e_dimer_kcal_mol" + suffix],
+        held = not first_pass and bool(r["hold_reasons"])
+        rows.append({"series": r["series"], "name": r["name"], "outcome": outcome, "residue": residue, "held": held,
+                     "lig_min": r["lig_min"], "bde": None if held else r["bde_min_kcal_mol" + suffix],
+                     "dimer": None if held else r["delta_e_dimer_kcal_mol" + suffix],
                      "track1_pass": r["lig_min"] <= LIG_MAX, "gate_reasons": r["gate_reasons"]})
     return rows
 
@@ -96,7 +98,9 @@ def summarize(rows):
             "dimer_flag": sum("dimer" in flags(r) for r in R),
             "any_phys_flag": sum(bool(flags(r)) for r in R),
             "gate_or_phys_flag": sum(bool(r["gate_reasons"] or flags(r)) for r in R),
-            "fallback_or_error": sum(r["bde"] is None or r["dimer"] is None for r in R),
+            "fallback_or_error": sum(not r["held"] and (r["bde"] is None or r["dimer"] is None) for r in R),
+            "held": sum(r["held"] for r in R),
+            "held_no_gate": sum(r["held"] and not r["gate_reasons"] for r in R),
         }
     for key, sign in (("lig_min", -1), ("bde", 1), ("dimer", 1)):
         out[f"pair_concordance_{key}"] = concord(rows, key, sign)
@@ -149,8 +153,9 @@ def main():
     if a.check_first_pass:
         ref = md.get("summary_first_pass", md["summary"])
         got = summarize(rows_from(data["records"], first_pass=True))
-        for o in got["by_outcome"].values():  # field added after the first pass
-            o.pop("gate_or_phys_flag")
+        for o in got["by_outcome"].values():  # fields added after the first pass
+            for key in ("gate_or_phys_flag", "held", "held_no_gate"):
+                o.pop(key)
         ok = same(got, ref)
         print("first-pass summary reproduced:", ok)
         return 0 if ok else 1
@@ -162,7 +167,7 @@ def main():
         if r["outcome"] == "fail" or (r["outcome"] == "work" and (r["gate_reasons"] or flags(r))):
             print(f"{r['series']} {r['outcome']:4s} res={str(r['residue']):>5s} BDE={str(r['bde']):>7s} "
                   f"dEdim={str(r['dimer']):>7s} flags={','.join(flags(r)) or '-':12s} "
-                  f"gate={','.join(r['gate_reasons']) or '-'} {r['name']}")
+                  f"gate={','.join(r['gate_reasons']) or '-'}{' HELD' if r['held'] else ''} {r['name']}")
     if a.write:
         if "summary_first_pass" not in md:
             md["summary_first_pass"] = nan_to_none(md["summary"])

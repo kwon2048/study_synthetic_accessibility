@@ -513,6 +513,7 @@ def build_sec04_fig03_svg() -> str:
     n_le4_no = sum(1 for r in pos_no_flag if float(r.get("sapis_median") or 0.0) <= 4.0)
     n_le4_fl = sum(1 for r in pos_flagged if float(r.get("sapis_median") or 0.0) <= 4.0)
     n_gt4 = sum(1 for r in pos if float(r.get("sapis_median") or 0.0) > 4.0)
+    n_hold = sum(1 for r in pos_no_flag if r["hold_reasons"])
 
     x0, x1, y_top, y_mid, y_bot = 150.0, 1180.0, 82.0, 310.0, 480.0
     gx0, gx1 = 1220.0, 1460.0
@@ -567,7 +568,7 @@ def build_sec04_fig03_svg() -> str:
   <text x="{(gx0 + gx1)/2:.1f}" y="504" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">대조군 100% 차단</text>
   <text x="30" y="{(y_top + y_bot)/2:.1f}" font-size="16" font-weight="700" fill="#0f172a" transform="rotate(-90 30 {(y_top + y_bot)/2:.1f})" text-anchor="middle">2차 물리 필터 (리스크 플래그 판정)</text>
   <rect x="756" y="138" width="404" height="92" rx="10" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.5"/>
-  <circle cx="780" cy="160" r="5.5" fill="#0284c7"/><text x="796" y="166" font-size="14" font-weight="700" fill="#0f172a">물리 리스크 없음 ({len(pos_no_flag)}건: BDE&#183;&#916;E&#183;%Vbur 정상)</text>
+  <circle cx="780" cy="160" r="5.5" fill="#0284c7"/><text x="796" y="166" font-size="14" font-weight="700" fill="#0f172a">물리 리스크 없음 ({len(pos_no_flag)}건, 판정 보류 {n_hold}건 포함)</text>
   <path d="M780,180.5 l5.5,11 l-11,0 Z" fill="#d97706" stroke="#92400e" stroke-width="1"/><text x="796" y="192" font-size="14" font-weight="700" fill="#92400e">물리 리스크 경고 ({len(pos_flagged)}건: {_flag_breakdown(pos_flagged)})</text>
   <path d="M775.5,210.5 l9,9 m0,-9 l-9,9" stroke="#dc2626" stroke-width="2.4"/><text x="796" y="218" font-size="14" font-weight="700" fill="#991b1b">합성 불가 대조군 ({len(neg)}건, 1차 규칙 100% 차단)</text>
 </svg>

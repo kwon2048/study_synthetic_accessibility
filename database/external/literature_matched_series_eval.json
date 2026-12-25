@@ -14,21 +14,25 @@
      "n": 44,
      "track1_pass": 44,
      "gate_reject": 0,
-     "lowBDE_flag": 4,
-     "dimer_flag": 3,
-     "any_phys_flag": 6,
-     "gate_or_phys_flag": 6,
-     "fallback_or_error": 0
+     "lowBDE_flag": 3,
+     "dimer_flag": 0,
+     "any_phys_flag": 3,
+     "gate_or_phys_flag": 3,
+     "fallback_or_error": 0,
+     "held": 12,
+     "held_no_gate": 12
     },
     "fail": {
      "n": 29,
      "track1_pass": 29,
      "gate_reject": 2,
-     "lowBDE_flag": 4,
-     "dimer_flag": 1,
-     "any_phys_flag": 5,
-     "gate_or_phys_flag": 7,
-     "fallback_or_error": 0
+     "lowBDE_flag": 3,
+     "dimer_flag": 0,
+     "any_phys_flag": 3,
+     "gate_or_phys_flag": 5,
+     "fallback_or_error": 0,
+     "held": 10,
+     "held_no_gate": 10
     },
     "cond": {
      "n": 2,
@@ -38,7 +42,9 @@
      "dimer_flag": 0,
      "any_phys_flag": 1,
      "gate_or_phys_flag": 1,
-     "fallback_or_error": 0
+     "fallback_or_error": 0,
+     "held": 0,
+     "held_no_gate": 0
     },
     "insufficient": {
      "n": 3,
@@ -48,7 +54,9 @@
      "dimer_flag": 0,
      "any_phys_flag": 0,
      "gate_or_phys_flag": 0,
-     "fallback_or_error": 0
+     "fallback_or_error": 0,
+     "held": 0,
+     "held_no_gate": 0
     }
    },
    "pair_concordance_lig_min": [
@@ -101,29 +109,17 @@
    ],
    "pair_concordance_bde": [
     [
-     0.596,
-     114
+     0.612,
+     67
     ],
     {
-     "S01_W_carbonyl_TGA": [
-      1.0,
-      5
-     ],
-     "S02_Au_dithiocarbamates": [
-      1.0,
-      6
-     ],
-     "S03_Ge_heteroleptic": [
-      0.43,
-      35
-     ],
      "S04_Ce_thd3_adducts": [
       1.0,
       4
      ],
      "S05_Tm_fluoroacac": [
       1.0,
-      2
+      1
      ],
      "S06_ruthenocenes": [
       0.56,
@@ -149,29 +145,17 @@
    ],
    "pair_concordance_dimer": [
     [
-     0.544,
-     114
+     0.612,
+     67
     ],
     {
-     "S01_W_carbonyl_TGA": [
-      1.0,
-      5
-     ],
-     "S02_Au_dithiocarbamates": [
-      1.0,
-      6
-     ],
-     "S03_Ge_heteroleptic": [
-      0.26,
-      35
-     ],
      "S04_Ce_thd3_adducts": [
       0.0,
       4
      ],
      "S05_Tm_fluoroacac": [
       1.0,
-      2
+      1
      ],
      "S06_ruthenocenes": [
       0.61,
@@ -219,14 +203,10 @@
     }
    },
    "spearman_residue_vs_bde": {
-    "n": 45,
-    "rho": -0.018,
-    "p": 0.904,
+    "n": 26,
+    "rho": 0.191,
+    "p": 0.35,
     "per_series": {
-     "S03_Ge_heteroleptic": {
-      "n": 12,
-      "rho": -0.02
-     },
      "S04_Ce_thd3_adducts": {
       "n": 4,
       "rho": 0.0
@@ -242,14 +222,10 @@
     }
    },
    "spearman_residue_vs_dimer": {
-    "n": 45,
-    "rho": 0.002,
-    "p": 0.989,
+    "n": 26,
+    "rho": -0.052,
+    "p": 0.802,
     "per_series": {
-     "S03_Ge_heteroleptic": {
-      "n": 12,
-      "rho": 0.62
-     },
      "S04_Ce_thd3_adducts": {
       "n": 4,
       "rho": -0.4
@@ -530,7 +506,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 26.68,
    "delta_e_dimer_kcal_mol_first_pass": -7.34,
-   "relax_smiles": "Cc1cc(C)cc(C)c1->[W](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]"
+   "relax_smiles": "Cc1cc(C)cc(C)c1->[W](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "hold_reasons": [
+    "W 14 e-, 4 ligands"
+   ]
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -549,7 +528,8 @@
    "verification_note": "LITNEG-040: authors judge it likely adaptable to ALD",
    "bde_min_kcal_mol_first_pass": 41.19,
    "delta_e_dimer_kcal_mol_first_pass": -2.03,
-   "relax_smiles": "[O+]#[C-]->[W]2(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-C1=CCC/C->2=C/CC1"
+   "relax_smiles": "[O+]#[C-]->[W]2(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-C1=CCC/C->2=C/CC1",
+   "hold_reasons": []
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -567,7 +547,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 41.17,
    "delta_e_dimer_kcal_mol_first_pass": -1.96,
-   "relax_smiles": "[O+]#[C-]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]"
+   "relax_smiles": "[O+]#[C-]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "hold_reasons": []
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -585,7 +566,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 109.43,
    "delta_e_dimer_kcal_mol_first_pass": -0.85,
-   "relax_smiles": "[cH]12->[WH2+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "[cH]12->[WH2+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -603,7 +585,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 101.92,
    "delta_e_dimer_kcal_mol_first_pass": -1.11,
-   "relax_smiles": "CC(C)[c]12->[WH2+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[c]1(C(C)C)[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "CC(C)[c]12->[WH2+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[c]1(C(C)C)[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -621,7 +604,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 69.93,
    "delta_e_dimer_kcal_mol_first_pass": -0.15,
-   "relax_smiles": "CN(C)[W](=NC(C)(C)C)(=NC(C)(C)C)N(C)C"
+   "relax_smiles": "CN(C)[W](=NC(C)(C)C)(=NC(C)(C)C)N(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -639,7 +623,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 27.9,
    "delta_e_dimer_kcal_mol_first_pass": -2.79,
-   "relax_smiles": "CCN(CC)C(=S)S[Au](Cl)Cl"
+   "relax_smiles": "CCN(CC)C(=S)S[Au](Cl)Cl",
+   "hold_reasons": [
+    "Au 14 e-, 3 ligands"
+   ]
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -657,7 +644,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 41.31,
    "delta_e_dimer_kcal_mol_first_pass": -27.3,
-   "relax_smiles": "CCN(CC)C(=S)S[Au]"
+   "relax_smiles": "CCN(CC)C(=S)S[Au]",
+   "hold_reasons": [
+    "Au 12 e-, 1 ligand"
+   ]
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -676,7 +666,10 @@
    "verification_note": "LITNEG-043: authors: unlikely to make good ALD precursors",
    "bde_min_kcal_mol_first_pass": 52.98,
    "delta_e_dimer_kcal_mol_first_pass": -2.82,
-   "relax_smiles": "Cc1ccc(N(c2ccc(C)cc2)C(=S)S[Au](C)C)cc1"
+   "relax_smiles": "Cc1ccc(N(c2ccc(C)cc2)C(=S)S[Au](C)C)cc1",
+   "hold_reasons": [
+    "Au 14 e-, 3 ligands"
+   ]
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -694,7 +687,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 53.4,
    "delta_e_dimer_kcal_mol_first_pass": -1.36,
-   "relax_smiles": "CCN(CC)C(=S)S[Au](C)C"
+   "relax_smiles": "CCN(CC)C(=S)S[Au](C)C",
+   "hold_reasons": [
+    "Au 14 e-, 3 ligands"
+   ]
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -712,7 +708,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 53.01,
    "delta_e_dimer_kcal_mol_first_pass": -0.79,
-   "relax_smiles": "CN(C)C(=S)S[Au](C)C"
+   "relax_smiles": "CN(C)C(=S)S[Au](C)C",
+   "hold_reasons": [
+    "Au 14 e-, 3 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -730,7 +729,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 84.42,
    "delta_e_dimer_kcal_mol_first_pass": -0.34,
-   "relax_smiles": "Cl[Ge]O/C(C)=C\\C(C)=O"
+   "relax_smiles": "Cl[Ge]O/C(C)=C\\C(C)=O",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -748,7 +750,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 58.19,
    "delta_e_dimer_kcal_mol_first_pass": -4.9,
-   "relax_smiles": "Cl[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "Cl[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -766,7 +771,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 29.06,
    "delta_e_dimer_kcal_mol_first_pass": 1.57,
-   "relax_smiles": "CCC(=NOC)O[Ge]O/C(C)=C\\C(C)=O"
+   "relax_smiles": "CCC(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -785,7 +793,10 @@
    "verification_note": "LITNEG-047: in the authors' poorly vaporizing group 3-7",
    "bde_min_kcal_mol_first_pass": 50.58,
    "delta_e_dimer_kcal_mol_first_pass": 1.44,
-   "relax_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(C)=C\\C(C)=O"
+   "relax_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -803,7 +814,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 51.25,
    "delta_e_dimer_kcal_mol_first_pass": 1.85,
-   "relax_smiles": "CC(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O"
+   "relax_smiles": "CC(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -822,7 +836,10 @@
    "verification_note": "LITNEG-047: in the authors' poorly vaporizing group 3-7",
    "bde_min_kcal_mol_first_pass": 28.1,
    "delta_e_dimer_kcal_mol_first_pass": -0.8,
-   "relax_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O"
+   "relax_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(C)=C\\C(C)=O",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -840,7 +857,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 51.33,
    "delta_e_dimer_kcal_mol_first_pass": 2.61,
-   "relax_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(C)=C\\C(C)=O"
+   "relax_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(C)=C\\C(C)=O",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -858,7 +878,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 31.7,
    "delta_e_dimer_kcal_mol_first_pass": -3.06,
-   "relax_smiles": "CCC(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "CCC(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -876,7 +899,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 37.43,
    "delta_e_dimer_kcal_mol_first_pass": -0.14,
-   "relax_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "CC(C)(C)C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -894,7 +920,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 36.92,
    "delta_e_dimer_kcal_mol_first_pass": 0.17,
-   "relax_smiles": "CC(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "CC(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -912,7 +941,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 29.33,
    "delta_e_dimer_kcal_mol_first_pass": -0.8,
-   "relax_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "CC(C)(C)C(=NOCC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -931,7 +963,10 @@
    "verification_note": "LITNEG-047: complex 12 is in the authors' volatile tmhd group",
    "bde_min_kcal_mol_first_pass": 33.43,
    "delta_e_dimer_kcal_mol_first_pass": 2.56,
-   "relax_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "c1ccccc1C(=NOC)O[Ge]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": [
+    "Ge 6 e-, 2 ligands"
+   ]
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -949,7 +984,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 62.71,
    "delta_e_dimer_kcal_mol_first_pass": -0.48,
-   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ce+3]234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)(<-[O-]1)<-[n]1cccc2ccc3ccc[n]->4c3c21)C(C)(C)C"
+   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ce+3]234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)(<-[O-]1)<-[n]1cccc2ccc3ccc[n]->4c3c21)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -967,7 +1003,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 73.24,
    "delta_e_dimer_kcal_mol_first_pass": -1.21,
-   "relax_smiles": "C[NH]1CC[NH2]->[Ce+3]<-1234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)<-[O]=C(C=C([O-]->4)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "C[NH]1CC[NH2]->[Ce+3]<-1234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)<-[O]=C(C=C([O-]->4)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -985,7 +1022,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 73.26,
    "delta_e_dimer_kcal_mol_first_pass": -1.99,
-   "relax_smiles": "C[NH]1CC[O](C)->[Ce+3]<-1234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)<-[O]=C(C=C([O-]->4)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "C[NH]1CC[O](C)->[Ce+3]<-1234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)<-[O]=C(C=C([O-]->4)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -1003,7 +1041,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 73.9,
    "delta_e_dimer_kcal_mol_first_pass": -2.44,
-   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ce+3]234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)(<-[O-]1)<-[OH]CC[N]->4(C)C)C(C)(C)C"
+   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ce+3]234(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)(<-[O-]1)<-[OH]CC[N]->4(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -1021,7 +1060,10 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 45.66,
    "delta_e_dimer_kcal_mol_first_pass": -0.62,
-   "relax_smiles": "CC1=CC(=[O]->[Tm+3]234(<-[O]=C(C=C(C)[O-]->2)C(F)(F)F)(<-[O]=C(C=C(C)[O-]->3)C(F)(F)F)(<-[O-]1)<-[O](C)CC[O]->4C)C(F)(F)F"
+   "relax_smiles": "CC1=CC(=[O]->[Tm+3]234(<-[O]=C(C=C(C)[O-]->2)C(F)(F)F)(<-[O]=C(C=C(C)[O-]->3)C(F)(F)F)(<-[O-]1)<-[O](C)CC[O]->4C)C(F)(F)F",
+   "hold_reasons": [
+    "O31 left the metal"
+   ]
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -1039,7 +1081,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 3.96,
    "delta_e_dimer_kcal_mol_first_pass": -0.63,
-   "relax_smiles": "CC1=CC(=[O]->[Tm+3]23(<-[OH2])(<-[OH2])(<-[O]=C(C=C(C)[O-]->2)C(F)(F)F)(<-[O]=C(C=C(C)[O-]->3)C(F)(F)F)<-[O-]1)C(F)(F)F"
+   "relax_smiles": "CC1=CC(=[O]->[Tm+3]23(<-[OH2])(<-[OH2])(<-[O]=C(C=C(C)[O-]->2)C(F)(F)F)(<-[O]=C(C=C(C)[O-]->3)C(F)(F)F)<-[O-]1)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -1057,7 +1100,8 @@
    "outcome_verified": "cond",
    "bde_min_kcal_mol_first_pass": 12.59,
    "delta_e_dimer_kcal_mol_first_pass": -1.18,
-   "relax_smiles": "[OH2]->[Tm+3]123(<-[OH2])(<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F)(<-[O]=C(C=C([O-]->2)C(F)(F)F)C(F)(F)F)<-[O]=C(C=C([O-]->3)C(F)(F)F)C(F)(F)F"
+   "relax_smiles": "[OH2]->[Tm+3]123(<-[OH2])(<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F)(<-[O]=C(C=C([O-]->2)C(F)(F)F)C(F)(F)F)<-[O]=C(C=C([O-]->3)C(F)(F)F)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -1075,7 +1119,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 45.25,
    "delta_e_dimer_kcal_mol_first_pass": -4.04,
-   "relax_smiles": "C[O]1CC[O](C)->[Tm+3]<-1234(<-[O]=C(C=C([O-]->2)C(F)(F)F)C(F)(F)F)(<-[O]=C(C=C([O-]->3)C(F)(F)F)C(F)(F)F)<-[O]=C(C=C([O-]->4)C(F)(F)F)C(F)(F)F"
+   "relax_smiles": "C[O]1CC[O](C)->[Tm+3]<-1234(<-[O]=C(C=C([O-]->2)C(F)(F)F)C(F)(F)F)(<-[O]=C(C=C([O-]->3)C(F)(F)F)C(F)(F)F)<-[O]=C(C=C([O-]->4)C(F)(F)F)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1093,7 +1138,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 98.39,
    "delta_e_dimer_kcal_mol_first_pass": -0.53,
-   "relax_smiles": "[cH]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "[cH]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1111,7 +1157,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 94.3,
    "delta_e_dimer_kcal_mol_first_pass": -0.9,
-   "relax_smiles": "CN(C)C[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "CN(C)C[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1129,7 +1176,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 88.7,
    "delta_e_dimer_kcal_mol_first_pass": -0.46,
-   "relax_smiles": "CC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "CC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1147,7 +1195,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 88.34,
    "delta_e_dimer_kcal_mol_first_pass": 0.03,
-   "relax_smiles": "CC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[c]1(C(C)=O)[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "CC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[c]1(C(C)=O)[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1167,7 +1216,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 86.99,
    "delta_e_dimer_kcal_mol_first_pass": -0.23,
-   "relax_smiles": "OC(=O)CCCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "OC(=O)CCCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1187,7 +1237,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 88.4,
    "delta_e_dimer_kcal_mol_first_pass": -0.61,
-   "relax_smiles": "OC(=O)CCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "OC(=O)CCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1205,7 +1256,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 88.04,
    "delta_e_dimer_kcal_mol_first_pass": -0.29,
-   "relax_smiles": "COC(=O)CCCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "COC(=O)CCCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1223,7 +1275,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 88.17,
    "delta_e_dimer_kcal_mol_first_pass": -0.2,
-   "relax_smiles": "COC(=O)CCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "COC(=O)CCC(=O)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S06_ruthenocenes",
@@ -1241,7 +1294,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 46.02,
    "delta_e_dimer_kcal_mol_first_pass": -0.32,
-   "relax_smiles": "C[Si](C)(C)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[c]1([Si](C)(C)C)[cH]->6[cH]->7[cH-]->8[cH]->91"
+   "relax_smiles": "C[Si](C)(C)[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[c]1([Si](C)(C)C)[cH]->6[cH]->7[cH-]->8[cH]->91",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1259,7 +1313,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 67.8,
    "delta_e_dimer_kcal_mol_first_pass": -4.78,
-   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Cu+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C)C(F)(F)C(F)(F)C(F)(F)F"
+   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Cu+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C)C(F)(F)C(F)(F)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1277,7 +1332,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 67.33,
    "delta_e_dimer_kcal_mol_first_pass": -11.02,
-   "relax_smiles": "CC(C)(C)N1C=CN(C(C)(C)C)[C]1->[Cu+]1<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F"
+   "relax_smiles": "CC(C)(C)N1C=CN(C(C)(C)C)[C]1->[Cu+]1<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1295,7 +1351,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 29.05,
    "delta_e_dimer_kcal_mol_first_pass": -19.6,
-   "relax_smiles": "CC1=CC(C)=[O]->[Cu+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+   "relax_smiles": "CC1=CC(C)=[O]->[Cu+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1313,7 +1370,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 64.33,
    "delta_e_dimer_kcal_mol_first_pass": -1.37,
-   "relax_smiles": "COC1C=C(C)[O-]->[Cu+](<-[O]=1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+   "relax_smiles": "COC1C=C(C)[O-]->[Cu+](<-[O]=1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1331,7 +1389,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 63.01,
    "delta_e_dimer_kcal_mol_first_pass": -11.25,
-   "relax_smiles": "COC1=CC(OC)=[O]->[Cu+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+   "relax_smiles": "COC1=CC(OC)=[O]->[Cu+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1350,7 +1409,8 @@
    "verification_note": "LITNEG-074: authors name it the candidate for future Ag ALD",
    "bde_min_kcal_mol_first_pass": 41.67,
    "delta_e_dimer_kcal_mol_first_pass": -9.4,
-   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ag+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C)C(F)(F)C(F)(F)C(F)(F)F"
+   "relax_smiles": "CC(C)(C)C1=CC(=[O]->[Ag+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C)C(F)(F)C(F)(F)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1368,7 +1428,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 43.42,
    "delta_e_dimer_kcal_mol_first_pass": -8.37,
-   "relax_smiles": "CC(C)(C)N1C=CN(C(C)(C)C)[C]1->[Ag+]1<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F"
+   "relax_smiles": "CC(C)(C)N1C=CN(C(C)(C)C)[C]1->[Ag+]1<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1386,7 +1447,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 15.08,
    "delta_e_dimer_kcal_mol_first_pass": -16.11,
-   "relax_smiles": "CC1=CC(C)=[O]->[Ag+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+   "relax_smiles": "CC1=CC(C)=[O]->[Ag+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1404,7 +1466,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 46.12,
    "delta_e_dimer_kcal_mol_first_pass": -11.5,
-   "relax_smiles": "COC1=CC(OC)=[O]->[Ag+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+   "relax_smiles": "COC1=CC(OC)=[O]->[Ag+](<-[O-]1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -1422,7 +1485,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 43.41,
    "delta_e_dimer_kcal_mol_first_pass": -21.29,
-   "relax_smiles": "COC1C=C(C)[O-]->[Ag+](<-[O]=1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+   "relax_smiles": "COC1C=C(C)[O-]->[Ag+](<-[O]=1)<-[C]1N(C(C)(C)C)C=CN1C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1440,7 +1504,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 74.06,
    "delta_e_dimer_kcal_mol_first_pass": -1.39,
-   "relax_smiles": "CC1=CC(C)=[O]->[Co+2]2(<-[O-]1)<-[O-]C(C)(C)C[N]->2(C)C"
+   "relax_smiles": "CC1=CC(C)=[O]->[Co+2]2(<-[O-]1)<-[O-]C(C)(C)C[N]->2(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1458,7 +1523,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 98.17,
    "delta_e_dimer_kcal_mol_first_pass": -3.87,
-   "relax_smiles": "CC1=CC(=[O]->[Co+2]2(<-[O-]1)<-[O-]C(C)(C)C[N]->2(C)C)C(F)(F)F"
+   "relax_smiles": "CC1=CC(=[O]->[Co+2]2(<-[O-]1)<-[O-]C(C)(C)C[N]->2(C)C)C(F)(F)F",
+   "hold_reasons": []
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1476,7 +1542,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 77.43,
    "delta_e_dimer_kcal_mol_first_pass": -3.13,
-   "relax_smiles": "CC1(C)C[N](C)(C)->[Co+2]2(<-[O]=C(C=C([O-]->2)C(F)(F)F)C(F)(F)F)<-[O-]1"
+   "relax_smiles": "CC1(C)C[N](C)(C)->[Co+2]2(<-[O]=C(C=C([O-]->2)C(F)(F)F)C(F)(F)F)<-[O-]1",
+   "hold_reasons": []
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1494,7 +1561,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 66.64,
    "delta_e_dimer_kcal_mol_first_pass": -21.23,
-   "relax_smiles": "CC1(C)C[N](C)(C)->[Co+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1"
+   "relax_smiles": "CC1(C)C[N](C)(C)->[Co+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1",
+   "hold_reasons": []
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1512,7 +1580,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 63.54,
    "delta_e_dimer_kcal_mol_first_pass": -18.53,
-   "relax_smiles": "CCC1(C)C[N](C)(C)->[Co+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1"
+   "relax_smiles": "CCC1(C)C[N](C)(C)->[Co+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1531,7 +1600,8 @@
    "verification_note": "LITNEG-079: complex 1 is the paper's ALD precursor (self-limiting with water at 160 degC)",
    "bde_min_kcal_mol_first_pass": 58.51,
    "delta_e_dimer_kcal_mol_first_pass": -0.26,
-   "relax_smiles": "CC(C)[N]1=C(N(C)C)[N-](C(C)C)->[Ce+3]<-123(<-[N](=C(N(C)C)[N-]->2C(C)C)C(C)C)<-[N](=C(N(C)C)[N-]->3C(C)C)C(C)C"
+   "relax_smiles": "CC(C)[N]1=C(N(C)C)[N-](C(C)C)->[Ce+3]<-123(<-[N](=C(N(C)C)[N-]->2C(C)C)C(C)C)<-[N](=C(N(C)C)[N-]->3C(C)C)C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1550,7 +1620,8 @@
    "verification_note": "LITNEG-078: only 'lower thermal stability than 1'",
    "bde_min_kcal_mol_first_pass": 83.93,
    "delta_e_dimer_kcal_mol_first_pass": -0.25,
-   "relax_smiles": "CC[N]1=C(N(C)C)[N-](C(C)(C)C)->[Ce+3]<-123(<-[N](CC)=C(N(C)C)[N-]->2C(C)(C)C)<-[N](CC)=C(N(C)C)[N-]->3C(C)(C)C"
+   "relax_smiles": "CC[N]1=C(N(C)C)[N-](C(C)(C)C)->[Ce+3]<-123(<-[N](CC)=C(N(C)C)[N-]->2C(C)(C)C)<-[N](CC)=C(N(C)C)[N-]->3C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1569,7 +1640,8 @@
    "verification_note": "LITNEG-078: only 'lower thermal stability than 1'",
    "bde_min_kcal_mol_first_pass": 54.1,
    "delta_e_dimer_kcal_mol_first_pass": -1.93,
-   "relax_smiles": "CCN(CC)C1=[N](C(C)C)->[Ce+3]23(<-[N](=C(N(CC)CC)[N-]->2C(C)C)C(C)C)(<-[N](=C(N(CC)CC)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C"
+   "relax_smiles": "CCN(CC)C1=[N](C(C)C)->[Ce+3]23(<-[N](=C(N(CC)CC)[N-]->2C(C)C)C(C)C)(<-[N](=C(N(CC)CC)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1589,7 +1661,8 @@
    "verification_note": "the 5.2 % residue in the paper is complex 7 = [Yb(dpamd)3]; the residue of [Ce(dpamd)3] (4) is in Table S2, not read",
    "bde_min_kcal_mol_first_pass": 56.37,
    "delta_e_dimer_kcal_mol_first_pass": -0.69,
-   "relax_smiles": "CC1=[N](C(C)C)->[Ce+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C"
+   "relax_smiles": "CC1=[N](C(C)C)->[Ce+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1608,7 +1681,8 @@
    "verification_note": "LITNEG-080: only 'lower thermal stability than 4'",
    "bde_min_kcal_mol_first_pass": 92.74,
    "delta_e_dimer_kcal_mol_first_pass": 0.1,
-   "relax_smiles": "CC[N]1=C(C)[N-](C(C)(C)C)->[Ce+3]<-123(<-[N](CC)=C(C)[N-]->2C(C)(C)C)<-[N](CC)=C(C)[N-]->3C(C)(C)C"
+   "relax_smiles": "CC[N]1=C(C)[N-](C(C)(C)C)->[Ce+3]<-123(<-[N](CC)=C(C)[N-]->2C(C)(C)C)<-[N](CC)=C(C)[N-]->3C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1627,7 +1701,8 @@
    "verification_note": "LITNEG-079: authors indicate potential applicability of 6 and 7",
    "bde_min_kcal_mol_first_pass": 56.57,
    "delta_e_dimer_kcal_mol_first_pass": -0.75,
-   "relax_smiles": "CC(C)[N]1=C(N(C)C)[N-](C(C)C)->[Yb+3]<-123(<-[N](=C(N(C)C)[N-]->2C(C)C)C(C)C)<-[N](=C(N(C)C)[N-]->3C(C)C)C(C)C"
+   "relax_smiles": "CC(C)[N]1=C(N(C)C)[N-](C(C)C)->[Yb+3]<-123(<-[N](=C(N(C)C)[N-]->2C(C)C)C(C)C)<-[N](=C(N(C)C)[N-]->3C(C)C)C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1647,7 +1722,8 @@
    "verification_note": "complex 7, 5.2 % residue (Kaur et al. 2021, p. 6)",
    "bde_min_kcal_mol_first_pass": 62.32,
    "delta_e_dimer_kcal_mol_first_pass": -1.56,
-   "relax_smiles": "CC1=[N](C(C)C)->[Yb+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C"
+   "relax_smiles": "CC1=[N](C(C)C)->[Yb+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1665,7 +1741,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 74.38,
    "delta_e_dimer_kcal_mol_first_pass": 2.31,
-   "relax_smiles": "[Li]N([Si](C)(C)C)[Si](C)(C)C"
+   "relax_smiles": "[Li]N([Si](C)(C)C)[Si](C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1683,7 +1760,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 49.56,
    "delta_e_dimer_kcal_mol_first_pass": -2.56,
-   "relax_smiles": "[Na]N([Si](C)(C)C)[Si](C)(C)C"
+   "relax_smiles": "[Na]N([Si](C)(C)C)[Si](C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1701,7 +1779,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 46.13,
    "delta_e_dimer_kcal_mol_first_pass": 2.6,
-   "relax_smiles": "[K]N([Si](C)(C)C)[Si](C)(C)C"
+   "relax_smiles": "[K]N([Si](C)(C)C)[Si](C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1719,7 +1798,8 @@
    "outcome_verified": "fail",
    "bde_min_kcal_mol_first_pass": 64.92,
    "delta_e_dimer_kcal_mol_first_pass": 1.06,
-   "relax_smiles": "[K]O[Si](C)(C)C"
+   "relax_smiles": "[K]O[Si](C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1737,7 +1817,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 82.2,
    "delta_e_dimer_kcal_mol_first_pass": -4.6,
-   "relax_smiles": "[Li]OC(C)(C)C"
+   "relax_smiles": "[Li]OC(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1755,7 +1836,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 53.88,
    "delta_e_dimer_kcal_mol_first_pass": -0.22,
-   "relax_smiles": "[Na]OC(C)(C)C"
+   "relax_smiles": "[Na]OC(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S10_alkali",
@@ -1773,7 +1855,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 49.53,
    "delta_e_dimer_kcal_mol_first_pass": 2.13,
-   "relax_smiles": "[K]OC(C)(C)C"
+   "relax_smiles": "[K]OC(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S11_Sr_heteroleptic",
@@ -1791,7 +1874,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 76.01,
    "delta_e_dimer_kcal_mol_first_pass": -2.1,
-   "relax_smiles": "CN(C)CCC(CCN(C)CCN(C)C)[O][Sr+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "CN(C)CCC(CCN(C)CCN(C)C)[O][Sr+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S11_Sr_heteroleptic",
@@ -1809,7 +1893,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 59.25,
    "delta_e_dimer_kcal_mol_first_pass": -1.8,
-   "relax_smiles": "CN(C)CCN(C)CCC(C)(CCN(C)C)[O][Sr+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C"
+   "relax_smiles": "CN(C)CCN(C)CCC(C)(CCN(C)C)[O][Sr+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(C)(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S11_Sr_heteroleptic",
@@ -1828,7 +1913,8 @@
    "verification_note": "LITNEG-084: decomposed in the sublimation test (150 degC / 0.7 Torr)",
    "bde_min_kcal_mol_first_pass": 54.33,
    "delta_e_dimer_kcal_mol_first_pass": 1.87,
-   "relax_smiles": "CCC1(CN(C)CCN(C)C)C[N](C)(C)->[Sr+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1"
+   "relax_smiles": "CCC1(CN(C)CCN(C)C)C[N](C)(C)->[Sr+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1",
+   "hold_reasons": []
   },
   {
    "series": "S12_In_amidinates_InN",
@@ -1846,7 +1932,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 42.94,
    "delta_e_dimer_kcal_mol_first_pass": -1.73,
-   "relax_smiles": "CC(C)[N]1=C[N-](C(C)C)->[In+3]<-123(<-[N](=C[N-]->2C(C)C)C(C)C)<-[N](=C[N-]->3C(C)C)C(C)C"
+   "relax_smiles": "CC(C)[N]1=C[N-](C(C)C)->[In+3]<-123(<-[N](=C[N-]->2C(C)C)C(C)C)<-[N](=C[N-]->3C(C)C)C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S12_In_amidinates_InN",
@@ -1864,7 +1951,8 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 37.18,
    "delta_e_dimer_kcal_mol_first_pass": -1.18,
-   "relax_smiles": "CC1=[N](C(C)C)->[In+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C"
+   "relax_smiles": "CC1=[N](C(C)C)->[In+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S12_In_amidinates_InN",
@@ -1882,7 +1970,8 @@
    "outcome_verified": "cond",
    "bde_min_kcal_mol_first_pass": 49.42,
    "delta_e_dimer_kcal_mol_first_pass": -1.16,
-   "relax_smiles": "CC(C)[N]1=C(N(C)C)[N-](C(C)C)->[In+3]<-123(<-[N](=C(N(C)C)[N-]->2C(C)C)C(C)C)<-[N](=C(N(C)C)[N-]->3C(C)C)C(C)C"
+   "relax_smiles": "CC(C)[N]1=C(N(C)C)[N-](C(C)C)->[In+3]<-123(<-[N](=C(N(C)C)[N-]->2C(C)C)C(C)C)<-[N](=C(N(C)C)[N-]->3C(C)C)C(C)C",
+   "hold_reasons": []
   },
   {
    "series": "S13_group11_triazenides",
@@ -1900,7 +1989,10 @@
    "outcome_verified": "work",
    "bde_min_kcal_mol_first_pass": 41.72,
    "delta_e_dimer_kcal_mol_first_pass": -26.81,
-   "relax_smiles": "CC(C)(C)N=NN(C(C)(C)C)[Cu]"
+   "relax_smiles": "CC(C)(C)N=NN(C(C)(C)C)[Cu]",
+   "hold_reasons": [
+    "Cu 12 e-, 1 ligand"
+   ]
   },
   {
    "series": "S13_group11_triazenides",
@@ -1919,7 +2011,10 @@
    "verification_note": "LITNEG-069: sublimes quantitatively at reduced pressure; called highly promising",
    "bde_min_kcal_mol_first_pass": 12.11,
    "delta_e_dimer_kcal_mol_first_pass": -34.71,
-   "relax_smiles": "CC(C)(C)N=NN(C(C)(C)C)[Ag]"
+   "relax_smiles": "CC(C)(C)N=NN(C(C)(C)C)[Ag]",
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ]
   },
   {
    "series": "S13_group11_triazenides",
@@ -1938,7 +2033,10 @@
    "verification_note": "LITNEG-068: sublimes quantitatively at reduced pressure; called highly promising",
    "bde_min_kcal_mol_first_pass": 29.8,
    "delta_e_dimer_kcal_mol_first_pass": -39.12,
-   "relax_smiles": "CC(C)(C)N=NN(C(C)(C)C)[Au]"
+   "relax_smiles": "CC(C)(C)N=NN(C(C)(C)C)[Au]",
+   "hold_reasons": [
+    "Au 12 e-, 1 ligand"
+   ]
   }
  ]
 }

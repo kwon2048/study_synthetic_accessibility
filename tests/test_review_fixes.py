@@ -114,6 +114,22 @@ def test_ensemble_two_models_still_require_both():
     assert "low_bde_thermal_risk" not in res["phys_risk_flags"]
 
 
+# A dimer of a relaxed geometry cannot be strongly unbound: such a value is a model error, not evidence
+def test_dimer_verdict_is_held_when_a_model_gives_a_strongly_unbound_dimer():
+    metrics = {"A": {"bde_min": 12.0, "de_dimer": -30.0}, "B": {"bde_min": 15.0, "de_dimer": -28.0},
+               "C": {"bde_min": 14.0, "de_dimer": 30.3}}
+    kw = dict(base_sa=2.0, vbur_val=60.0, v_min=44.0, is_coord_center=True, model_metrics=metrics)
+    res = tmc_sa_scorer.compute_ensemble_sapis_metrics(**kw)
+    assert res["phys_risk_flags"] == ["low_bde_thermal_risk"]
+    assert res["hold_reasons"] == ["dimer: C +30.3 kcal/mol"]
+    # a wrong input structure voids every physics verdict
+    res = tmc_sa_scorer.compute_ensemble_sapis_metrics(input_problems=["structure: Ir 12 e-"], **kw)
+    assert res["phys_risk_flags"] == []
+    assert res["hold_reasons"] == ["structure: Ir 12 e-", "dimer: C +30.3 kcal/mol"]
+    metrics["C"]["de_dimer"] = 9.9
+    assert tmc_sa_scorer.compute_ensemble_sapis_metrics(**kw)["hold_reasons"] == []
+
+
 # 5. Failed ligand scoring must not return the best possible score 1.0
 def test_ligand_sa_scoring_failure_falls_back_to_sa_val(monkeypatch):
     def _boom(_mol):

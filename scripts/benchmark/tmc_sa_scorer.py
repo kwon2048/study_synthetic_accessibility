@@ -561,6 +561,8 @@ def compute_ensemble_sapis_metrics(
     sigma_med_kcal: float = 15.0,
     bde_flag_threshold_kcal: float = 25.0,
     dimer_flag_threshold_kcal: float = -25.0,
+    dimer_error_threshold_kcal: float = 10.0,
+    input_problems: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Aggregate multi-uMLIP physical metrics into consensus risk flags and UQ grade (e_coh excluded).
 
@@ -576,6 +578,9 @@ def compute_ensemble_sapis_metrics(
              - ``steric_overcrowded_risk``: %V_bur > 83.5%
         4. Epistemic uncertainty grading from filtered ``sigma_bde`` (# units: kcal/mol):
              - ``High`` (<= 5.0), ``Medium`` (5.0-15.0), ``Low (DFT Flag)`` (> 15.0).
+        5. Hold (``hold_reasons``; neither pass nor fail): ``input_problems`` (the relaxed structure is not the
+           molecule) void every physics flag; a model with Delta E_dimer > +10 kcal/mol voids the dimer flag,
+           because that value is a model error (it vanishes 3 A further out), not a repulsive dimer.
     """
     bdes: List[float] = []
     ecohs: List[float] = []
@@ -649,6 +654,13 @@ def compute_ensemble_sapis_metrics(
     if is_coord_center and vbur_val > 83.5:
         phys_risk_flags.append("steric_overcrowded_risk")
 
+    dimer_errors = [f"dimer: {m} {v['de_dimer']:+.1f} kcal/mol" for m, v in model_metrics.items()
+                    if v.get("de_dimer") is not None and float(v["de_dimer"]) > dimer_error_threshold_kcal]
+    if input_problems:
+        phys_risk_flags = []
+    elif dimer_errors:
+        phys_risk_flags = [f for f in phys_risk_flags if f != "dimer_association_risk"]
+
     n_m = len(scores_list)
     n_pass = sum(1 for v in scores_list if v <= 4.0)
     n_agree = max(n_pass, n_m - n_pass)
@@ -681,6 +693,7 @@ def compute_ensemble_sapis_metrics(
         "sigma_bde_kcal_mol": round(sigma_bde, 3),
         "iqr_bde_kcal_mol": round(iqr_bde, 3),
         "phys_risk_flags": phys_risk_flags,
+        "hold_reasons": list(input_problems or []) + dimer_errors,
         "bde_flag_votes": f"{n_low_bde}/{len(bdes)}",
         "dimer_flag_votes": f"{n_strong_dim}/{len(ddims)}",
         "filtered_outliers": filtered_outliers,

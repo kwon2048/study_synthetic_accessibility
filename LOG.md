@@ -378,3 +378,11 @@
 - The float64 GPU values equal float64 CPU values on 3 molecules, the 16 redistribution species checked (already float64) and one per-model minimum. `compare_mlip_experiment.py` moves little: BDE_min MACE-OMol - Omni +9.9, Delta E_dimer odd one out Omni 59 % (was 50 %).
 - Not recomputed: the float32 MACE-OMol values of the archived 7net-0 tag and the v1 start-geometry single points (`database/mlip/mace/ensemble_sp_198.json`, fallback only).
 - `pytest tests` in four parts: all pass except test_05, test_09 (environment) and test_20 (decision open).
+
+## 2026-12-25 — hold mark: electron count, lost donors, unphysical dimers (README decision 2026-12-25)
+
+- Test on history: on the drawings of commit 0a5e8a5 (before the chelates were closed) `missing_donor_centers` finds 43 of the 56 that were later changed and none of the others. The 13 missed are on metals outside the rule: Mn(thd)3, MoO2(thd)2, Sc, Y, La, Gd, Er, Yb, Mg, Ca, Sr. Current DB: none.
+- `run_umlip_ensemble_198.py --mode aggregate`: 1 structure hold (EXT-ALD-183 In(dmamp)3, lost N), 21 dimer holds (ORB 17, MACE-OMol 7, both 3), 21 of the 22 are precursors (NEG-014 is a control). Only `hold_reasons` was added; flags and grades are the same, since none of the 21 had a dimer flag.
+- Matched series: 22 of 78 held (17 drawn open, 4 drawn as the monomer of a dimer or polymer, [Tm(tfaa)3(DME)] with a lost arm). Of the rest, gate or flags catch 5 of 19 failures and flag 3 of 32 working compounds (7/29 and 6/44 without the hold). Pair concordance BDE_min and Delta E_dimer both 0.612, but on 67 pairs instead of 114.
+- `_donor_pair_electron_count` missed an implicit H on the metal and the charge of C3R3+ (17 -> 18 for Ir/Rh(PF3)4H, 19 -> 18 for Ir(CO)3(tBu3Cyp), 16 -> 18 for WH2Cp2); no closed drawing changes. `compute_coordination_state["n_ve"]` still counts 19 for Ru/Ir diene complexes (not used by the check).
+- `index.html` and the figures are regenerated with the float64 MACE-OMol values and the hold counts.

@@ -678,8 +678,28 @@ def overlay_bde_v2(model_metrics: Dict[str, Dict[str, Optional[float]]], v2_entr
     return "v2_sevenn_relaxed" if complete else "stale"
 
 
+def structure_problems(smiles: str, mono: Optional[Dict[str, Any]]) -> List[str]:
+    """Reasons why the relaxed structure is not the intended molecule: a metal drawn with a donor missing, or a
+    drawn donor that left its metal in the relaxed monomer ``mono``."""
+    from rdkit import Chem
+
+    from element_physics import is_coordination_center_atom, missing_donor_centers
+    from run_phase2_sevenn_features import detached_donors
+
+    problems = [f"structure: {p}" for p in missing_donor_centers(smiles)]
+    mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+    if mono and [a.GetSymbol() for a in mol.GetAtoms()] == mono["symbols"]:
+        pos = np.asarray(mono["pos"], dtype=float)
+        for a in mol.GetAtoms():
+            if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum()):
+                problems += [f"structure: {mono['symbols'][i]}{i} left {a.GetSymbol()} in the relaxation"
+                             for i in detached_donors(mol, pos, a.GetIdx())]
+    return problems
+
+
 def run_aggregate() -> None:
     """Aggregate the active SevenNet model + MACE-OMol + ORB-v3 into database/mlip/<tag>/derived/umlip_ensemble_198.json."""
+    from element_physics import close_kappa1_chelates
     from tmc_sa_scorer import compute_ensemble_sapis_metrics
 
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
@@ -702,6 +722,7 @@ def run_aggregate() -> None:
 
     out_records: Dict[str, Dict[str, Any]] = {}
     grade_counts: Dict[str, int] = {"High": 0, "Medium": 0, "Low (DFT Flag)": 0}
+    n_hold: Dict[str, int] = {"structure": 0, "dimer": 0}
 
     for rec in geoms:
         rid = rec["id"]
@@ -746,7 +767,11 @@ def run_aggregate() -> None:
             is_d_block=bool(rec["is_d_block"]),
             chi_pauling=float(rec["chi_pauling"]),
             center_h=int(rec["center_h"]),
+            input_problems=structure_problems(
+                close_kappa1_chelates(rec["smiles"]), ((rel_rec or {}).get("relaxed_geoms") or {}).get("mono")),
         )
+        n_hold["structure"] += any(h.startswith("structure") for h in ens["hold_reasons"])
+        n_hold["dimer"] += any(h.startswith("dimer") for h in ens["hold_reasons"])
         grade_counts[ens["confidence_grade"]] = grade_counts.get(ens["confidence_grade"], 0) + 1
         out_records[rid] = {
             "id": rid,
@@ -762,6 +787,7 @@ def run_aggregate() -> None:
             "models": [mlip.label(), "MACE-OMol", orb_model_name],
             "n_molecules": len(out_records),
             "confidence_summary": grade_counts,
+            "hold_summary": n_hold,
             "bde_protocol_counts": protocol_counts,
             "stale_bde_ids": stale_ids,
         },
@@ -772,6 +798,7 @@ def run_aggregate() -> None:
         json.dump(payload, fh, indent=2, ensure_ascii=False)
     print(f"Saved 3-uMLIP ensemble results ({len(out_records)} molecules) to {FINAL_OUT_PATH}")
     print("Confidence distribution:", grade_counts)
+    print("On hold:", n_hold)
     print("BDE protocol:", protocol_counts, ("stale: " + " ".join(stale_ids)) if stale_ids else "")
 
 

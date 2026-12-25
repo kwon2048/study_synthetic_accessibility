@@ -22,9 +22,10 @@ if BENCH_DIR not in sys.path:
 
 import mlip  # noqa: E402
 import run_phase2_sevenn_features as p2  # noqa: E402
-from element_physics import (chelate_groups, close_kappa1_chelates, compute_coordination_state,  # noqa: E402
+from element_physics import (_donor_pair_electron_count, chelate_groups, close_kappa1_chelates,  # noqa: E402
+                             compute_coordination_state,
                              compute_intrinsic_topology, find_central_atom_intrinsic, hapto_groups,
-                             is_coordination_center_atom)
+                             is_coordination_center_atom, missing_donor_centers)
 from hapticity import SIGMA_BOND_TOL, sigma_bond_deviation  # noqa: E402
 from html_common import _plain_chelate_mol, render_mol2d_svg  # noqa: E402
 from run_umlip_ensemble_198 import shared_start_geometry  # noqa: E402
@@ -293,3 +294,33 @@ def test_metal_is_the_center_of_a_silyl_metallocene():
     mol = Chem.MolFromSmiles(smi)
     assert find_central_atom_intrinsic(mol)[1] == "Ru"
     assert find_central_atom_intrinsic(Chem.AddHs(mol))[1] == "Ru"
+
+
+@pytest.mark.parametrize("smi, center", [
+    (IR_ACAC3, "Ir"), (PD_HFAC2, "Pd"), (GA_ACAC3, "Ga"),
+    ("C1=CC=C([Ru]C2=CC=CC2)C1", "Ru"),  # ruthenocene drawn with two eta1 rings
+    ("Cc1cc(C)cc(C)c1->[W](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]", "W"),  # (mes)W(CO)3 drawn eta1
+    ("CCN(CC)C(=S)S[Au](Cl)Cl", "Au"), (r"Cl[Ge]O/C(C)=C\C(C)=O", "Ge"),
+    ("CC(C)(C)N=NN(C(C)(C)C)[Cu]", "Cu"),  # a dimer in reality, drawn as its one-coordinate half
+])
+def test_electron_poor_center_with_a_free_donor_is_reported(smi, center):
+    assert [p.split()[0] for p in missing_donor_centers(smi)] == [center]
+
+
+@pytest.mark.parametrize("smi", [
+    close_kappa1_chelates(IR_ACAC3), close_kappa1_chelates(PD_HFAC2), close_kappa1_chelates(GA_ACAC3), RU_THD2_COD,
+    r"CC(=O)/C=C(/C)O[Co]O/C(C)=C\C(C)=O",  # Co(acac)2: 15 electrons, but every donor is bound once closed
+    "F[Ir](F)(F)(F)(F)F", "FP(F)(F)->[Au]Cl", "CC[Co](CC)(CC)CC", "C[Al](C)C", "CN(C)[Ti](N(C)C)(N(C)C)N(C)C",
+    "CCC(C)N1C(C)=N(C(C)CC)->[Cu]N(C(C)CC)C(C)=N(C(C)CC)->[Cu]1",
+])
+def test_electron_poor_center_without_a_free_donor_is_accepted(smi):
+    assert missing_donor_centers(close_kappa1_chelates(smi)) == []
+
+
+@pytest.mark.parametrize("smi", [
+    "[H][Ir](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",  # RDKit turns [H] into an implicit H
+    "CC(C)(C)[c]12->[Ir-]3(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[c]1(C(C)(C)C)[c+]->32C(C)(C)C",  # C3R3+ gives 2
+])
+def test_donor_pair_count_of_hydride_and_cyclopropenyl_is_18(smi):
+    mol = Chem.MolFromSmiles(smi)
+    assert _donor_pair_electron_count(mol, find_central_atom_intrinsic(mol)[0]) == 18

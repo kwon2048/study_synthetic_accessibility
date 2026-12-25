@@ -90,11 +90,15 @@ def main():
                 print(f"  [{k}/{len(pending)}] {res['name']} BDE={res['bde_min_kcal_mol']} "
                       f"dEdim={res['delta_e_dimer_kcal_mol']} {res['elapsed_s']}s", flush=True)
     if a.write:
+        from element_physics import missing_donor_centers
+
         for r in records:
             for key in KEYS.values():
                 r.setdefault(key + "_first_pass", r[key])
                 r[key] = done[r["name"]][key]
             r["relax_smiles"] = done[r["name"]]["relax_smiles"]
+            r["hold_reasons"] = (missing_donor_centers(r["relax_smiles"])
+                                 + [f"{d} left the metal" for d in done[r["name"]]["mono_detached_donors"]])
         with open(PATH, "w", encoding="utf-8") as f:
             f.write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
         print("wrote", len(records), "records")
