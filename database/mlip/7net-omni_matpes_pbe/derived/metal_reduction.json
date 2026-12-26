@@ -27,7 +27,7 @@
     }
    },
    "delta_e_kcal_mol": {
-    "B": 17.83,
+    "B": 16.42,
     "A": 15.83
    }
   },
@@ -37,20 +37,20 @@
    "tga_residue_pct": 0.6,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": 11.82,
+     "B": 5.17,
      "A": 5.55
     },
     "MACE-OMol": {
-     "B": 17.77,
+     "B": 12.92,
      "A": 9.53
     },
     "ORB-v3-omol": {
-     "B": 17.75,
+     "B": 12.66,
      "A": 10.4
     }
    },
    "delta_e_kcal_mol": {
-    "B": 29.65,
+    "B": 21.6,
     "A": 21.38
    }
   },
@@ -60,7 +60,7 @@
    "tga_residue_pct": 0.5,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": 10.87,
+     "B": 12.27,
      "A": 2.62
     },
     "MACE-OMol": {
@@ -83,20 +83,20 @@
    "tga_residue_pct": 23.5,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": -10.56,
+     "B": -9.59,
      "A": 0.95
     },
     "MACE-OMol": {
-     "B": -6.41,
+     "B": -6.6,
      "A": 2.48
     },
     "ORB-v3-omol": {
-     "B": -6.87,
+     "B": -7.14,
      "A": 2.75
     }
    },
    "delta_e_kcal_mol": {
-    "B": 7.27,
+    "B": 6.83,
     "A": 16.78
    }
   },
@@ -106,21 +106,59 @@
    "tga_residue_pct": 27.7,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": -8.8,
+     "B": -7.41,
      "A": 0.52
     },
     "MACE-OMol": {
-     "B": -2.46,
+     "B": -3.44,
      "A": 1.47
     },
     "ORB-v3-omol": {
-     "B": -1.28,
+     "B": -2.34,
      "A": 2.93
     }
    },
    "delta_e_kcal_mol": {
-    "B": 9.03,
+    "B": 9.01,
     "A": 16.35
+   }
+  },
+  {
+   "name": "[Cu(NHC)(nacac)]",
+   "outcome": "decomposes in TGA",
+   "tga_residue_pct": 16.0,
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -9.45
+    },
+    "MACE-OMol": {
+     "B": -5.12
+    },
+    "ORB-v3-omol": {
+     "B": -5.9
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": 6.97
+   }
+  },
+  {
+   "name": "[Cu(NHC)(nacnac)]",
+   "outcome": "decomposes in TGA",
+   "tga_residue_pct": 16.0,
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -4.15
+    },
+    "MACE-OMol": {
+     "B": -0.97
+    },
+    "ORB-v3-omol": {
+     "B": -2.07
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": 12.27
    }
   },
   {
@@ -139,7 +177,7 @@
     }
    },
    "delta_e_kcal_mol": {
-    "B": 7.59
+    "B": 6.19
    }
   },
   {
@@ -148,17 +186,17 @@
    "tga_residue_pct": 32.9,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": 13.52
+     "B": 6.88
     },
     "MACE-OMol": {
-     "B": 20.17
+     "B": 15.31
     },
     "ORB-v3-omol": {
-     "B": 19.68
+     "B": 14.59
     }
    },
    "delta_e_kcal_mol": {
-    "B": 21.12
+    "B": 13.07
    }
   },
   {
@@ -167,7 +205,7 @@
    "tga_residue_pct": 17.0,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": 10.83
+     "B": 12.23
     },
     "MACE-OMol": {
      "B": 11.42
@@ -186,17 +224,17 @@
    "tga_residue_pct": 29.3,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": -11.07
+     "B": -10.1
     },
     "MACE-OMol": {
-     "B": -8.31
+     "B": -8.51
     },
     "ORB-v3-omol": {
-     "B": -8.54
+     "B": -8.81
     }
    },
    "delta_e_kcal_mol": {
-    "B": -3.48
+    "B": -3.91
    }
   },
   {
@@ -205,17 +243,135 @@
    "tga_residue_pct": null,
    "relative_to_acac": {
     "SevenNet-Omni (MatPES-PBE)": {
-     "B": -7.63
+     "B": -6.25
     },
     "MACE-OMol": {
-     "B": -1.51
+     "B": -2.49
     },
     "ORB-v3-omol": {
-     "B": -1.01
+     "B": -2.07
     }
    },
    "delta_e_kcal_mol": {
-    "B": -0.04
+    "B": -0.06
+   }
+  },
+  {
+   "name": "[Ag(NHC)(nacac)]",
+   "outcome": "decomposes in TGA",
+   "tga_residue_pct": 35.0,
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -10.88
+    },
+    "MACE-OMol": {
+     "B": -7.12
+    },
+    "ORB-v3-omol": {
+     "B": -7.7
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": -4.69
+   }
+  },
+  {
+   "name": "[Ag(NHC)(nacnac)]",
+   "outcome": "decomposes in TGA",
+   "tga_residue_pct": 27.0,
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -7.08
+    },
+    "MACE-OMol": {
+     "B": -3.86
+    },
+    "ORB-v3-omol": {
+     "B": -4.73
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": -0.89
+   }
+  },
+  {
+   "name": "Cu(hfac)(vtms)",
+   "outcome": "used",
+   "tga_residue_pct": null,
+   "coupled_ligand": "hfac-hfac",
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -13.8
+    },
+    "MACE-OMol": {
+     "B": -4.41
+    },
+    "ORB-v3-omol": {
+     "B": -7.81
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": 2.63
+   }
+  },
+  {
+   "name": "Ag(fod)(PEt3)",
+   "outcome": "used",
+   "tga_residue_pct": null,
+   "coupled_ligand": "fod-fod",
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": 5.92
+    },
+    "MACE-OMol": {
+     "B": 7.46
+    },
+    "ORB-v3-omol": {
+     "B": 6.53
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": 12.11
+   }
+  },
+  {
+   "name": "[Cu(sBuAMD)]2",
+   "outcome": "used",
+   "tga_residue_pct": null,
+   "coupled_ligand": "amd-amd",
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -10.7
+    },
+    "MACE-OMol": {
+     "B": -5.78
+    },
+    "ORB-v3-omol": {
+     "B": -5.16
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": 5.72
+   }
+  },
+  {
+   "name": "[Cu(sBuAMD)]2",
+   "outcome": "used",
+   "tga_residue_pct": null,
+   "coupled_ligand": "amd-amd (CH2)",
+   "relative_to_acac": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "B": -28.2
+    },
+    "MACE-OMol": {
+     "B": -20.57
+    },
+    "ORB-v3-omol": {
+     "B": -19.91
+    }
+   },
+   "delta_e_kcal_mol": {
+    "B": -11.77
    }
   }
  ]

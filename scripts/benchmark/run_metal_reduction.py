@@ -11,6 +11,18 @@ M(s) and NHC are the same for every L, so they cancel when complexes of one meta
 Criteria fixed before the run: (1) for Cu the failing maac and dmm lie below the working acac, hfac and fod;
 (2) for the same L, Ag lies below Cu.
 
+Second set (10.3390/chemistry5030138): the same NHC with N-methyl ketoiminate (nacac) and diketiminate (nacnac). The
+authors call them suitable, but the TGA residue (Cu 16 %, Ag 35 and 27 %) is about the metal content, so they decompose
+as dmm and maac do, without an ester. Criterion fixed before the run: (3) both Cu complexes lie below Cu(NHC)(acac) in B
+for all three models. If not, B only sees the ester. PASSED, as (1) and (2) did in B; A failed (1) (LOG.md 2026-12-26).
+
+Third set: DB precursors with other ligands that are used for ALD or CVD. The SevenNet absolute B of the 14 complexes above
+splits at 15 kcal/mol (working >= 16.4, others <= 13.1), but that was seen after the run. Criterion fixed before the run:
+(4) Cu(hfac)(vtms), Ag(fod)(PEt3) and [Cu(sBuAMD)]2 all lie above 15. If one does not, no flag on the absolute value.
+The amidinate has no central CH to couple at, so (4) uses the N-N coupled ligand; coupling at the methyl is a check.
+FAILED: 2.6, 12.1 and 5.7. The strength of the bond to the neutral ligand enters B, so B only ranks anionic ligands L
+of one metal with one neutral ligand; it is not a DB flag.
+
     python scripts/benchmark/run_metal_reduction.py --mode relax                              # main env, GPU, 2 workers
     .venv_mace_orb/Scripts/python scripts/benchmark/run_metal_reduction.py --mode energies    # MACE-OMol, ORB
     python scripts/benchmark/run_metal_reduction.py --mode aggregate
@@ -36,10 +48,32 @@ SERIES_PATH = os.path.join(mlip.PROJECT_ROOT, "database", "external", "literatur
 OMOL = ("MACE-OMol", "ORB-v3-omol")
 WORKERS = 2  # each worker holds its own model copy on the GPU (CLAUDE.md)
 SEEDS = range(1, 9)
+SEEDS_COUPLED = range(1, 25)  # L-L: with 8 seeds a single start found the lowest structure, 5 kcal/mol below the next
 EV_TO_KCAL = 23.060548
 NHC = "CC(C)(C)N1[C]N(C(C)(C)C)C=C1"
 TBU, CF3, C3F7 = "C(C)(C)C", "C(F)(F)F", "C(F)(F)C(F)(F)C(F)(F)F"
-LIGANDS = {"acac": ("C", "C"), "hfac": (CF3, CF3), "fod": (TBU, C3F7), "dmm": ("OC", "OC"), "maac": ("C", "OC")}
+DIKETONATES = {"acac": ("C", "C"), "hfac": (CF3, CF3), "fod": (TBU, C3F7), "dmm": ("OC", "OC"), "maac": ("C", "OC")}
+CARBENE = "[C]1N(C(C)(C)C)C=CN1C(C)(C)C"
+# Second set: complex (k2, then k1 through N or O; [Ag(NHC)(nacac)] is k1 in the crystal), coupled ligand, (TGA residue %)
+N_LIGANDS = {
+    "nacac": (["CC1=CC(C)=[N](C)->[{m}+](<-[O-]1)<-" + CARBENE, "CC(=O)C=C(C)[N-](C)->[{m}+]<-" + CARBENE,
+               "CC(=NC)C=C(C)[O-]->[{m}+]<-" + CARBENE],
+              ["CC(=O)C(C(C)=NC)C(C(C)=O)C(C)=NC", "CC(=O)C(=C(C)NC)C(C(C)=O)=C(C)NC"], {"Cu": 16.0, "Ag": 35.0}),
+    "nacnac": (["CC1=CC(C)=[N](C)->[{m}+](<-[N-]1C)<-" + CARBENE, "CC(=NC)C=C(C)[N-](C)->[{m}+]<-" + CARBENE],
+               ["CC(=NC)C(C(C)=NC)C(C(C)=NC)C(C)=NC", "CC(=NC)C(=C(C)NC)C(C(C)=NC)=C(C)NC"], {"Cu": 16.0, "Ag": 27.0}),
+}
+LIGANDS = (*DIKETONATES, *N_LIGANDS)
+# Third set: name -> (metal, metal atoms, neutral ligand, coupled ligands)
+USED = {"Cu(hfac)(vtms)": ("Cu", 1, "vtms", ["hfac-hfac"]), "Ag(fod)(PEt3)": ("Ag", 1, "PEt3", ["fod-fod"]),
+        "[Cu(sBuAMD)]2": ("Cu", 2, None, ["amd-amd", "amd-amd (CH2)"])}
+USED_SPECIES = {
+    "Cu(hfac)(vtms)": ["C[Si](C)(C)C=C->[Cu+]1<-[O]=C(C=C([O-]->1)C(F)(F)F)C(F)(F)F"], "vtms": ["C=C[Si](C)(C)C"],
+    "Ag(fod)(PEt3)": ["CC[P](CC)(CC)->[Ag+]1<-[O]=C(C=C([O-]->1)C(C)(C)C)C(F)(F)C(F)(F)C(F)(F)F",
+                      "CC[P](CC)(CC)->[Ag+]<-[O-]C(C(C)(C)C)=CC(=O)C(F)(F)C(F)(F)C(F)(F)F"], "PEt3": ["CCP(CC)CC"],
+    "[Cu(sBuAMD)]2": ["CCC(C)N1C(C)=N(C(C)CC)->[Cu]N(C(C)CC)C(C)=N(C(C)CC)->[Cu]1"],
+    "amd-amd": ["CCC(C)N=C(C)N(C(C)CC)N(C(C)CC)C(C)=NC(C)CC"],
+    "amd-amd (CH2)": ["CCC(C)N=C(NC(C)CC)CCC(=NC(C)CC)NC(C)CC"],
+}
 
 _CALC = None
 
@@ -49,13 +83,17 @@ def species():
     with open(SERIES_PATH, encoding="utf-8") as fh:
         series = {r["name"]: r["relax_smiles"] for r in json.load(fh)["records"] if r["series"].startswith("S07")}
     out = {"NHC": [NHC]}
-    for lig, (a, b) in LIGANDS.items():
+    for lig, (a, b) in DIKETONATES.items():
         for m in ("Cu", "Ag"):
             out[f"{m}(NHC)({lig})"] = [series[f"[{m}(NHC)({lig})]"]]
         out[f"Cu({lig})2"] = [f"O=1->[Cu+2]2(<-[O-]C({b})=CC=1{a})<-[O]=C({a})C=C({b})[O-]->2"]
         out[f"{lig}-{lig}"] = [f"O=C({a})C(C(=O){b})C(C(=O){a})C(=O){b}",
                                *(f"O=C({p})C(=C(O){q})C(=C(O){q})C(=O){p}" for p, q in dict.fromkeys([(a, b), (b, a)]))]
-    return out
+    for lig, (complexes, coupled, _) in N_LIGANDS.items():
+        for m in ("Cu", "Ag"):
+            out[f"{m}(NHC)({lig})"] = [s.format(m=m) for s in complexes]
+        out[f"{lig}-{lig}"] = coupled
+    return {**out, **USED_SPECIES}
 
 
 def bonds_kept(mol, pos, metals=("Cu", "Ag")):
@@ -112,9 +150,12 @@ def _solid_one(metal):
 
 
 def run_relax():
-    jobs = [(k, s, seed) for k, smis in species().items() for s in smis for seed in SEEDS]
-    with ProcessPoolExecutor(WORKERS, initializer=_init_worker) as pool, open(GEOM_CKPT, "w", encoding="utf-8") as fh:
-        futs = [pool.submit(_solid_one, m) for m in ("Cu", "Ag")] + [pool.submit(_relax_one, *j) for j in jobs]
+    done = {(r["key"], r.get("smiles"), r.get("seed")) for r in (_geoms() if os.path.exists(GEOM_CKPT) else [])}
+    jobs = [(k, s, seed) for k, smis in species().items() for s in smis
+            for seed in (SEEDS_COUPLED if k in {f"{lig}-{lig}" for lig in LIGANDS} | set(USED_SPECIES) else SEEDS) if (k, s, seed) not in done]
+    with ProcessPoolExecutor(WORKERS, initializer=_init_worker) as pool, open(GEOM_CKPT, "a", encoding="utf-8") as fh:
+        futs = [pool.submit(_solid_one, m) for m in ("Cu", "Ag") if (m, None, None) not in done]
+        futs += [pool.submit(_relax_one, *j) for j in jobs]
         for n, fut in enumerate(as_completed(futs), start=1):
             r = fut.result()
             if r is not None:
@@ -144,11 +185,16 @@ def run_energies():
         fh.writelines(json.dumps(o) + "\n" for o in out)
 
 
+def oxidation_energy(e, solid, name, n_metal, neutral, coupled):
+    """Reaction B in eV per metal atom from the energies ``e`` (eV) by species key."""
+    return solid + (e[neutral] if neutral else 0.0) + 0.5 * e[coupled] - e[name] / n_metal
+
+
 def reaction_energies(e, solid, metal, lig):
     """{"A": ..., "B": ...} in eV per metal atom from the energies ``e`` (eV) by species key."""
     start = e[f"{metal}(NHC)({lig})"]
-    out = {"B": solid + e["NHC"] + 0.5 * e[f"{lig}-{lig}"] - start}
-    if metal == "Cu":
+    out = {"B": oxidation_energy(e, solid, f"{metal}(NHC)({lig})", 1, "NHC", f"{lig}-{lig}")}
+    if metal == "Cu" and lig in DIKETONATES:
         out["A"] = 0.5 * solid + 0.5 * e[f"Cu({lig})2"] + e["NHC"] - start
     return out
 
@@ -170,14 +216,25 @@ def run_aggregate():
     out = []
     for metal in ("Cu", "Ag"):
         for lig in LIGANDS:
-            r = lit[f"[{metal}(NHC)({lig})]"]
-            rec = {"name": r["name"], "outcome": r["outcome_verified"], "tga_residue_pct": r["tga_residue_pct"], "relative_to_acac": {}}
+            name = f"[{metal}(NHC)({lig})]"
+            r = lit.get(name) or {"outcome_verified": "decomposes in TGA", "tga_residue_pct": N_LIGANDS[lig][2][metal]}
+            rec = {"name": name, "outcome": r["outcome_verified"], "tga_residue_pct": r["tga_residue_pct"], "relative_to_acac": {}}
             for model, e in best.items():
                 s = solid[metal]["e_ev"] if model == mlip.label() else 0.0
                 de, ref = reaction_energies(e, s, metal, lig), reaction_energies(e, s, metal, "acac")
                 rec["relative_to_acac"][model] = {k: round((v - ref[k]) * EV_TO_KCAL, 2) for k, v in de.items()}
                 if model == mlip.label():
                     rec["delta_e_kcal_mol"] = {k: round(v * EV_TO_KCAL, 2) for k, v in de.items()}
+            out.append(rec)
+    for name, (metal, n_metal, neutral, coupled) in USED.items():
+        for c in coupled:
+            rec = {"name": name, "outcome": "used", "tga_residue_pct": None, "coupled_ligand": c, "relative_to_acac": {}}
+            for model, e in best.items():
+                s = solid[metal]["e_ev"] if model == mlip.label() else 0.0
+                de, ref = oxidation_energy(e, s, name, n_metal, neutral, c), reaction_energies(e, s, metal, "acac")["B"]
+                rec["relative_to_acac"][model] = {"B": round((de - ref) * EV_TO_KCAL, 2)}
+                if model == mlip.label():
+                    rec["delta_e_kcal_mol"] = {"B": round(de * EV_TO_KCAL, 2)}
             out.append(rec)
     meta = {"description": "Delta E (kcal/mol per metal atom) of A: M(NHC)L -> 1/2 M(s) + 1/2 ML2 + NHC and B: M(NHC)L -> "
                            "M(s) + NHC + 1/2 L-L. delta_e_kcal_mol: SevenNet-Omni.",

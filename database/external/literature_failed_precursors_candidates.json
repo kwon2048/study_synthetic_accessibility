@@ -36,10 +36,10 @@
     },
     "verified": "2026-12-22",
     "label_verified_counts": {
-      "conditional": 29,
+      "conditional": 31,
       "insufficient": 11,
       "negative": 41,
-      "not_failure": 16,
+      "not_failure": 14,
       "unverified": 7
     },
     "label_transitions": {
@@ -3291,22 +3291,32 @@
       ],
       "verified_fulltext": true,
       "verification": {
-        "label_verified": "not_failure",
+        "label_verified": "conditional",
         "confidence": "high",
-        "rationale": "Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.",
+        "rationale": "Fails: in TGA at atmospheric pressure both leave 16 %, about the Cu content (18 %), which the authors attribute to decomposition during evaporation. Works: the NacNacMe complex sublimed at 110 degC and 1 mbar with little residue. The authors propose both for MOCVD; no deposition was tested.",
         "evidence": [
           {
             "bib_key": "selvakumar2023NHCCuAg",
-            "page": 15,
-            "quote": "are suitable candidates for precursors for the MOCVD"
+            "page": 14,
+            "quote": "a considerable amount of residual mass is observed"
+          },
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 14,
+            "quote": "pressure with minimal residue left behind"
           },
           {
             "bib_key": "selvakumar2023NHCCuAg",
             "page": 15,
-            "quote": "very interesting as a precursor in ALD"
+            "quote": "likely from thermal decomposition during evaporation"
+          },
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 15,
+            "quote": "are suitable candidates for precursors for the MOCVD"
           }
         ],
-        "notes": "Third pass (2026-12-22): 'judged MOCVD-only, not ALD' contradicted the paper and was removed."
+        "notes": "Third pass (2026-12-22): 'judged MOCVD-only, not ALD' contradicted the paper and was removed. 2026-12-26: not_failure -> conditional; the earlier label followed the conclusion of the paper and not its TGA data. The text (p. 14) and the conclusion (p. 15) name different Cu complexes as the one that sublimed; the SI spectrum after sublimation is of the NacNacMe one."
       }
     },
     {
@@ -3328,17 +3338,32 @@
       ],
       "verified_fulltext": true,
       "verification": {
-        "label_verified": "not_failure",
-        "confidence": "high",
-        "rationale": "Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.",
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Fails: both decompose during evaporation (from 139-140 degC, exothermic); the residue is 27 % (= Ag content 28 %) and 35 %. The authors propose them for MOCVD at low substrate temperature because they decompose; no deposition was tested.",
         "evidence": [
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 13,
+            "quote": "a decomposition event starting at 140"
+          },
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 14,
+            "quote": "the prominent decomposition event likely leads to a high residual mass of 27%"
+          },
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 15,
+            "quote": "likely from thermal decomposition during evaporation"
+          },
           {
             "bib_key": "selvakumar2023NHCCuAg",
             "page": 15,
             "quote": "are suitable candidates for precursors for the MOCVD"
           }
         ],
-        "notes": "Third pass (2026-12-22): citation completed (authors, first page 2038); duplicate source entry (same paper) removed."
+        "notes": "Third pass (2026-12-22): citation completed (authors, first page 2038); duplicate source entry (same paper) removed. 2026-12-26: not_failure -> conditional; the earlier label followed the conclusion of the paper and not its TGA data."
       }
     },
     {

@@ -30,8 +30,8 @@ The third pass re-read every quote in its context and searched other papers for 
 | verified label | records |
 | :--- | ---: |
 | negative | 41 |
-| conditional | 29 |
-| not_failure | 16 |
+| conditional | 31 |
+| not_failure | 14 |
 | insufficient | 11 |
 | unverified | 7 |
 | total | 104 |
@@ -39,8 +39,8 @@ The third pass re-read every quote in its context and searched other papers for 
 | first pass -> verified | records |
 | :--- | ---: |
 | negative -> negative | 37 |
-| conditional -> conditional | 21 |
-| conditional -> not_failure | 16 |
+| conditional -> conditional | 23 |
+| conditional -> not_failure | 14 |
 | conditional -> insufficient | 8 |
 | negative -> conditional | 8 |
 | conditional -> negative | 4 |
@@ -48,7 +48,7 @@ The third pass re-read every quote in its context and searched other papers for 
 | conditional -> unverified | 3 |
 | negative -> insufficient | 3 |
 
-### Records whose label changed (46)
+### Records whose label changed (44)
 
 | id | compound | first pass | verified | confidence |
 | :--- | :--- | :--- | :--- | :--- |
@@ -87,8 +87,6 @@ The third pass re-read every quote in its context and searched other papers for 
 | [LITNEG-079](#litneg-079) | [Ce(dpdmg)3] and [Yb(dpdmg)3] | conditional | **not_failure** | high |
 | [LITNEG-080](#litneg-080) | [Ce(beamd)3] (asymmetric tBu/Et amidinate) | conditional | **insufficient** | medium |
 | [LITNEG-084](#litneg-084) | [Sr(ddemamb)(tmhd)]2 | conditional | **negative** | medium |
-| [LITNEG-087](#litneg-087) | [Cu(tBuNHC)(NacNacMe)] and [Cu(tBuNHC)(NacacMe)] | conditional | **not_failure** | high |
-| [LITNEG-088](#litneg-088) | [Ag(tBuNHC)(NacNacMe)] and [Ag(tBuNHC)(NacacMe)] | conditional | **not_failure** | high |
 | [LITNEG-090](#litneg-090) | La(iPrCp)3 | conditional | **not_failure** | medium |
 | [LITNEG-092](#litneg-092) | Zr(NMe2)4 (TDMAZ) | conditional | **not_failure** | high |
 | [LITNEG-097](#litneg-097) | (MeCp)2ZrMe2 (bis(methylcyclopentadienyl)dimethylzirconium) | negative | **unverified** | - |
@@ -1016,25 +1014,30 @@ Why: Review: the trisguanidinate gave the lowest-quality InN films and decompose
 ### LITNEG-087
 
 **[Cu(tBuNHC)(NacNacMe)] and [Cu(tBuNHC)(NacacMe)]** (Cu)  
-First pass: conditional -> verified: **not_failure**, confidence: high
+First pass: conditional -> verified: **conditional**, confidence: high
 
-Why: Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.
+Why: Fails: in TGA at atmospheric pressure both leave 16 %, about the Cu content (18 %), which the authors attribute to decomposition during evaporation. Works: the NacNacMe complex sublimed at 110 degC and 1 mbar with little residue. The authors propose both for MOCVD; no deposition was tested.
 
+- `selvakumar2023NHCCuAg`, p. 14, `pdf/selvakumar2023NHCCuAg.pdf`: "a considerable amount of residual mass is observed"
+- `selvakumar2023NHCCuAg`, p. 14, `pdf/selvakumar2023NHCCuAg.pdf`: "pressure with minimal residue left behind"
+- `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "likely from thermal decomposition during evaporation"
 - `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "are suitable candidates for precursors for the MOCVD"
-- `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "very interesting as a precursor in ALD"
 
-Note: Third pass (2026-12-22): 'judged MOCVD-only, not ALD' contradicted the paper and was removed.
+Note: Third pass (2026-12-22): 'judged MOCVD-only, not ALD' contradicted the paper and was removed. 2026-12-26: not_failure -> conditional; the earlier label followed the conclusion of the paper and not its TGA data. The text (p. 14) and the conclusion (p. 15) name different Cu complexes as the one that sublimed; the SI spectrum after sublimation is of the NacNacMe one.
 
 ### LITNEG-088
 
 **[Ag(tBuNHC)(NacNacMe)] and [Ag(tBuNHC)(NacacMe)]** (Ag)  
-First pass: conditional -> verified: **not_failure**, confidence: high
+First pass: conditional -> verified: **conditional**, confidence: medium
 
-Why: Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.
+Why: Fails: both decompose during evaporation (from 139-140 degC, exothermic); the residue is 27 % (= Ag content 28 %) and 35 %. The authors propose them for MOCVD at low substrate temperature because they decompose; no deposition was tested.
 
+- `selvakumar2023NHCCuAg`, p. 13, `pdf/selvakumar2023NHCCuAg.pdf`: "a decomposition event starting at 140"
+- `selvakumar2023NHCCuAg`, p. 14, `pdf/selvakumar2023NHCCuAg.pdf`: "the prominent decomposition event likely leads to a high residual mass of 27%"
+- `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "likely from thermal decomposition during evaporation"
 - `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "are suitable candidates for precursors for the MOCVD"
 
-Note: Third pass (2026-12-22): citation completed (authors, first page 2038); duplicate source entry (same paper) removed.
+Note: Third pass (2026-12-22): citation completed (authors, first page 2038); duplicate source entry (same paper) removed. 2026-12-26: not_failure -> conditional; the earlier label followed the conclusion of the paper and not its TGA data.
 
 ### LITNEG-089
 
@@ -1352,9 +1355,14 @@ Open one file and check all its quotes in page order.
 
 **`pdf/selvakumar2023NHCCuAg.pdf`**: In Pursuit of Next Generation N-Heterocyclic Carbene-Stabilized Copper and Silver Precursors for Metalorganic Chemical Vapor Deposition and Atomic Layer Deposition Processes (2023)  
 - p. 2, LITNEG-089: "reported to disproportionate upon vaporizing at higher temperatures"
+- p. 13, LITNEG-088: "a decomposition event starting at 140"
+- p. 14, LITNEG-087: "a considerable amount of residual mass is observed"
+- p. 14, LITNEG-087: "pressure with minimal residue left behind"
+- p. 14, LITNEG-088: "the prominent decomposition event likely leads to a high residual mass of 27%"
 - p. 15, LITNEG-087: "are suitable candidates for precursors for the MOCVD"
-- p. 15, LITNEG-087: "very interesting as a precursor in ALD"
+- p. 15, LITNEG-087: "likely from thermal decomposition during evaporation"
 - p. 15, LITNEG-088: "are suitable candidates for precursors for the MOCVD"
+- p. 15, LITNEG-088: "likely from thermal decomposition during evaporation"
 
 **`pdf/seo2026CeO2ALD.pdf`**: Comparative Growth and Functional Integration of CeO2 Films via Plasma-Enhanced and Thermal ALD Using a Tailored Cerium Precursor for Artificial Synaptic Devices (2026)  
 - p. 2, LITNEG-093: "suffers from limited thermal stability and a high residue"

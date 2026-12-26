@@ -408,4 +408,17 @@
 - `run_metal_reduction.py`: 224 relaxations (28 SMILES, 8 seeds, fmax 0.02, 2 workers, 1.6 GB), MACE-OMol/ORB single points on every conformer, solids with relaxed cell (Cu 3.627, Ag 4.151 A). No structure gained a bond.
 - B, M(NHC)L -> M(s) + NHC + 1/2 L-L, SevenNet absolute (kcal/mol): Cu acac 17.8, hfac 29.6, fod 28.7, dmm 7.3, maac 9.0; Ag 7.6, 21.1, 18.4, -3.5, 0.0. Criterion for Cu passed by all three models; smallest margin maac below acac 1.3 (ORB), 2.5 (MACE), 8.8 (SevenNet, its maac-maac minimum was found by one start only).
 - A, disproportionation to Cu(s) + Cu(II)L2: dmm and maac lie 0.5 to 2.9 above acac in every model, criterion not passed.
-- All Ag residues are near or above the metal content (fod 17.0 against 18.5 wt% Ag, others 29 to 40 against 22 to 28), so the residue does not rank the Ag complexes.
+- All Ag residues are near or above the metal content (fod 17.0 against 18.5 wt% Ag, others 29 to 40 against 22 to 28), so the residue does not rank the Ag complexes. The DSC order of the paper does (next entry).
+
+## 2026-12-26 — reduction to the metal, second set without an ester; more starts for the coupled ligands
+
+- Added Cu/Ag(NHC) with N-methyl ketoiminate (nacac) and diketiminate (nacnac), 10.3390/chemistry5030138. TGA residue Cu 16 %, Ag 35 and 27 %, about the metal content: they decompose. First taken as working compounds from the conclusion of the paper; corrected from its TGA data before the run. LITNEG-087/088 changed from not_failure to conditional: the Cu(nacnac) complex sublimes at 110 C and 1 mbar with little residue, so the failure is that of the TGA at atmospheric pressure. `verify_failed_precursor_evidence.py --build`: 134/134 quotes.
+- L-L with 24 instead of 8 seeds (384 relaxations in all, 36 min for the added ones): hfac-hfac 16.1 lower with SevenNet (9.7 MACE, 10.2 ORB), acac-acac 2.8 (SevenNet), maac-maac 2.0 and nacnac-nacnac 1.8 (MACE), others below 1. These values replace those of the entry above.
+- B relative to Cu acac (SevenNet / MACE / ORB): dmm -9.6 / -6.6 / -7.1, nacac -9.5 / -5.1 / -5.9, maac -7.4 / -3.4 / -2.3, nacnac -4.2 / -1.0 / -2.1, hfac 5.2 / 12.9 / 12.7, fod 12.3 / 10.9 / 10.4. Criterion passed: the 4 decomposing complexes lie below the 3 working ones in every model.
+- SevenNet absolute B: Cu 16.4 (acac), 21.6, 28.7 against 6.8 to 12.3; Ag fod 18.4 against hfac 13.1, acac 6.2, nacnac -0.9, maac -0.1, dmm -3.9, nacac -4.7. DSC order of the paper for Ag: fod > hfac > acac > dmm, maac not isolable.
+
+## 2026-12-26 — reduction to the metal, absolute boundary on precursors in use: failed
+
+- Criterion fixed before the run: Cu(hfac)(vtms), Ag(fod)(PEt3) and [Cu(sBuAMD)]2 lie above 15 kcal/mol in SevenNet B, the value that splits the 14 NHC complexes. Result 2.6, 12.1 and 5.7 (N-N coupled amidinate; -11.8 when coupled at the methyl): failed. No DB flag (`docs/physics_filter_ideas.md` item 9).
+- Relative to the NHC acac complex of the same metal (SevenNet / MACE / ORB): -13.8 / -4.4 / -7.8, 5.9 / 7.5 / 6.5, -10.7 / -5.8 / -5.2.
+- 192 relaxations (8 SMILES, 24 seeds), all kept their bonds; vinylsilane eta2 (Cu-C 2.00, 2.01 A), Cu-Cu 2.41 A. The lowest [Cu(sBuAMD)]2 and N-N coupled conformers were each found by one start (next 3.2 and 2.3 higher), far less than the 9 missing to the boundary.
