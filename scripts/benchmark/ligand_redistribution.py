@@ -157,8 +157,12 @@ def _assemble(metal: Chem.Atom, pieces: List[Dict[str, Any]]) -> Optional[str]:
     return smi if Chem.MolFromSmiles(smi) is not None else None
 
 
-def enumerate_redistribution(smiles: str) -> Dict[str, Any]:
-    """Return the balanced redistribution reaction for ``smiles`` or a skip reason."""
+def enumerate_redistribution(smiles: str, one_step: bool = False) -> Dict[str, Any]:
+    """Return the balanced redistribution reaction for ``smiles`` or a skip reason.
+
+    ``one_step``: exchange one ligand between two molecules, 2 M(A)_a(B)_b -> M(A)_{a+1}(B)_{b-1} + M(A)_{a-1}(B)_{b+1},
+    instead of the split into the homoleptics (the same reaction when a = b = 1).
+    """
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return {"applicable": False, "reason": "invalid_smiles"}
@@ -196,11 +200,18 @@ def enumerate_redistribution(smiles: str) -> Dict[str, Any]:
     n_tot = sum(counts.values())
     spectators = [p for p in pieces if not (p["type"] == "X" and p["charge"] == q and p["key"] in counts)]
     products = []
-    for key, n_i in sorted(counts.items()):
-        smi = _assemble(center, spectators + [piece_by_key[key]] * n_tot)
+    if one_step:
+        if len(counts) != 2:
+            return {"applicable": False, "reason": "more_than_two_ligand_types", "center": c_sym}
+        (a, n_a), (b, n_b) = sorted(counts.items())
+        targets = [(a, 1, 0.5, [a] * (n_a + 1) + [b] * (n_b - 1)), (b, 1, 0.5, [a] * (n_a - 1) + [b] * (n_b + 1))]
+    else:
+        targets = [(key, n_i, n_i / n_tot, [key] * n_tot) for key, n_i in sorted(counts.items())]
+    for key, n_i, coef, ligands in targets:
+        smi = _assemble(center, spectators + [piece_by_key[k] for k in ligands])
         if smi is None:
             return {"applicable": False, "reason": "homoleptic_build_failed", "center": c_sym}
-        products.append({"ligand": key, "n": n_i, "coef": n_i / n_tot, "smiles": smi})
+        products.append({"ligand": key, "n": n_i, "coef": coef, "smiles": smi})
     het = _assemble(center, pieces)
     mult = math.factorial(n_tot) / math.prod(math.factorial(n) for n in counts.values())
     return {

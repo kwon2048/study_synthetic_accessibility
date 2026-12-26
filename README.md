@@ -188,6 +188,7 @@ synth_acc/
 │       ├── run_literature_matched_series.py # BDE_min and simple dimer of the 78 matched-series compounds (single model), --write stores them
 │       ├── run_neutral_ligand_loss.py  # temperature at which a complex loses a neutral ligand (CO, PF3, amine, ...): frequencies, three-model energies
 │       ├── run_fragment_association.py # dimer energy of the fragment left by a neutral ligand (validation not passed, not a criterion)
+│       ├── run_redistribution_step.py  # one-step ligand redistribution against the reported Sn, In, Ga cases (low value = possible only; not a DB flag)
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── summarize_literature_matched_series.py # summary of literature_matched_series_eval.json from its stored per-record values
 │       ├── run_patent_expansion_sevenn.py # SevenNet-0 LBFGS relaxation, BDE, Dimer & dEf/vM enrichment for 38 expansion candidates

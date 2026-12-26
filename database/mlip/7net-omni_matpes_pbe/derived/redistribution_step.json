@@ -1,0 +1,376 @@
+{
+ "metadata": {
+  "description": "Delta E (kcal/mol per mol of the starting complex) of the one-step redistribution 2 M(A)a(B)b -> M(A)a+1(B)b-1 + M(A)a-1(B)b+1.",
+  "script": "scripts/benchmark/run_redistribution_step.py"
+ },
+ "records": [
+  {
+   "name": "MeSn(NMe2)3",
+   "center": "Sn",
+   "reported": "from about 45 C",
+   "smiles": "C[N](C)[Sn]([CH3])([N](C)C)[N](C)C",
+   "products": [
+    "C[N](C)[Sn]([N](C)C)([N](C)C)[N](C)C",
+    "C[N](C)[Sn]([CH3])([CH3])[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 0.37,
+    "MACE-OMol": 0.12,
+    "ORB-v3-omol": 0.29
+   },
+   "median_kcal_mol": 0.29
+  },
+  {
+   "name": "iPrSn(NMe2)3",
+   "center": "Sn",
+   "reported": "from about 110 C",
+   "smiles": "C[CH](C)[Sn]([N](C)C)([N](C)C)[N](C)C",
+   "products": [
+    "C[CH](C)[Sn]([CH](C)C)([N](C)C)[N](C)C",
+    "C[N](C)[Sn]([N](C)C)([N](C)C)[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 0.78,
+    "MACE-OMol": 0.77,
+    "ORB-v3-omol": 0.81
+   },
+   "median_kcal_mol": 0.78
+  },
+  {
+   "name": "tBuSn(NMe2)3",
+   "center": "Sn",
+   "reported": "at higher temperature than iPr",
+   "smiles": "C[N](C)[Sn]([N](C)C)([N](C)C)[C](C)(C)C",
+   "products": [
+    "C[N](C)[Sn]([N](C)C)([C](C)(C)C)[C](C)(C)C",
+    "C[N](C)[Sn]([N](C)C)([N](C)C)[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": -0.11,
+    "MACE-OMol": -0.74,
+    "ORB-v3-omol": 0.05
+   },
+   "median_kcal_mol": -0.11
+  },
+  {
+   "name": "Cp(NMe2)3Zr",
+   "center": "Zr",
+   "reported": null,
+   "smiles": "C[N](C)[Zr]([CH]1C=CC=C1)([N](C)C)[N](C)C",
+   "products": [
+    "C[N](C)[Zr]([CH]1C=CC=C1)([CH]1C=CC=C1)[N](C)C",
+    "C[N](C)[Zr]([N](C)C)([N](C)C)[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.04,
+    "MACE-OMol": 2.9,
+    "ORB-v3-omol": 2.7
+   },
+   "median_kcal_mol": 2.7
+  },
+  {
+   "name": "CpTi(NMe2)3",
+   "center": "Ti",
+   "reported": null,
+   "smiles": "C[N](C)[Ti]([CH]1C=CC=C1)([N](C)C)[N](C)C",
+   "products": [
+    "C[N](C)[Ti]([CH]1C=CC=C1)([CH]1C=CC=C1)[N](C)C",
+    "C[N](C)[Ti]([N](C)C)([N](C)C)[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 5.97,
+    "MACE-OMol": 7.67,
+    "ORB-v3-omol": 6.53
+   },
+   "median_kcal_mol": 6.53
+  },
+  {
+   "name": "tBuSn(OiPr)3",
+   "center": "Sn",
+   "reported": null,
+   "smiles": "CC(C)[O][Sn]([O]C(C)C)([O]C(C)C)[C](C)(C)C",
+   "products": [
+    "CC(C)[O][Sn]([O]C(C)C)([C](C)(C)C)[C](C)(C)C",
+    "CC(C)[O][Sn]([O]C(C)C)([O]C(C)C)[O]C(C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.12,
+    "MACE-OMol": 2.24,
+    "ORB-v3-omol": 2.77
+   },
+   "median_kcal_mol": 2.24
+  },
+  {
+   "name": "In(PrNMe2)Me2",
+   "center": "In",
+   "reported": null,
+   "smiles": "CN(C)CC[CH2][In]([CH3])[CH3]",
+   "products": [
+    "CN(C)CC[CH2][In]([CH3])[CH2]CCN(C)C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.62,
+    "MACE-OMol": 3.66,
+    "ORB-v3-omol": 4.18
+   },
+   "median_kcal_mol": 3.66
+  },
+  {
+   "name": "InEt2(N(SiMe3)2)",
+   "center": "In",
+   "reported": null,
+   "smiles": "C[CH2][In]([CH2]C)[N]([Si](C)(C)C)[Si](C)(C)C",
+   "products": [
+    "C[CH2][In]([CH2]C)[CH2]C",
+    "C[CH2][In]([N]([Si](C)(C)C)[Si](C)(C)C)[N]([Si](C)(C)C)[Si](C)(C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.21,
+    "MACE-OMol": 1.6,
+    "ORB-v3-omol": 0.93
+   },
+   "median_kcal_mol": 1.6
+  },
+  {
+   "name": "InMe2(edpa)",
+   "center": "In",
+   "reported": null,
+   "smiles": "CCO[N](C(=O)C(C)(C)C)[In]([CH3])[CH3]",
+   "products": [
+    "CCO[N](C(=O)C(C)(C)C)[In]([CH3])[N](OCC)C(=O)C(C)(C)C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 3.38,
+    "MACE-OMol": 3.87,
+    "ORB-v3-omol": 4.11
+   },
+   "median_kcal_mol": 3.87
+  },
+  {
+   "name": "GaEt2Cl",
+   "center": "Ga",
+   "reported": null,
+   "smiles": "C[CH2][Ga]([Cl])[CH2]C",
+   "products": [
+    "C[CH2][Ga]([CH2]C)[CH2]C",
+    "C[CH2][Ga]([Cl])[Cl]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 4.34,
+    "MACE-OMol": 4.16,
+    "ORB-v3-omol": 4.01
+   },
+   "median_kcal_mol": 4.16
+  },
+  {
+   "name": "InEtMe2",
+   "center": "In",
+   "reported": "equilibrium mixture",
+   "smiles": "C[CH2][In]([CH3])[CH3]",
+   "products": [
+    "C[CH2][In]([CH3])[CH2]C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 0.07,
+    "MACE-OMol": 0.05,
+    "ORB-v3-omol": 0.09
+   },
+   "median_kcal_mol": 0.07
+  },
+  {
+   "name": "GaEt2Me",
+   "center": "Ga",
+   "reported": "fast exchange",
+   "smiles": "C[CH2][Ga]([CH3])[CH2]C",
+   "products": [
+    "C[CH2][Ga]([CH2]C)[CH2]C",
+    "C[CH2][Ga]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 0.17,
+    "MACE-OMol": 0.03,
+    "ORB-v3-omol": 0.0
+   },
+   "median_kcal_mol": 0.03
+  },
+  {
+   "name": "GaMe2(NtBu(CH2)2NMe2)",
+   "center": "Ga",
+   "reported": null,
+   "smiles": "CN(C)CC[N]([Ga]([CH3])[CH3])C(C)(C)C",
+   "products": [
+    "CN(C)CC[N]([Ga]([CH3])[N](CCN(C)C)C(C)(C)C)C(C)(C)C",
+    "[CH3][Ga]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 7.83,
+    "MACE-OMol": 9.71,
+    "ORB-v3-omol": 10.58
+   },
+   "median_kcal_mol": 9.71
+  },
+  {
+   "name": "GaMe2(OiPr)",
+   "center": "Ga",
+   "reported": null,
+   "smiles": "CC(C)[O][Ga]([CH3])[CH3]",
+   "products": [
+    "CC(C)[O][Ga]([CH3])[O]C(C)C",
+    "[CH3][Ga]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 1.86,
+    "MACE-OMol": 1.64,
+    "ORB-v3-omol": 1.94
+   },
+   "median_kcal_mol": 1.86
+  },
+  {
+   "name": "GaMe2NH2",
+   "center": "Ga",
+   "reported": null,
+   "smiles": "[CH3][Ga]([CH3])[NH2]",
+   "products": [
+    "[CH3][Ga]([CH3])[CH3]",
+    "[CH3][Ga]([NH2])[NH2]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.06,
+    "MACE-OMol": 2.56,
+    "ORB-v3-omol": 1.85
+   },
+   "median_kcal_mol": 2.06
+  },
+  {
+   "name": "In(NMe2)Me2",
+   "center": "In",
+   "reported": null,
+   "smiles": "C[N](C)[In]([CH3])[CH3]",
+   "products": [
+    "C[N](C)[In]([CH3])[N](C)C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.32,
+    "MACE-OMol": 3.24,
+    "ORB-v3-omol": 2.7
+   },
+   "median_kcal_mol": 2.7
+  },
+  {
+   "name": "In(dmamp)2(OiPr)",
+   "center": "In",
+   "reported": null,
+   "smiles": "CC(C)[O][In]([O]C(C)(C)CN(C)C)[O]C(C)(C)CN(C)C",
+   "products": [
+    "CC(C)[O][In]([O]C(C)C)[O]C(C)(C)CN(C)C",
+    "CN(C)CC(C)(C)[O][In]([O]C(C)(C)CN(C)C)[O]C(C)(C)CN(C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": -1.55,
+    "MACE-OMol": -2.76,
+    "ORB-v3-omol": -2.52
+   },
+   "median_kcal_mol": -2.52
+  },
+  {
+   "name": "InClMe2",
+   "center": "In",
+   "reported": null,
+   "smiles": "[CH3][In]([CH3])[Cl]",
+   "products": [
+    "[CH3][In]([Cl])[Cl]",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 3.95,
+    "MACE-OMol": 4.19,
+    "ORB-v3-omol": 4.47
+   },
+   "median_kcal_mol": 4.19
+  },
+  {
+   "name": "InMe2(NtBu(CH2)2NMe2)",
+   "center": "In",
+   "reported": null,
+   "smiles": "CN(C)CC[N]([In]([CH3])[CH3])C(C)(C)C",
+   "products": [
+    "CN(C)CC[N]([In]([CH3])[N](CCN(C)C)C(C)(C)C)C(C)(C)C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 7.5,
+    "MACE-OMol": 7.91,
+    "ORB-v3-omol": 9.38
+   },
+   "median_kcal_mol": 7.91
+  },
+  {
+   "name": "InMe2(tBuAMD)",
+   "center": "In",
+   "reported": null,
+   "smiles": "CC(=NC(C)(C)C)[N]([In]([CH3])[CH3])C(C)(C)C",
+   "products": [
+    "CC(=NC(C)(C)C)[N]([In]([CH3])[N](C(C)=NC(C)(C)C)C(C)(C)C)C(C)(C)C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 7.49,
+    "MACE-OMol": 6.89,
+    "ORB-v3-omol": 7.98
+   },
+   "median_kcal_mol": 7.49
+  },
+  {
+   "name": "CpHf(NMe2)3 (HyALD)",
+   "center": "Hf",
+   "reported": null,
+   "smiles": "C[N](C)[Hf]([CH]1C=CC=C1)([N](C)C)[N](C)C",
+   "products": [
+    "C[N](C)[Hf]([CH]1C=CC=C1)([CH]1C=CC=C1)[N](C)C",
+    "C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.73,
+    "MACE-OMol": 3.41,
+    "ORB-v3-omol": 3.03
+   },
+   "median_kcal_mol": 3.03
+  },
+  {
+   "name": "MeCpHf(NMe2)3",
+   "center": "Hf",
+   "reported": null,
+   "smiles": "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C",
+   "products": [
+    "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([N](C)C)[N](C)C",
+    "C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 2.89,
+    "MACE-OMol": 3.66,
+    "ORB-v3-omol": 2.89
+   },
+   "median_kcal_mol": 2.89
+  },
+  {
+   "name": "InMe2(NtBu(CH2)2(CH3)2OMe)",
+   "center": "In",
+   "reported": null,
+   "smiles": "COC(C)(C)C[N]([In]([CH3])[CH3])C(C)(C)C",
+   "products": [
+    "COC(C)(C)C[N]([In]([CH3])[N](CC(C)(C)OC)C(C)(C)C)C(C)(C)C",
+    "[CH3][In]([CH3])[CH3]"
+   ],
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 6.38,
+    "MACE-OMol": 5.85,
+    "ORB-v3-omol": 6.07
+   },
+   "median_kcal_mol": 6.07
+  }
+ ]
+}

@@ -422,3 +422,11 @@
 - Criterion fixed before the run: Cu(hfac)(vtms), Ag(fod)(PEt3) and [Cu(sBuAMD)]2 lie above 15 kcal/mol in SevenNet B, the value that splits the 14 NHC complexes. Result 2.6, 12.1 and 5.7 (N-N coupled amidinate; -11.8 when coupled at the methyl): failed. No DB flag (`docs/physics_filter_ideas.md` item 9).
 - Relative to the NHC acac complex of the same metal (SevenNet / MACE / ORB): -13.8 / -4.4 / -7.8, 5.9 / 7.5 / 6.5, -10.7 / -5.8 / -5.2.
 - 192 relaxations (8 SMILES, 24 seeds), all kept their bonds; vinylsilane eta2 (Cu-C 2.00, 2.01 A), Cu-Cu 2.41 A. The lowest [Cu(sBuAMD)]2 and N-N coupled conformers were each found by one start (next 3.2 and 2.3 higher), far less than the 9 missing to the boundary.
+
+## 2026-12-26 — ligand redistribution: stored values checked, one-step reaction does not follow the reported order
+
+- Stored split into the homoleptics (`ligand_redistribution.json`): SMILES equal the DB, 27 reactions, all species converged. Four tris-chelate products have an open dative arm; more starts lower the SevenNet value by at most 1.0 (InMe2(NtBu(CH2)2NMe2) 13.9 -> 12.8, InMe2(NtBu...OMe) 10.6 -> 10.1, the other two < 0.1). Not updated.
+- `run_redistribution_step.py`: 23 one-step reactions, 8 starts per species, fmax 0.02 (eta5 Cp variants 0.04), 2 workers, 1.8 GB, 57 min. No bond broken, all Cp eta5.
+- Criterion 1 (MeSn < iPrSn < tBuSn in each model): failed. SevenNet / MACE / ORB: Me 0.37 / 0.12 / 0.29, iPr 0.78 / 0.77 / 0.81, tBu -0.11 / -0.74 / 0.05. With 20 starts: 0.32 / 0.22 / 0.52, 0.73 / 0.72 / 0.72, -0.02 / -0.65 / -0.16.
+- Criterion 2 (MeSn, iPrSn, InEtMe2, GaEt2Me below 3 in the median): passed, 0.0 to 0.8. It does not discriminate: 13 of the 23 medians are below 3.
+- In(dmamp)2(OiPr) -1.55 / -2.76 / -2.52 (20 starts: -1.56 / -2.81 / -2.75), the only one clearly negative in all models. No DB flag (`docs/physics_filter_ideas.md` item 12).
