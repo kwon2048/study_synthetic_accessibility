@@ -437,3 +437,12 @@
 - A, median of at least 3 DB precursors of the same metal (Co, Cu, Ge, In, Ru; 13 failures, 20 working): AUROC absolute -> relative BDE_min 0.49 -> 0.54, Delta E_dimer 0.43 -> 0.41. Worse than every reference: 5 caught and 5 false alarms (all Ge), 2 and 3.
 - B, the other working compounds of the paper (27, 37): BDE_min 0.67 -> 0.57, Delta E_dimer 0.55 -> 0.61. Worse than every reference: 10 and 12, 13 and 12; present flags 3 and 2 (BDE_min), 0 and 0. With one or two references this rule must flag many working compounds.
 - After the run, with stored energies of one pathway: loss of the neutral ligand, reference B, 11 failures and 8 working entries, median of three models 0.56 -> 0.60. Reduction of the 14 M(NHC)L: absolute SevenNet 1.00, relative to acac of the same metal 0.94 / 0.89 / 0.89 (SevenNet / MACE / ORB); the reference removes the Cu-Ag difference.
+
+## 2026-12-26 — nuclearity of Li/Na/K alkoxides and amides: size found, failures not separated
+
+- `run_oligomer_size.py`: 204 relaxations (7 compounds, 1 to 9 units, 4 starts, fmax 0.02, 2 workers, 1.5 GB, 41 min), 43 Hessians (24 min), MACE-OMol/ORB single points. All converged, no cluster fell apart. Criteria fixed before the run (script docstring).
+- Criterion 1 (reported gas size for 4 of 5): passed, 5/5 in the median, MACE and ORB; SevenNet 4/5 (NaOtBu 4). With 110 to 250 C, 0.01 to 10 Torr and with or without core symmetry numbers 4/5 or 5/5: KOSiMe3 4 against 9 and NaOtBu 6 against 9 are ties (within 0.4 at 1 Torr, 150 C).
+- Criterion 2 (largest size within 1 kcal/mol per metal of the best Delta E = failure): failed, 3/3 failures but 3/4 working compounds (LiOtBu, NaOtBu, KOtBu). KOSiMe3 was expected to be missed; it is caught only because every alkoxide is. The same rule on the free energy (tried after the run): 1/3 and 1/4.
+- Within the amides the rule is right (Li 3.6 above the best, Na 0.1, K 0.0), 3 compounds only, seen after the run; the crystal of K-HMDS is a dimer, so it is no evidence for an open-ended solid.
+- Stored LiN(SiMe3)2 dimer (-19.7 / -24.6 / -26.6, no flag) is not the N-bridged one: -43.8 / -52.9 / -54.6 here. Stored SevenNet LiOtBu, NaOtBu, KOtBu dimers agree within 0.1. DB not changed.
+- Low modes (up to 32i cm-1) are raised to the frequency floor of `thermal_terms`.

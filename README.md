@@ -190,6 +190,7 @@ synth_acc/
 │       ├── run_fragment_association.py # dimer energy of the fragment left by a neutral ligand (validation not passed, not a criterion)
 │       ├── run_redistribution_step.py  # one-step ligand redistribution against the reported Sn, In, Ga cases (low value = possible only; not a DB flag)
 │       ├── run_reference_relative.py   # difference to molecules in use (same metal) against the absolute value, matched series; not better, not used
+│       ├── run_oligomer_size.py        # free energy of (MX)n against n for Li/Na/K alkoxides and amides (finds the gas nuclearity; does not separate failures, not a DB flag)
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── summarize_literature_matched_series.py # summary of literature_matched_series_eval.json from its stored per-record values
 │       ├── run_patent_expansion_sevenn.py # SevenNet-0 LBFGS relaxation, BDE, Dimer & dEf/vM enrichment for 38 expansion candidates
