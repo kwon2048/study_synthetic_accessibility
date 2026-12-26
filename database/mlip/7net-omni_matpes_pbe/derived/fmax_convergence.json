@@ -1,0 +1,1875 @@
+{
+ "metadata": {
+  "script": "scripts/benchmark/run_fmax_convergence.py",
+  "mlip": "7net-omni_matpes_pbe",
+  "optimizer": "LBFGS",
+  "max_steps": 1500,
+  "fmax_levels_ev_ang": [
+   0.2,
+   0.1,
+   0.05,
+   0.04,
+   0.03,
+   0.02,
+   0.01,
+   0.005,
+   0.002
+  ],
+  "production_fmax_ev_ang": 0.04
+ },
+ "summary": {
+  "0.2": {
+   "n": 29,
+   "de_median": 8.181,
+   "de_p90": 17.417,
+   "de_max": 27.896,
+   "steps_median": 22.0,
+   "steps_max": 50,
+   "rmsd_median": 0.684
+  },
+  "0.1": {
+   "n": 29,
+   "de_median": 2.408,
+   "de_p90": 5.458,
+   "de_max": 7.054,
+   "steps_median": 54.0,
+   "steps_max": 110,
+   "rmsd_median": 0.504
+  },
+  "0.05": {
+   "n": 29,
+   "de_median": 1.329,
+   "de_p90": 2.651,
+   "de_max": 3.699,
+   "steps_median": 71.0,
+   "steps_max": 126,
+   "rmsd_median": 0.415
+  },
+  "0.04": {
+   "n": 29,
+   "de_median": 0.696,
+   "de_p90": 1.729,
+   "de_max": 2.792,
+   "steps_median": 87.0,
+   "steps_max": 200,
+   "rmsd_median": 0.298
+  },
+  "0.03": {
+   "n": 29,
+   "de_median": 0.509,
+   "de_p90": 1.426,
+   "de_max": 2.751,
+   "steps_median": 108.0,
+   "steps_max": 230,
+   "rmsd_median": 0.297
+  },
+  "0.02": {
+   "n": 29,
+   "de_median": 0.244,
+   "de_p90": 0.979,
+   "de_max": 2.649,
+   "steps_median": 124.0,
+   "steps_max": 245,
+   "rmsd_median": 0.227
+  },
+  "0.01": {
+   "n": 29,
+   "de_median": 0.037,
+   "de_p90": 0.258,
+   "de_max": 0.974,
+   "steps_median": 206.0,
+   "steps_max": 381,
+   "rmsd_median": 0.07
+  },
+  "0.005": {
+   "n": 29,
+   "de_median": 0.006,
+   "de_p90": 0.034,
+   "de_max": 0.102,
+   "steps_median": 238.0,
+   "steps_max": 652,
+   "rmsd_median": 0.016
+  },
+  "0.002": {
+   "n": 29,
+   "de_median": 0.0,
+   "de_p90": 0.0,
+   "de_max": 0.0,
+   "steps_median": 290.0,
+   "steps_max": 792,
+   "rmsd_median": 0.0
+  }
+ },
+ "records": [
+  {
+   "id": "EXP_01",
+   "name": "MoO2Cl2",
+   "smiles": "O=[Mo](=O)(Cl)Cl",
+   "center_atom": "Mo",
+   "n_atoms": 5,
+   "e_ref_ev": -31.624710758295322,
+   "ref_fmax_ev_ang": 0.00133,
+   "ref_steps": 25,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 4,
+     "de_kcal_mol": 0.1249,
+     "rmsd_ang": 0.0295
+    },
+    "0.1": {
+     "step": 6,
+     "de_kcal_mol": 0.087,
+     "rmsd_ang": 0.0252
+    },
+    "0.05": {
+     "step": 10,
+     "de_kcal_mol": 0.0112,
+     "rmsd_ang": 0.009
+    },
+    "0.04": {
+     "step": 10,
+     "de_kcal_mol": 0.0112,
+     "rmsd_ang": 0.009
+    },
+    "0.03": {
+     "step": 14,
+     "de_kcal_mol": 0.0023,
+     "rmsd_ang": 0.0043
+    },
+    "0.02": {
+     "step": 14,
+     "de_kcal_mol": 0.0023,
+     "rmsd_ang": 0.0043
+    },
+    "0.01": {
+     "step": 19,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0018
+    },
+    "0.005": {
+     "step": 25,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    },
+    "0.002": {
+     "step": 25,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 2.0
+  },
+  {
+   "id": "EXT-ALD-115",
+   "name": "RuO4",
+   "smiles": "O=[Ru](=O)(=O)=O",
+   "center_atom": "Ru",
+   "n_atoms": 5,
+   "e_ref_ev": -32.71488727235156,
+   "ref_fmax_ev_ang": 0.0014,
+   "ref_steps": 18,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 8,
+     "de_kcal_mol": 0.1368,
+     "rmsd_ang": 0.0201
+    },
+    "0.1": {
+     "step": 12,
+     "de_kcal_mol": 0.0017,
+     "rmsd_ang": 0.0014
+    },
+    "0.05": {
+     "step": 13,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0011
+    },
+    "0.04": {
+     "step": 13,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0011
+    },
+    "0.03": {
+     "step": 13,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0011
+    },
+    "0.02": {
+     "step": 13,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0011
+    },
+    "0.01": {
+     "step": 13,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0011
+    },
+    "0.005": {
+     "step": 17,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0001
+    },
+    "0.002": {
+     "step": 18,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 1.4
+  },
+  {
+   "id": "EXP_47",
+   "name": "AuCl(PF3)",
+   "smiles": "F[P](F)(F)->[Au]Cl",
+   "center_atom": "Au",
+   "n_atoms": 6,
+   "e_ref_ev": -24.05043022014435,
+   "ref_fmax_ev_ang": 0.00083,
+   "ref_steps": 114,
+   "stored_minus_rerun_kcal_mol": -39.171,
+   "levels": {
+    "0.2": {
+     "step": 69,
+     "de_kcal_mol": 4.6044,
+     "rmsd_ang": 0.3356
+    },
+    "0.1": {
+     "step": 94,
+     "de_kcal_mol": 0.1358,
+     "rmsd_ang": 0.0958
+    },
+    "0.05": {
+     "step": 97,
+     "de_kcal_mol": 0.0933,
+     "rmsd_ang": 0.0909
+    },
+    "0.04": {
+     "step": 97,
+     "de_kcal_mol": 0.0933,
+     "rmsd_ang": 0.0909
+    },
+    "0.03": {
+     "step": 107,
+     "de_kcal_mol": 0.0319,
+     "rmsd_ang": 0.0482
+    },
+    "0.02": {
+     "step": 112,
+     "de_kcal_mol": 0.0006,
+     "rmsd_ang": 0.0028
+    },
+    "0.01": {
+     "step": 113,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0003
+    },
+    "0.005": {
+     "step": 113,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0003
+    },
+    "0.002": {
+     "step": 114,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 10.5
+  },
+  {
+   "id": "EXT-ALD-167",
+   "name": "EtAsH2",
+   "smiles": "CC[AsH2]",
+   "center_atom": "As",
+   "n_atoms": 10,
+   "e_ref_ev": -47.52686548519439,
+   "ref_fmax_ev_ang": 0.00173,
+   "ref_steps": 76,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 22,
+     "de_kcal_mol": 1.1276,
+     "rmsd_ang": 0.2401
+    },
+    "0.1": {
+     "step": 40,
+     "de_kcal_mol": 0.1262,
+     "rmsd_ang": 0.1005
+    },
+    "0.05": {
+     "step": 43,
+     "de_kcal_mol": 0.1042,
+     "rmsd_ang": 0.0953
+    },
+    "0.04": {
+     "step": 43,
+     "de_kcal_mol": 0.1042,
+     "rmsd_ang": 0.0953
+    },
+    "0.03": {
+     "step": 43,
+     "de_kcal_mol": 0.1042,
+     "rmsd_ang": 0.0953
+    },
+    "0.02": {
+     "step": 66,
+     "de_kcal_mol": 0.0033,
+     "rmsd_ang": 0.0053
+    },
+    "0.01": {
+     "step": 71,
+     "de_kcal_mol": 0.0008,
+     "rmsd_ang": 0.0017
+    },
+    "0.005": {
+     "step": 75,
+     "de_kcal_mol": -0.0,
+     "rmsd_ang": 0.0003
+    },
+    "0.002": {
+     "step": 76,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 5.9
+  },
+  {
+   "id": "EXT-ALD-030",
+   "name": "GaMe3",
+   "smiles": "C[Ga](C)C",
+   "center_atom": "Ga",
+   "n_atoms": 13,
+   "e_ref_ev": -62.426096091794975,
+   "ref_fmax_ev_ang": 0.00194,
+   "ref_steps": 53,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 10,
+     "de_kcal_mol": 0.2442,
+     "rmsd_ang": 0.0486
+    },
+    "0.1": {
+     "step": 13,
+     "de_kcal_mol": 0.1398,
+     "rmsd_ang": 0.0451
+    },
+    "0.05": {
+     "step": 18,
+     "de_kcal_mol": 0.0633,
+     "rmsd_ang": 0.0386
+    },
+    "0.04": {
+     "step": 19,
+     "de_kcal_mol": 0.0591,
+     "rmsd_ang": 0.038
+    },
+    "0.03": {
+     "step": 19,
+     "de_kcal_mol": 0.0591,
+     "rmsd_ang": 0.038
+    },
+    "0.02": {
+     "step": 36,
+     "de_kcal_mol": 0.0012,
+     "rmsd_ang": 0.0033
+    },
+    "0.01": {
+     "step": 36,
+     "de_kcal_mol": 0.0012,
+     "rmsd_ang": 0.0033
+    },
+    "0.005": {
+     "step": 45,
+     "de_kcal_mol": 0.0003,
+     "rmsd_ang": 0.0018
+    },
+    "0.002": {
+     "step": 53,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 5.0
+  },
+  {
+   "id": "EXT-ALD-063",
+   "name": "NaOtBu",
+   "smiles": "[Na]OC(C)(C)C",
+   "center_atom": "Na",
+   "n_atoms": 15,
+   "e_ref_ev": -77.54242270527368,
+   "ref_fmax_ev_ang": 0.00187,
+   "ref_steps": 99,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 12,
+     "de_kcal_mol": 3.2248,
+     "rmsd_ang": 0.4358
+    },
+    "0.1": {
+     "step": 35,
+     "de_kcal_mol": 0.5127,
+     "rmsd_ang": 0.2344
+    },
+    "0.05": {
+     "step": 56,
+     "de_kcal_mol": 0.1493,
+     "rmsd_ang": 0.1241
+    },
+    "0.04": {
+     "step": 66,
+     "de_kcal_mol": 0.059,
+     "rmsd_ang": 0.0647
+    },
+    "0.03": {
+     "step": 66,
+     "de_kcal_mol": 0.059,
+     "rmsd_ang": 0.0647
+    },
+    "0.02": {
+     "step": 71,
+     "de_kcal_mol": 0.0469,
+     "rmsd_ang": 0.0602
+    },
+    "0.01": {
+     "step": 93,
+     "de_kcal_mol": 0.0005,
+     "rmsd_ang": 0.0055
+    },
+    "0.005": {
+     "step": 95,
+     "de_kcal_mol": 0.0002,
+     "rmsd_ang": 0.002
+    },
+    "0.002": {
+     "step": 99,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 7.7
+  },
+  {
+   "id": "EXT-ALD-131",
+   "name": "In(EtCp)",
+   "smiles": "CC[c]12->[In+]345<-[cH]([cH]->3[cH-]->41)[cH]->52",
+   "center_atom": "In",
+   "n_atoms": 17,
+   "e_ref_ev": -97.7882483657242,
+   "ref_fmax_ev_ang": 0.00185,
+   "ref_steps": 63,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 10,
+     "de_kcal_mol": 0.5957,
+     "rmsd_ang": 0.0588
+    },
+    "0.1": {
+     "step": 16,
+     "de_kcal_mol": 0.1908,
+     "rmsd_ang": 0.0416
+    },
+    "0.05": {
+     "step": 22,
+     "de_kcal_mol": 0.0578,
+     "rmsd_ang": 0.0319
+    },
+    "0.04": {
+     "step": 24,
+     "de_kcal_mol": 0.0462,
+     "rmsd_ang": 0.0306
+    },
+    "0.03": {
+     "step": 27,
+     "de_kcal_mol": 0.0351,
+     "rmsd_ang": 0.0286
+    },
+    "0.02": {
+     "step": 30,
+     "de_kcal_mol": 0.0298,
+     "rmsd_ang": 0.0268
+    },
+    "0.01": {
+     "step": 51,
+     "de_kcal_mol": 0.0016,
+     "rmsd_ang": 0.0031
+    },
+    "0.005": {
+     "step": 58,
+     "de_kcal_mol": 0.0002,
+     "rmsd_ang": 0.0008
+    },
+    "0.002": {
+     "step": 63,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 6.1
+  },
+  {
+   "id": "EXP_42",
+   "name": "[RhCl(PF3)2]2",
+   "smiles": "F[P](F)(F)->[Rh]1(<-P(F)(F)F)Cl[Rh](<-P(F)(F)F)(<-P(F)(F)F)Cl1",
+   "center_atom": "Rh",
+   "n_atoms": 20,
+   "e_ref_ev": -102.10476623356939,
+   "ref_fmax_ev_ang": 0.00181,
+   "ref_steps": 272,
+   "stored_minus_rerun_kcal_mol": 0.006,
+   "levels": {
+    "0.2": {
+     "step": 50,
+     "de_kcal_mol": 4.0036,
+     "rmsd_ang": 0.8046
+    },
+    "0.1": {
+     "step": 58,
+     "de_kcal_mol": 3.1056,
+     "rmsd_ang": 0.7923
+    },
+    "0.05": {
+     "step": 93,
+     "de_kcal_mol": 2.1311,
+     "rmsd_ang": 0.6819
+    },
+    "0.04": {
+     "step": 138,
+     "de_kcal_mol": 0.6728,
+     "rmsd_ang": 0.4148
+    },
+    "0.03": {
+     "step": 150,
+     "de_kcal_mol": 0.5332,
+     "rmsd_ang": 0.3916
+    },
+    "0.02": {
+     "step": 169,
+     "de_kcal_mol": 0.2515,
+     "rmsd_ang": 0.2986
+    },
+    "0.01": {
+     "step": 246,
+     "de_kcal_mol": 0.014,
+     "rmsd_ang": 0.0519
+    },
+    "0.005": {
+     "step": 266,
+     "de_kcal_mol": 0.0004,
+     "rmsd_ang": 0.0031
+    },
+    "0.002": {
+     "step": 272,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 21.0
+  },
+  {
+   "id": "EXT-ALD-079",
+   "name": "Ti(OMe)4",
+   "smiles": "CO[Ti](OC)(OC)OC",
+   "center_atom": "Ti",
+   "n_atoms": 21,
+   "e_ref_ev": -118.79539174885022,
+   "ref_fmax_ev_ang": 0.00179,
+   "ref_steps": 210,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 19,
+     "de_kcal_mol": 3.6337,
+     "rmsd_ang": 0.6737
+    },
+    "0.1": {
+     "step": 30,
+     "de_kcal_mol": 2.2562,
+     "rmsd_ang": 0.6169
+    },
+    "0.05": {
+     "step": 41,
+     "de_kcal_mol": 1.3291,
+     "rmsd_ang": 0.5416
+    },
+    "0.04": {
+     "step": 47,
+     "de_kcal_mol": 1.2034,
+     "rmsd_ang": 0.499
+    },
+    "0.03": {
+     "step": 82,
+     "de_kcal_mol": 0.4338,
+     "rmsd_ang": 0.3314
+    },
+    "0.02": {
+     "step": 101,
+     "de_kcal_mol": 0.3386,
+     "rmsd_ang": 0.2981
+    },
+    "0.01": {
+     "step": 150,
+     "de_kcal_mol": 0.0593,
+     "rmsd_ang": 0.125
+    },
+    "0.005": {
+     "step": 169,
+     "de_kcal_mol": 0.0286,
+     "rmsd_ang": 0.094
+    },
+    "0.002": {
+     "step": 210,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 19.6
+  },
+  {
+   "id": "EXP_49",
+   "name": "Mo(PF3)6",
+   "smiles": "F[P](F)(F)->[Mo](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "center_atom": "Mo",
+   "n_atoms": 25,
+   "e_ref_ev": -131.9622349056551,
+   "ref_fmax_ev_ang": 0.00194,
+   "ref_steps": 80,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 9,
+     "de_kcal_mol": 0.901,
+     "rmsd_ang": 0.187
+    },
+    "0.1": {
+     "step": 10,
+     "de_kcal_mol": 0.8281,
+     "rmsd_ang": 0.1866
+    },
+    "0.05": {
+     "step": 11,
+     "de_kcal_mol": 0.8194,
+     "rmsd_ang": 0.1863
+    },
+    "0.04": {
+     "step": 24,
+     "de_kcal_mol": 0.2756,
+     "rmsd_ang": 0.1547
+    },
+    "0.03": {
+     "step": 28,
+     "de_kcal_mol": 0.2468,
+     "rmsd_ang": 0.1524
+    },
+    "0.02": {
+     "step": 29,
+     "de_kcal_mol": 0.2441,
+     "rmsd_ang": 0.1517
+    },
+    "0.01": {
+     "step": 67,
+     "de_kcal_mol": 0.001,
+     "rmsd_ang": 0.004
+    },
+    "0.005": {
+     "step": 68,
+     "de_kcal_mol": 0.0009,
+     "rmsd_ang": 0.0029
+    },
+    "0.002": {
+     "step": 80,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 8.4
+  },
+  {
+   "id": "EXT-ALD-038",
+   "name": "Te(SiMe3)2",
+   "smiles": "C[Si](C)(C)[Te][Si](C)(C)C",
+   "center_atom": "Si",
+   "n_atoms": 27,
+   "e_ref_ev": -136.02116196788944,
+   "ref_fmax_ev_ang": 0.00196,
+   "ref_steps": 185,
+   "stored_minus_rerun_kcal_mol": 0.038,
+   "levels": {
+    "0.2": {
+     "step": 10,
+     "de_kcal_mol": 6.4828,
+     "rmsd_ang": 0.6023
+    },
+    "0.1": {
+     "step": 26,
+     "de_kcal_mol": 4.9685,
+     "rmsd_ang": 0.5433
+    },
+    "0.05": {
+     "step": 59,
+     "de_kcal_mol": 1.1849,
+     "rmsd_ang": 0.3176
+    },
+    "0.04": {
+     "step": 85,
+     "de_kcal_mol": 0.3469,
+     "rmsd_ang": 0.2386
+    },
+    "0.03": {
+     "step": 85,
+     "de_kcal_mol": 0.3469,
+     "rmsd_ang": 0.2386
+    },
+    "0.02": {
+     "step": 116,
+     "de_kcal_mol": 0.2112,
+     "rmsd_ang": 0.1766
+    },
+    "0.01": {
+     "step": 163,
+     "de_kcal_mol": 0.0074,
+     "rmsd_ang": 0.0136
+    },
+    "0.005": {
+     "step": 167,
+     "de_kcal_mol": 0.0063,
+     "rmsd_ang": 0.0131
+    },
+    "0.002": {
+     "step": 185,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 14.3
+  },
+  {
+   "id": "EXT-ALD-148",
+   "name": "Ga(NMe2)3",
+   "smiles": "CN(C)[Ga](N(C)C)N(C)C",
+   "center_atom": "Ga",
+   "n_atoms": 28,
+   "e_ref_ev": -147.30017766822715,
+   "ref_fmax_ev_ang": 0.00187,
+   "ref_steps": 236,
+   "stored_minus_rerun_kcal_mol": -0.024,
+   "levels": {
+    "0.2": {
+     "step": 39,
+     "de_kcal_mol": 9.6503,
+     "rmsd_ang": 0.8395
+    },
+    "0.1": {
+     "step": 110,
+     "de_kcal_mol": 0.9122,
+     "rmsd_ang": 0.2344
+    },
+    "0.05": {
+     "step": 125,
+     "de_kcal_mol": 0.5047,
+     "rmsd_ang": 0.1929
+    },
+    "0.04": {
+     "step": 142,
+     "de_kcal_mol": 0.2188,
+     "rmsd_ang": 0.1241
+    },
+    "0.03": {
+     "step": 146,
+     "de_kcal_mol": 0.189,
+     "rmsd_ang": 0.1185
+    },
+    "0.02": {
+     "step": 162,
+     "de_kcal_mol": 0.0791,
+     "rmsd_ang": 0.0764
+    },
+    "0.01": {
+     "step": 195,
+     "de_kcal_mol": 0.0133,
+     "rmsd_ang": 0.0258
+    },
+    "0.005": {
+     "step": 213,
+     "de_kcal_mol": 0.002,
+     "rmsd_ang": 0.0096
+    },
+    "0.002": {
+     "step": 236,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 21.3
+  },
+  {
+   "id": "PREC_SI_03",
+   "name": "3DMAS",
+   "smiles": "CN(C)[SiH](N(C)C)N(C)C",
+   "center_atom": "Si",
+   "n_atoms": 29,
+   "e_ref_ev": -155.20469488696807,
+   "ref_fmax_ev_ang": 0.00136,
+   "ref_steps": 281,
+   "stored_minus_rerun_kcal_mol": -0.009,
+   "levels": {
+    "0.2": {
+     "step": 20,
+     "de_kcal_mol": 7.5807,
+     "rmsd_ang": 0.5649
+    },
+    "0.1": {
+     "step": 54,
+     "de_kcal_mol": 2.616,
+     "rmsd_ang": 0.3203
+    },
+    "0.05": {
+     "step": 86,
+     "de_kcal_mol": 0.1678,
+     "rmsd_ang": 0.1616
+    },
+    "0.04": {
+     "step": 87,
+     "de_kcal_mol": 0.1551,
+     "rmsd_ang": 0.1604
+    },
+    "0.03": {
+     "step": 91,
+     "de_kcal_mol": 0.1258,
+     "rmsd_ang": 0.1577
+    },
+    "0.02": {
+     "step": 93,
+     "de_kcal_mol": 0.1199,
+     "rmsd_ang": 0.1572
+    },
+    "0.01": {
+     "step": 115,
+     "de_kcal_mol": 0.0668,
+     "rmsd_ang": 0.1406
+    },
+    "0.005": {
+     "step": 153,
+     "de_kcal_mol": 0.0211,
+     "rmsd_ang": 0.1053
+    },
+    "0.002": {
+     "step": 281,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 22.2
+  },
+  {
+   "id": "EXT-ALD-108",
+   "name": "Ge(OEt)4",
+   "smiles": "CCO[Ge](OCC)(OCC)OCC",
+   "center_atom": "Ge",
+   "n_atoms": 33,
+   "e_ref_ev": -178.24282297505408,
+   "ref_fmax_ev_ang": 0.00193,
+   "ref_steps": 343,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 22,
+     "de_kcal_mol": 7.5272,
+     "rmsd_ang": 0.6911
+    },
+    "0.1": {
+     "step": 46,
+     "de_kcal_mol": 1.7375,
+     "rmsd_ang": 0.6178
+    },
+    "0.05": {
+     "step": 56,
+     "de_kcal_mol": 1.5351,
+     "rmsd_ang": 0.6097
+    },
+    "0.04": {
+     "step": 56,
+     "de_kcal_mol": 1.5351,
+     "rmsd_ang": 0.6097
+    },
+    "0.03": {
+     "step": 61,
+     "de_kcal_mol": 1.4996,
+     "rmsd_ang": 0.6064
+    },
+    "0.02": {
+     "step": 139,
+     "de_kcal_mol": 0.447,
+     "rmsd_ang": 0.3456
+    },
+    "0.01": {
+     "step": 206,
+     "de_kcal_mol": 0.1172,
+     "rmsd_ang": 0.196
+    },
+    "0.005": {
+     "step": 265,
+     "de_kcal_mol": 0.0262,
+     "rmsd_ang": 0.0837
+    },
+    "0.002": {
+     "step": 343,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 31.6
+  },
+  {
+   "id": "PREC_SI_07",
+   "name": "TEOS",
+   "smiles": "CCO[Si](OCC)(OCC)OCC",
+   "center_atom": "Si",
+   "n_atoms": 33,
+   "e_ref_ev": -182.48368646675004,
+   "ref_fmax_ev_ang": 0.00167,
+   "ref_steps": 387,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 21,
+     "de_kcal_mol": 8.1806,
+     "rmsd_ang": 0.6914
+    },
+    "0.1": {
+     "step": 44,
+     "de_kcal_mol": 1.992,
+     "rmsd_ang": 0.6178
+    },
+    "0.05": {
+     "step": 53,
+     "de_kcal_mol": 1.7078,
+     "rmsd_ang": 0.6104
+    },
+    "0.04": {
+     "step": 54,
+     "de_kcal_mol": 1.697,
+     "rmsd_ang": 0.6099
+    },
+    "0.03": {
+     "step": 112,
+     "de_kcal_mol": 0.5087,
+     "rmsd_ang": 0.4698
+    },
+    "0.02": {
+     "step": 136,
+     "de_kcal_mol": 0.3171,
+     "rmsd_ang": 0.4389
+    },
+    "0.01": {
+     "step": 171,
+     "de_kcal_mol": 0.1673,
+     "rmsd_ang": 0.4071
+    },
+    "0.005": {
+     "step": 238,
+     "de_kcal_mol": 0.102,
+     "rmsd_ang": 0.3469
+    },
+    "0.002": {
+     "step": 387,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 30.9
+  },
+  {
+   "id": "EXT-ALD-166",
+   "name": "(GaMe2NH2)3",
+   "smiles": "C[Ga-]1(C)[NH2+][Ga-](C)(C)[NH2+][Ga-](C)(C)[NH2+]1",
+   "center_atom": "Ga",
+   "n_atoms": 36,
+   "e_ref_ev": -177.96388812077728,
+   "ref_fmax_ev_ang": 0.00191,
+   "ref_steps": 276,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 14,
+     "de_kcal_mol": 3.7324,
+     "rmsd_ang": 0.4832
+    },
+    "0.1": {
+     "step": 19,
+     "de_kcal_mol": 2.8956,
+     "rmsd_ang": 0.4779
+    },
+    "0.05": {
+     "step": 39,
+     "de_kcal_mol": 1.3471,
+     "rmsd_ang": 0.4154
+    },
+    "0.04": {
+     "step": 40,
+     "de_kcal_mol": 1.3372,
+     "rmsd_ang": 0.4146
+    },
+    "0.03": {
+     "step": 59,
+     "de_kcal_mol": 1.1096,
+     "rmsd_ang": 0.3787
+    },
+    "0.02": {
+     "step": 114,
+     "de_kcal_mol": 0.1724,
+     "rmsd_ang": 0.1554
+    },
+    "0.01": {
+     "step": 169,
+     "de_kcal_mol": 0.0225,
+     "rmsd_ang": 0.0833
+    },
+    "0.005": {
+     "step": 174,
+     "de_kcal_mol": 0.0211,
+     "rmsd_ang": 0.0839
+    },
+    "0.002": {
+     "step": 276,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 22.7
+  },
+  {
+   "id": "PREC_HK_05",
+   "name": "TDMAZ",
+   "smiles": "CN(C)[Zr](N(C)C)(N(C)C)N(C)C",
+   "center_atom": "Zr",
+   "n_atoms": 37,
+   "e_ref_ev": -203.8192934792738,
+   "ref_fmax_ev_ang": 0.00188,
+   "ref_steps": 477,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 38,
+     "de_kcal_mol": 13.145,
+     "rmsd_ang": 1.0268
+    },
+    "0.1": {
+     "step": 71,
+     "de_kcal_mol": 5.6919,
+     "rmsd_ang": 0.9049
+    },
+    "0.05": {
+     "step": 124,
+     "de_kcal_mol": 2.1259,
+     "rmsd_ang": 0.7191
+    },
+    "0.04": {
+     "step": 170,
+     "de_kcal_mol": 0.8071,
+     "rmsd_ang": 0.4684
+    },
+    "0.03": {
+     "step": 171,
+     "de_kcal_mol": 0.7983,
+     "rmsd_ang": 0.4649
+    },
+    "0.02": {
+     "step": 211,
+     "de_kcal_mol": 0.3195,
+     "rmsd_ang": 0.3282
+    },
+    "0.01": {
+     "step": 246,
+     "de_kcal_mol": 0.2241,
+     "rmsd_ang": 0.2671
+    },
+    "0.005": {
+     "step": 396,
+     "de_kcal_mol": 0.0075,
+     "rmsd_ang": 0.0298
+    },
+    "0.002": {
+     "step": 477,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 45.4
+  },
+  {
+   "id": "PREC_TI_03",
+   "name": "CpTi(NMe2)3",
+   "smiles": "C[N](C)[Ti+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C",
+   "center_atom": "Ti",
+   "n_atoms": 38,
+   "e_ref_ev": -217.4141637600801,
+   "ref_fmax_ev_ang": 0.00184,
+   "ref_steps": 406,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 27,
+     "de_kcal_mol": 9.6201,
+     "rmsd_ang": 0.9186
+    },
+    "0.1": {
+     "step": 62,
+     "de_kcal_mol": 2.4076,
+     "rmsd_ang": 0.7939
+    },
+    "0.05": {
+     "step": 71,
+     "de_kcal_mol": 2.0885,
+     "rmsd_ang": 0.785
+    },
+    "0.04": {
+     "step": 113,
+     "de_kcal_mol": 1.1782,
+     "rmsd_ang": 0.7117
+    },
+    "0.03": {
+     "step": 126,
+     "de_kcal_mol": 1.031,
+     "rmsd_ang": 0.6897
+    },
+    "0.02": {
+     "step": 245,
+     "de_kcal_mol": 0.1413,
+     "rmsd_ang": 0.2271
+    },
+    "0.01": {
+     "step": 312,
+     "de_kcal_mol": 0.0236,
+     "rmsd_ang": 0.0695
+    },
+    "0.005": {
+     "step": 354,
+     "de_kcal_mol": 0.0029,
+     "rmsd_ang": 0.0156
+    },
+    "0.002": {
+     "step": 406,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 33.9
+  },
+  {
+   "id": "EXT-ALD-192",
+   "name": "Ru(CpEtMe)2",
+   "smiles": "CC[c]12->[Ru+2]3456789(<-[cH]([cH]->3[c]->41C)[cH-]->52)<-[cH]1[cH]->6[c]->7(C)[c]->8(CC)[cH-]->91",
+   "center_atom": "Ru",
+   "n_atoms": 39,
+   "e_ref_ev": -232.93705425443164,
+   "ref_fmax_ev_ang": 0.00198,
+   "ref_steps": 191,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 10,
+     "de_kcal_mol": 5.5009,
+     "rmsd_ang": 0.312
+    },
+    "0.1": {
+     "step": 37,
+     "de_kcal_mol": 1.2227,
+     "rmsd_ang": 0.201
+    },
+    "0.05": {
+     "step": 58,
+     "de_kcal_mol": 0.5126,
+     "rmsd_ang": 0.156
+    },
+    "0.04": {
+     "step": 59,
+     "de_kcal_mol": 0.5031,
+     "rmsd_ang": 0.1546
+    },
+    "0.03": {
+     "step": 90,
+     "de_kcal_mol": 0.0989,
+     "rmsd_ang": 0.0773
+    },
+    "0.02": {
+     "step": 93,
+     "de_kcal_mol": 0.0858,
+     "rmsd_ang": 0.0738
+    },
+    "0.01": {
+     "step": 125,
+     "de_kcal_mol": 0.0333,
+     "rmsd_ang": 0.0501
+    },
+    "0.005": {
+     "step": 181,
+     "de_kcal_mol": 0.0012,
+     "rmsd_ang": 0.0037
+    },
+    "0.002": {
+     "step": 191,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 15.9
+  },
+  {
+   "id": "EXT-ALD-125",
+   "name": "InEt2(N(SiMe3)2)",
+   "smiles": "CC[In](CC)N([Si](C)(C)C)[Si](C)(C)C",
+   "center_atom": "In",
+   "n_atoms": 42,
+   "e_ref_ev": -216.59886534180907,
+   "ref_fmax_ev_ang": 0.00189,
+   "ref_steps": 523,
+   "stored_minus_rerun_kcal_mol": 0.003,
+   "levels": {
+    "0.2": {
+     "step": 29,
+     "de_kcal_mol": 10.9257,
+     "rmsd_ang": 1.2875
+    },
+    "0.1": {
+     "step": 73,
+     "de_kcal_mol": 3.402,
+     "rmsd_ang": 1.0961
+    },
+    "0.05": {
+     "step": 96,
+     "de_kcal_mol": 2.6068,
+     "rmsd_ang": 1.0558
+    },
+    "0.04": {
+     "step": 114,
+     "de_kcal_mol": 2.2886,
+     "rmsd_ang": 1.0118
+    },
+    "0.03": {
+     "step": 199,
+     "de_kcal_mol": 0.7258,
+     "rmsd_ang": 0.675
+    },
+    "0.02": {
+     "step": 226,
+     "de_kcal_mol": 0.5622,
+     "rmsd_ang": 0.6307
+    },
+    "0.01": {
+     "step": 371,
+     "de_kcal_mol": 0.1151,
+     "rmsd_ang": 0.1947
+    },
+    "0.005": {
+     "step": 477,
+     "de_kcal_mol": 0.004,
+     "rmsd_ang": 0.0134
+    },
+    "0.002": {
+     "step": 523,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 50.4
+  },
+  {
+   "id": "EXT-ALD-047",
+   "name": "Sn(dmamp)2",
+   "smiles": "CC1(C)C[N](C)(C)->[Sn+2]2(<-[O-]1)<-[O-]C(C)(C)C[N]->2(C)C",
+   "center_atom": "Sn",
+   "n_atoms": 45,
+   "e_ref_ev": -245.78364529336034,
+   "ref_fmax_ev_ang": 0.00173,
+   "ref_steps": 290,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 32,
+     "de_kcal_mol": 12.0262,
+     "rmsd_ang": 0.7519
+    },
+    "0.1": {
+     "step": 72,
+     "de_kcal_mol": 2.511,
+     "rmsd_ang": 0.5041
+    },
+    "0.05": {
+     "step": 89,
+     "de_kcal_mol": 1.4157,
+     "rmsd_ang": 0.4466
+    },
+    "0.04": {
+     "step": 116,
+     "de_kcal_mol": 0.5194,
+     "rmsd_ang": 0.3437
+    },
+    "0.03": {
+     "step": 116,
+     "de_kcal_mol": 0.5194,
+     "rmsd_ang": 0.3437
+    },
+    "0.02": {
+     "step": 130,
+     "de_kcal_mol": 0.4033,
+     "rmsd_ang": 0.3248
+    },
+    "0.01": {
+     "step": 235,
+     "de_kcal_mol": 0.015,
+     "rmsd_ang": 0.0363
+    },
+    "0.005": {
+     "step": 265,
+     "de_kcal_mol": 0.0044,
+     "rmsd_ang": 0.0108
+    },
+    "0.002": {
+     "step": 290,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 25.0
+  },
+  {
+   "id": "EXP_10",
+   "name": "PDMAT",
+   "smiles": "CN(C)[Ta](N(C)C)(N(C)C)(N(C)C)N(C)C",
+   "center_atom": "Ta",
+   "n_atoms": 46,
+   "e_ref_ev": -254.41647457390525,
+   "ref_fmax_ev_ang": 0.00199,
+   "ref_steps": 335,
+   "stored_minus_rerun_kcal_mol": 0.002,
+   "levels": {
+    "0.2": {
+     "step": 43,
+     "de_kcal_mol": 19.0538,
+     "rmsd_ang": 0.9585
+    },
+    "0.1": {
+     "step": 101,
+     "de_kcal_mol": 3.8672,
+     "rmsd_ang": 0.6135
+    },
+    "0.05": {
+     "step": 126,
+     "de_kcal_mol": 2.8768,
+     "rmsd_ang": 0.5492
+    },
+    "0.04": {
+     "step": 200,
+     "de_kcal_mol": 0.5105,
+     "rmsd_ang": 0.1843
+    },
+    "0.03": {
+     "step": 230,
+     "de_kcal_mol": 0.1556,
+     "rmsd_ang": 0.0903
+    },
+    "0.02": {
+     "step": 236,
+     "de_kcal_mol": 0.1184,
+     "rmsd_ang": 0.0795
+    },
+    "0.01": {
+     "step": 266,
+     "de_kcal_mol": 0.0375,
+     "rmsd_ang": 0.0438
+    },
+    "0.005": {
+     "step": 315,
+     "de_kcal_mol": 0.0018,
+     "rmsd_ang": 0.0049
+    },
+    "0.002": {
+     "step": 335,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 33.5
+  },
+  {
+   "id": "PREC_HK_01",
+   "name": "TEMAH",
+   "smiles": "CCN(C)[Hf](N(C)CC)(N(C)CC)N(C)CC",
+   "center_atom": "Hf",
+   "n_atoms": 49,
+   "e_ref_ev": -271.7015356305016,
+   "ref_fmax_ev_ang": 0.00175,
+   "ref_steps": 582,
+   "stored_minus_rerun_kcal_mol": 0.086,
+   "levels": {
+    "0.2": {
+     "step": 43,
+     "de_kcal_mol": 10.8938,
+     "rmsd_ang": 0.8462
+    },
+    "0.1": {
+     "step": 90,
+     "de_kcal_mol": 2.4007,
+     "rmsd_ang": 0.6751
+    },
+    "0.05": {
+     "step": 93,
+     "de_kcal_mol": 2.2768,
+     "rmsd_ang": 0.672
+    },
+    "0.04": {
+     "step": 113,
+     "de_kcal_mol": 1.8593,
+     "rmsd_ang": 0.6466
+    },
+    "0.03": {
+     "step": 160,
+     "de_kcal_mol": 0.9395,
+     "rmsd_ang": 0.4909
+    },
+    "0.02": {
+     "step": 206,
+     "de_kcal_mol": 0.5587,
+     "rmsd_ang": 0.4013
+    },
+    "0.01": {
+     "step": 293,
+     "de_kcal_mol": 0.1641,
+     "rmsd_ang": 0.2594
+    },
+    "0.005": {
+     "step": 494,
+     "de_kcal_mol": 0.0087,
+     "rmsd_ang": 0.0331
+    },
+    "0.002": {
+     "step": 582,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 52.3
+  },
+  {
+   "id": "EXT-ALD-121",
+   "name": "Ga2(NMe2)6",
+   "smiles": "CN(C)[Ga-]1(N(C)C)[N+](C)(C)[Ga-](N(C)C)(N(C)C)[N+]1(C)C",
+   "center_atom": "Ga",
+   "n_atoms": 56,
+   "e_ref_ev": -295.3375485117788,
+   "ref_fmax_ev_ang": 0.00199,
+   "ref_steps": 497,
+   "stored_minus_rerun_kcal_mol": 0.0,
+   "levels": {
+    "0.2": {
+     "step": 22,
+     "de_kcal_mol": 17.268,
+     "rmsd_ang": 0.8157
+    },
+    "0.1": {
+     "step": 56,
+     "de_kcal_mol": 7.0542,
+     "rmsd_ang": 0.6922
+    },
+    "0.05": {
+     "step": 110,
+     "de_kcal_mol": 1.034,
+     "rmsd_ang": 0.553
+    },
+    "0.04": {
+     "step": 111,
+     "de_kcal_mol": 1.0164,
+     "rmsd_ang": 0.5523
+    },
+    "0.03": {
+     "step": 122,
+     "de_kcal_mol": 0.8935,
+     "rmsd_ang": 0.5464
+    },
+    "0.02": {
+     "step": 135,
+     "de_kcal_mol": 0.8318,
+     "rmsd_ang": 0.5387
+    },
+    "0.01": {
+     "step": 324,
+     "de_kcal_mol": 0.081,
+     "rmsd_ang": 0.1558
+    },
+    "0.005": {
+     "step": 433,
+     "de_kcal_mol": 0.007,
+     "rmsd_ang": 0.0188
+    },
+    "0.002": {
+     "step": 497,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 53.0
+  },
+  {
+   "id": "PREC_MET_06",
+   "name": "TBTDET",
+   "smiles": "CCN(CC)[Ta](=NC(C)(C)C)(N(CC)CC)N(CC)CC",
+   "center_atom": "Ta",
+   "n_atoms": 60,
+   "e_ref_ev": -335.22839075476725,
+   "ref_fmax_ev_ang": 0.00197,
+   "ref_steps": 455,
+   "stored_minus_rerun_kcal_mol": -0.017,
+   "levels": {
+    "0.2": {
+     "step": 30,
+     "de_kcal_mol": 18.0117,
+     "rmsd_ang": 0.7097
+    },
+    "0.1": {
+     "step": 106,
+     "de_kcal_mol": 1.3949,
+     "rmsd_ang": 0.2721
+    },
+    "0.05": {
+     "step": 118,
+     "de_kcal_mol": 0.7539,
+     "rmsd_ang": 0.2571
+    },
+    "0.04": {
+     "step": 121,
+     "de_kcal_mol": 0.6963,
+     "rmsd_ang": 0.2562
+    },
+    "0.03": {
+     "step": 126,
+     "de_kcal_mol": 0.6319,
+     "rmsd_ang": 0.2529
+    },
+    "0.02": {
+     "step": 184,
+     "de_kcal_mol": 0.1616,
+     "rmsd_ang": 0.1593
+    },
+    "0.01": {
+     "step": 214,
+     "de_kcal_mol": 0.095,
+     "rmsd_ang": 0.1407
+    },
+    "0.005": {
+     "step": 254,
+     "de_kcal_mol": 0.0578,
+     "rmsd_ang": 0.1183
+    },
+    "0.002": {
+     "step": 455,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 45.0
+  },
+  {
+   "id": "EXT-ALD-106",
+   "name": "Cu(thd)2",
+   "smiles": "CC(C)(C)C1=CC(=[O]->[Cu+2]2(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)<-[O-]1)C(C)(C)C",
+   "center_atom": "Cu",
+   "n_atoms": 65,
+   "e_ref_ev": -370.42456315658796,
+   "ref_fmax_ev_ang": 0.002,
+   "ref_steps": 679,
+   "stored_minus_rerun_kcal_mol": -0.06,
+   "levels": {
+    "0.2": {
+     "step": 40,
+     "de_kcal_mol": 8.9561,
+     "rmsd_ang": 0.984
+    },
+    "0.1": {
+     "step": 66,
+     "de_kcal_mol": 4.4906,
+     "rmsd_ang": 0.9167
+    },
+    "0.05": {
+     "step": 104,
+     "de_kcal_mol": 2.5838,
+     "rmsd_ang": 0.8451
+    },
+    "0.04": {
+     "step": 140,
+     "de_kcal_mol": 1.5957,
+     "rmsd_ang": 0.7782
+    },
+    "0.03": {
+     "step": 154,
+     "de_kcal_mol": 1.4139,
+     "rmsd_ang": 0.766
+    },
+    "0.02": {
+     "step": 169,
+     "de_kcal_mol": 1.3375,
+     "rmsd_ang": 0.7586
+    },
+    "0.01": {
+     "step": 381,
+     "de_kcal_mol": 0.3948,
+     "rmsd_ang": 0.3894
+    },
+    "0.005": {
+     "step": 499,
+     "de_kcal_mol": 0.0285,
+     "rmsd_ang": 0.1222
+    },
+    "0.002": {
+     "step": 679,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 72.3
+  },
+  {
+   "id": "EXT-ALD-149",
+   "name": "Ga(iPr-triaz)3",
+   "smiles": "CC(C)[N]1=N[N-](C(C)C)->[Ga+3]<-123(<-[N](=N[N-]->2C(C)C)C(C)C)<-[N](=N[N-]->3C(C)C)C(C)C",
+   "center_atom": "Ga",
+   "n_atoms": 70,
+   "e_ref_ev": -392.4336726799527,
+   "ref_fmax_ev_ang": 0.00196,
+   "ref_steps": 792,
+   "stored_minus_rerun_kcal_mol": -0.0,
+   "levels": {
+    "0.2": {
+     "step": 35,
+     "de_kcal_mol": 13.0004,
+     "rmsd_ang": 1.122
+    },
+    "0.1": {
+     "step": 69,
+     "de_kcal_mol": 3.4579,
+     "rmsd_ang": 1.0734
+    },
+    "0.05": {
+     "step": 83,
+     "de_kcal_mol": 2.8271,
+     "rmsd_ang": 1.0676
+    },
+    "0.04": {
+     "step": 85,
+     "de_kcal_mol": 2.7915,
+     "rmsd_ang": 1.0671
+    },
+    "0.03": {
+     "step": 89,
+     "de_kcal_mol": 2.7512,
+     "rmsd_ang": 1.066
+    },
+    "0.02": {
+     "step": 102,
+     "de_kcal_mol": 2.6487,
+     "rmsd_ang": 1.0607
+    },
+    "0.01": {
+     "step": 368,
+     "de_kcal_mol": 0.9739,
+     "rmsd_ang": 0.6799
+    },
+    "0.005": {
+     "step": 652,
+     "de_kcal_mol": 0.0319,
+     "rmsd_ang": 0.0695
+    },
+    "0.002": {
+     "step": 792,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 84.6
+  },
+  {
+   "id": "EXP_23",
+   "name": "La(iPrAMD)3",
+   "smiles": "CC1=[N](C(C)C)->[La+3]23(<-[N](=C(C)[N-]->2C(C)C)C(C)C)(<-[N](=C(C)[N-]->3C(C)C)C(C)C)<-[N-]1C(C)C",
+   "center_atom": "La",
+   "n_atoms": 82,
+   "e_ref_ev": -464.0217364430541,
+   "ref_fmax_ev_ang": 0.00195,
+   "ref_steps": 490,
+   "stored_minus_rerun_kcal_mol": 0.071,
+   "levels": {
+    "0.2": {
+     "step": 17,
+     "de_kcal_mol": 27.8962,
+     "rmsd_ang": 0.6555
+    },
+    "0.1": {
+     "step": 81,
+     "de_kcal_mol": 2.7606,
+     "rmsd_ang": 0.3313
+    },
+    "0.05": {
+     "step": 103,
+     "de_kcal_mol": 1.3249,
+     "rmsd_ang": 0.3015
+    },
+    "0.04": {
+     "step": 107,
+     "de_kcal_mol": 1.2324,
+     "rmsd_ang": 0.298
+    },
+    "0.03": {
+     "step": 108,
+     "de_kcal_mol": 1.2195,
+     "rmsd_ang": 0.2974
+    },
+    "0.02": {
+     "step": 138,
+     "de_kcal_mol": 0.8893,
+     "rmsd_ang": 0.2729
+    },
+    "0.01": {
+     "step": 304,
+     "de_kcal_mol": 0.0417,
+     "rmsd_ang": 0.0673
+    },
+    "0.005": {
+     "step": 324,
+     "de_kcal_mol": 0.0286,
+     "rmsd_ang": 0.0626
+    },
+    "0.002": {
+     "step": 490,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 60.1
+  },
+  {
+   "id": "EXT-ALD-065",
+   "name": "Er(thd)3",
+   "smiles": "CC(C)(C)C1=CC(=[O]->[Er+3]23(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)<-[O-]1)C(C)(C)C",
+   "center_atom": "Er",
+   "n_atoms": 97,
+   "e_ref_ev": -562.1966367986031,
+   "ref_fmax_ev_ang": 0.00182,
+   "ref_steps": 650,
+   "stored_minus_rerun_kcal_mol": 0.002,
+   "levels": {
+    "0.2": {
+     "step": 35,
+     "de_kcal_mol": 12.1201,
+     "rmsd_ang": 0.6837
+    },
+    "0.1": {
+     "step": 55,
+     "de_kcal_mol": 5.6726,
+     "rmsd_ang": 0.6465
+    },
+    "0.05": {
+     "step": 104,
+     "de_kcal_mol": 1.6943,
+     "rmsd_ang": 0.5907
+    },
+    "0.04": {
+     "step": 112,
+     "de_kcal_mol": 1.4862,
+     "rmsd_ang": 0.5886
+    },
+    "0.03": {
+     "step": 113,
+     "de_kcal_mol": 1.4731,
+     "rmsd_ang": 0.5884
+    },
+    "0.02": {
+     "step": 124,
+     "de_kcal_mol": 1.3634,
+     "rmsd_ang": 0.5855
+    },
+    "0.01": {
+     "step": 247,
+     "de_kcal_mol": 0.6704,
+     "rmsd_ang": 0.4416
+    },
+    "0.005": {
+     "step": 501,
+     "de_kcal_mol": 0.0407,
+     "rmsd_ang": 0.0923
+    },
+    "0.002": {
+     "step": 650,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 78.3
+  },
+  {
+   "id": "EXT-ALD-169",
+   "name": "Ga(thd)3",
+   "smiles": "CC(C)(C)C1=CC(=[O]->[Ga+3]23(<-[O]=C(C=C([O-]->2)C(C)(C)C)C(C)(C)C)(<-[O]=C(C=C([O-]->3)C(C)(C)C)C(C)(C)C)<-[O-]1)C(C)(C)C",
+   "center_atom": "Ga",
+   "n_atoms": 97,
+   "e_ref_ev": -555.7163631521157,
+   "ref_fmax_ev_ang": 0.002,
+   "ref_steps": 361,
+   "stored_minus_rerun_kcal_mol": -0.001,
+   "levels": {
+    "0.2": {
+     "step": 32,
+     "de_kcal_mol": 9.0729,
+     "rmsd_ang": 0.3772
+    },
+    "0.1": {
+     "step": 45,
+     "de_kcal_mol": 5.4042,
+     "rmsd_ang": 0.3473
+    },
+    "0.05": {
+     "step": 63,
+     "de_kcal_mol": 3.6988,
+     "rmsd_ang": 0.3273
+    },
+    "0.04": {
+     "step": 101,
+     "de_kcal_mol": 0.723,
+     "rmsd_ang": 0.2499
+    },
+    "0.03": {
+     "step": 115,
+     "de_kcal_mol": 0.452,
+     "rmsd_ang": 0.2432
+    },
+    "0.02": {
+     "step": 123,
+     "de_kcal_mol": 0.3893,
+     "rmsd_ang": 0.2402
+    },
+    "0.01": {
+     "step": 211,
+     "de_kcal_mol": 0.0449,
+     "rmsd_ang": 0.0753
+    },
+    "0.005": {
+     "step": 236,
+     "de_kcal_mol": 0.03,
+     "rmsd_ang": 0.0705
+    },
+    "0.002": {
+     "step": 361,
+     "de_kcal_mol": 0.0,
+     "rmsd_ang": 0.0
+    }
+   },
+   "elapsed_s": 47.2
+  }
+ ]
+}
