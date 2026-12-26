@@ -430,3 +430,10 @@
 - Criterion 1 (MeSn < iPrSn < tBuSn in each model): failed. SevenNet / MACE / ORB: Me 0.37 / 0.12 / 0.29, iPr 0.78 / 0.77 / 0.81, tBu -0.11 / -0.74 / 0.05. With 20 starts: 0.32 / 0.22 / 0.52, 0.73 / 0.72 / 0.72, -0.02 / -0.65 / -0.16.
 - Criterion 2 (MeSn, iPrSn, InEtMe2, GaEt2Me below 3 in the median): passed, 0.0 to 0.8. It does not discriminate: 13 of the 23 medians are below 3.
 - In(dmamp)2(OiPr) -1.55 / -2.76 / -2.52 (20 starts: -1.56 / -2.81 / -2.75), the only one clearly negative in all models. No DB flag (`docs/physics_filter_ideas.md` item 12).
+
+## 2026-12-26 — judging by the difference to a molecule in use: not better than the absolute value
+
+- `python scripts/benchmark/run_reference_relative.py` (stored SevenNet values, no GPU); matched series, 27 failures and 41 working compounds. Criteria fixed before the run (script docstring): both failed for both reference sets.
+- A, median of at least 3 DB precursors of the same metal (Co, Cu, Ge, In, Ru; 13 failures, 20 working): AUROC absolute -> relative BDE_min 0.49 -> 0.54, Delta E_dimer 0.43 -> 0.41. Worse than every reference: 5 caught and 5 false alarms (all Ge), 2 and 3.
+- B, the other working compounds of the paper (27, 37): BDE_min 0.67 -> 0.57, Delta E_dimer 0.55 -> 0.61. Worse than every reference: 10 and 12, 13 and 12; present flags 3 and 2 (BDE_min), 0 and 0. With one or two references this rule must flag many working compounds.
+- After the run, with stored energies of one pathway: loss of the neutral ligand, reference B, 11 failures and 8 working entries, median of three models 0.56 -> 0.60. Reduction of the 14 M(NHC)L: absolute SevenNet 1.00, relative to acac of the same metal 0.94 / 0.89 / 0.89 (SevenNet / MACE / ORB); the reference removes the Cu-Ag difference.
