@@ -446,3 +446,7 @@
 - Within the amides the rule is right (Li 3.6 above the best, Na 0.1, K 0.0), 3 compounds only, seen after the run; the crystal of K-HMDS is a dimer, so it is no evidence for an open-ended solid.
 - Stored LiN(SiMe3)2 dimer (-19.7 / -24.6 / -26.6, no flag) is not the N-bridged one: -43.8 / -52.9 / -54.6 here. Stored SevenNet LiOtBu, NaOtBu, KOtBu dimers agree within 0.1. DB not changed.
 - Low modes (up to 32i cm-1) are raised to the frequency floor of `thermal_terms`.
+
+## 2026-12-26 — CREST conformers against the stored monomer structures (35 precursors)
+
+- `run_crest_conformers.py`: lower by more than 1 kcal/mol in 12 of 35 with 7net-omni and 21 of 35 with g-xTB; not adopted, DB not changed (README decision 2026-12-26).
