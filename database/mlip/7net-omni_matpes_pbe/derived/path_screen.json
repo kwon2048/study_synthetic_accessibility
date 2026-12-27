@@ -1,0 +1,1740 @@
+{
+ "metadata": {
+  "description": "H-transfer paths exempted by the free energy of their product, kcal/mol.",
+  "t_k": 373.15,
+  "limit": 36.6,
+  "margin": 5.0,
+  "summary": {
+   "decompose_cleared": [],
+   "reported_path_exempted": [
+    "Pt[(CH2)3NMe2]2"
+   ],
+   "working_cleared": [
+    "TMA"
+   ],
+   "n_working": 20,
+   "criterion_1": false,
+   "criterion_2": false
+  },
+  "script": "scripts/benchmark/run_path_screen.py"
+ },
+ "records": [
+  {
+   "name": "TiNp4",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 6.2,
+      "MACE-OMol": 7.5,
+      "ORB-v3-omol": 9.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 24.6,
+      "MACE-OMol": 30.0,
+      "ORB-v3-omol": 30.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ],
+   "reported": [
+    "ligand",
+    1
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "CpTaNp2Cl2",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -6.2,
+      "MACE-OMol": -4.5,
+      "ORB-v3-omol": 1.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -13.3,
+      "MACE-OMol": -0.3,
+      "ORB-v3-omol": -1.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 16.0,
+      "MACE-OMol": 29.1,
+      "ORB-v3-omol": 29.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 17.0,
+      "MACE-OMol": 30.7,
+      "ORB-v3-omol": 32.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 16.7,
+      "MACE-OMol": 29.9,
+      "ORB-v3-omol": 31.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ],
+   "reported": [
+    "ligand",
+    1
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "W(CSiMe3)Np3",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 59.4,
+      "MACE-OMol": 99.1,
+      "ORB-v3-omol": 94.7
+     },
+     "delta_g_lowest": 57.6,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 1.7,
+      "MACE-OMol": 5.4,
+      "ORB-v3-omol": 4.7
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 22.8,
+      "MACE-OMol": 29.3,
+      "ORB-v3-omol": 25.7
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 18.1,
+      "MACE-OMol": 24.6,
+      "ORB-v3-omol": 17.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 10.3,
+      "MACE-OMol": 14.0,
+      "ORB-v3-omol": 14.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ],
+   "reported": [
+    "ligand",
+    1
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "Cp*2TiMe2",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -2.2,
+      "MACE-OMol": 7.5,
+      "ORB-v3-omol": 9.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 56.5,
+      "MACE-OMol": 75.8,
+      "ORB-v3-omol": 71.4
+     },
+     "delta_g_lowest": 53.5,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 8.4,
+      "MACE-OMol": 19.9,
+      "ORB-v3-omol": 24.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -2.5,
+      "MACE-OMol": 7.3,
+      "ORB-v3-omol": 9.7
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 58.0,
+      "MACE-OMol": 79.4,
+      "ORB-v3-omol": 74.4
+     },
+     "delta_g_lowest": 55.4,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -2.4,
+      "MACE-OMol": 7.2,
+      "ORB-v3-omol": 9.6
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ],
+   "reported": [
+    "ligand",
+    1
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "Cp*2Hf(CH2Ph)2",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 5.1,
+      "MACE-OMol": 18.1,
+      "ORB-v3-omol": 19.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 52.9,
+      "MACE-OMol": 77.5,
+      "ORB-v3-omol": 76.4
+     },
+     "delta_g_lowest": 50.1,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 7.0,
+      "MACE-OMol": 50.8,
+      "ORB-v3-omol": 42.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -5.1,
+      "MACE-OMol": 3.5,
+      "ORB-v3-omol": 4.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 7.6,
+      "MACE-OMol": 25.6,
+      "ORB-v3-omol": 25.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 6.2,
+      "MACE-OMol": 19.9,
+      "ORB-v3-omol": 20.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 53.3,
+      "MACE-OMol": 77.2,
+      "ORB-v3-omol": 76.0
+     },
+     "delta_g_lowest": 50.8,
+     "exempted": true
+    }
+   ],
+   "reported": [
+    "ligand",
+    2
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "Pt[(CH2)3NMe2]2",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 11.8,
+      "MACE-OMol": 19.3,
+      "ORB-v3-omol": 18.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 17.1,
+      "MACE-OMol": 26.6,
+      "ORB-v3-omol": 25.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 62.2,
+      "MACE-OMol": 97.5,
+      "ORB-v3-omol": 94.2
+     },
+     "delta_g_lowest": 56.9,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 34.0,
+      "MACE-OMol": 43.1,
+      "ORB-v3-omol": 40.6
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 51.8,
+      "MACE-OMol": 81.5,
+      "ORB-v3-omol": 82.9
+     },
+     "delta_g_lowest": 46.8,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 50.2,
+      "MACE-OMol": 79.8,
+      "ORB-v3-omol": 76.1
+     },
+     "delta_g_lowest": 44.8,
+     "exempted": true
+    }
+   ],
+   "reported": [
+    "metal",
+    2
+   ],
+   "reported_exempted": true
+  },
+  {
+   "name": "Pd[(CH2)3NMe2]2",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 6.0,
+      "MACE-OMol": 14.6,
+      "ORB-v3-omol": 12.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 6.2,
+      "MACE-OMol": 14.8,
+      "ORB-v3-omol": 11.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 10.4,
+      "MACE-OMol": 20.8,
+      "ORB-v3-omol": 18.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 62.7,
+      "MACE-OMol": 101.8,
+      "ORB-v3-omol": 100.4
+     },
+     "delta_g_lowest": 57.4,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.1,
+      "MACE-OMol": 35.5,
+      "ORB-v3-omol": 32.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 17.7,
+      "MACE-OMol": 20.7,
+      "ORB-v3-omol": 21.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 49.8,
+      "MACE-OMol": 72.4,
+      "ORB-v3-omol": 66.7
+     },
+     "delta_g_lowest": 44.3,
+     "exempted": true
+    }
+   ],
+   "reported": [
+    "metal",
+    2
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "Ni[(CH2)3NMe2]2",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 11.0,
+      "MACE-OMol": 17.0,
+      "ORB-v3-omol": 15.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.4,
+      "MACE-OMol": 55.5,
+      "ORB-v3-omol": 55.3
+     },
+     "delta_g_lowest": 31.4,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 16.5,
+      "MACE-OMol": 29.7,
+      "ORB-v3-omol": 27.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 60.1,
+      "MACE-OMol": 105.0,
+      "ORB-v3-omol": 100.2
+     },
+     "delta_g_lowest": 54.6,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 30.7,
+      "MACE-OMol": 44.8,
+      "ORB-v3-omol": 43.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 32.3,
+      "MACE-OMol": 58.4,
+      "ORB-v3-omol": 57.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ],
+   "reported": [
+    "metal",
+    2
+   ],
+   "reported_exempted": false
+  },
+  {
+   "name": "Ta(NEt2)5",
+   "set": "decompose",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 20.9,
+      "MACE-OMol": 27.7,
+      "ORB-v3-omol": 25.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 6.3,
+      "MACE-OMol": 13.7,
+      "ORB-v3-omol": 15.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 1.9,
+      "MACE-OMol": 14.7,
+      "ORB-v3-omol": 16.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 18.6,
+      "MACE-OMol": 33.6,
+      "ORB-v3-omol": 32.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ],
+   "reported": null,
+   "reported_exempted": false
+  },
+  {
+   "name": "TMA",
+   "set": "working",
+   "cleared": true,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 57.4,
+      "MACE-OMol": 61.7,
+      "ORB-v3-omol": 59.7
+     },
+     "delta_g_lowest": 51.8,
+     "exempted": true
+    }
+   ]
+  },
+  {
+   "name": "GaMe3",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 43.1,
+      "MACE-OMol": 51.3,
+      "ORB-v3-omol": 51.0
+     },
+     "delta_g_lowest": 37.4,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "InMe3",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 38.4,
+      "MACE-OMol": 46.5,
+      "ORB-v3-omol": 47.4
+     },
+     "delta_g_lowest": 34.4,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "GaEt3",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 29.3,
+      "MACE-OMol": 35.1,
+      "ORB-v3-omol": 37.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 26.3,
+      "MACE-OMol": 22.2,
+      "ORB-v3-omol": 22.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.9,
+      "MACE-OMol": 48.3,
+      "ORB-v3-omol": 50.9
+     },
+     "delta_g_lowest": 34.6,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TDMAT",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 21.6,
+      "MACE-OMol": 22.1,
+      "ORB-v3-omol": 20.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 39.0,
+      "MACE-OMol": 40.9,
+      "ORB-v3-omol": 39.0
+     },
+     "delta_g_lowest": 37.1,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TDMAZ",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 20.8,
+      "MACE-OMol": 24.0,
+      "ORB-v3-omol": 22.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 34.1,
+      "MACE-OMol": 36.0,
+      "ORB-v3-omol": 34.6
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TDMAH",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 24.8,
+      "MACE-OMol": 27.6,
+      "ORB-v3-omol": 25.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 34.5,
+      "MACE-OMol": 36.1,
+      "ORB-v3-omol": 35.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TEMAZ",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 13.2,
+      "MACE-OMol": 8.1,
+      "ORB-v3-omol": 6.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 17.5,
+      "MACE-OMol": 20.7,
+      "ORB-v3-omol": 20.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 20.6,
+      "MACE-OMol": 24.7,
+      "ORB-v3-omol": 22.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 30.7,
+      "MACE-OMol": 31.1,
+      "ORB-v3-omol": 29.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 20.0,
+      "MACE-OMol": 23.2,
+      "ORB-v3-omol": 21.7
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.2,
+      "MACE-OMol": 25.4,
+      "ORB-v3-omol": 22.7
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TEMAH",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 27.2,
+      "MACE-OMol": 25.4,
+      "ORB-v3-omol": 24.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 17.0,
+      "MACE-OMol": 20.5,
+      "ORB-v3-omol": 20.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 25.2,
+      "MACE-OMol": 29.4,
+      "ORB-v3-omol": 27.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 32.3,
+      "MACE-OMol": 32.1,
+      "ORB-v3-omol": 30.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.8,
+      "MACE-OMol": 27.0,
+      "ORB-v3-omol": 25.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 26.6,
+      "MACE-OMol": 29.3,
+      "ORB-v3-omol": 26.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "Ta(NEtMe)5",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 77.1,
+      "MACE-OMol": 144.9,
+      "ORB-v3-omol": 165.5
+     },
+     "delta_g_lowest": 66.7,
+     "exempted": true
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 14.0,
+      "MACE-OMol": 18.8,
+      "ORB-v3-omol": 19.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 19.3,
+      "MACE-OMol": 18.8,
+      "ORB-v3-omol": 18.2
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 26.4,
+      "MACE-OMol": 30.2,
+      "ORB-v3-omol": 28.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 13.0,
+      "MACE-OMol": 9.7,
+      "ORB-v3-omol": 12.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 31.6,
+      "MACE-OMol": 35.4,
+      "ORB-v3-omol": 33.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TBTDET",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.0,
+      "MACE-OMol": 24.2,
+      "ORB-v3-omol": 20.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 15.2,
+      "MACE-OMol": 18.9,
+      "ORB-v3-omol": 20.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 18.9,
+      "MACE-OMol": 22.2,
+      "ORB-v3-omol": 18.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.3,
+      "MACE-OMol": 23.5,
+      "ORB-v3-omol": 21.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 20.3,
+      "MACE-OMol": 23.7,
+      "ORB-v3-omol": 19.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 63.6,
+      "MACE-OMol": 86.8,
+      "ORB-v3-omol": 87.1
+     },
+     "delta_g_lowest": 62.1,
+     "exempted": true
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 14.7,
+      "MACE-OMol": 20.6,
+      "ORB-v3-omol": 20.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "BTBMW",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.9,
+      "MACE-OMol": 24.1,
+      "ORB-v3-omol": 23.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 40.2,
+      "MACE-OMol": 52.6,
+      "ORB-v3-omol": 52.4
+     },
+     "delta_g_lowest": 40.3,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.1,
+      "MACE-OMol": 38.8,
+      "ORB-v3-omol": 39.5
+     },
+     "delta_g_lowest": 34.0,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 54.7,
+      "MACE-OMol": 80.8,
+      "ORB-v3-omol": 80.5
+     },
+     "delta_g_lowest": 52.3,
+     "exempted": true
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 15.1,
+      "MACE-OMol": 20.6,
+      "ORB-v3-omol": 23.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TTIP",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 29.3,
+      "MACE-OMol": 31.1,
+      "ORB-v3-omol": 32.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 13.7,
+      "MACE-OMol": 15.4,
+      "ORB-v3-omol": 16.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 59.7,
+      "MACE-OMol": 129.3,
+      "ORB-v3-omol": 137.7
+     },
+     "delta_g_lowest": 49.2,
+     "exempted": true
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 47.0,
+      "MACE-OMol": 48.4,
+      "ORB-v3-omol": 50.1
+     },
+     "delta_g_lowest": 41.6,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "Hf(OtBu)4",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 46.2,
+      "MACE-OMol": 54.4,
+      "ORB-v3-omol": 52.5
+     },
+     "delta_g_lowest": 44.4,
+     "exempted": true
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 12.0,
+      "MACE-OMol": 16.6,
+      "ORB-v3-omol": 16.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "TEOS",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 48.3,
+      "MACE-OMol": 53.0,
+      "ORB-v3-omol": 53.6
+     },
+     "delta_g_lowest": 45.3,
+     "exempted": true
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 11.0,
+      "MACE-OMol": 12.9,
+      "ORB-v3-omol": 12.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 40.7,
+      "MACE-OMol": 47.4,
+      "ORB-v3-omol": 47.3
+     },
+     "delta_g_lowest": 34.6,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "DIPAS",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "mh",
+     "bonds_to_metal": 0,
+     "via": null,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 31.9,
+      "MACE-OMol": 33.0,
+      "ORB-v3-omol": 32.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 11.4,
+      "MACE-OMol": 14.4,
+      "ORB-v3-omol": 14.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "BTBAS",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "mh",
+     "bonds_to_metal": 0,
+     "via": null,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 30.9,
+      "MACE-OMol": 34.1,
+      "ORB-v3-omol": 34.0
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 26.8,
+      "MACE-OMol": 31.1,
+      "ORB-v3-omol": 30.6
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 9.0,
+      "MACE-OMol": 13.4,
+      "ORB-v3-omol": 13.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 1,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.7,
+      "MACE-OMol": 42.7,
+      "ORB-v3-omol": 42.3
+     },
+     "delta_g_lowest": 37.4,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "3DMAS",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "mh",
+     "bonds_to_metal": 0,
+     "via": null,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": -15.6,
+      "MACE-OMol": -15.5,
+      "ORB-v3-omol": -15.5
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": null,
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "tBuSn(OiPr)3",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 77.5,
+      "MACE-OMol": 89.5,
+      "ORB-v3-omol": 101.5
+     },
+     "delta_g_lowest": 70.9,
+     "exempted": true
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 20.7,
+      "MACE-OMol": 20.5,
+      "ORB-v3-omol": 21.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "own",
+     "bonds_to_metal": 3,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 10.6,
+      "MACE-OMol": 12.6,
+      "ORB-v3-omol": 12.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 10.3,
+      "MACE-OMol": 14.1,
+      "ORB-v3-omol": 13.9
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 3.9,
+      "MACE-OMol": 6.6,
+      "ORB-v3-omol": 6.3
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "O",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 19.5,
+      "MACE-OMol": 22.2,
+      "ORB-v3-omol": 22.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 1.9,
+      "MACE-OMol": 6.6,
+      "ORB-v3-omol": 8.8
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "C",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 23.8,
+      "MACE-OMol": 26.3,
+      "ORB-v3-omol": 28.1
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  },
+  {
+   "name": "As(NMe2)3",
+   "set": "working",
+   "cleared": false,
+   "paths": [
+    {
+     "kind": "ligand",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 46.6,
+      "MACE-OMol": 65.8,
+      "ORB-v3-omol": 66.7
+     },
+     "delta_g_lowest": 44.8,
+     "exempted": true
+    },
+    {
+     "kind": "metal",
+     "bonds_to_metal": 2,
+     "via": "N",
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 24.3,
+      "MACE-OMol": 29.6,
+      "ORB-v3-omol": 29.4
+     },
+     "delta_g_lowest": null,
+     "exempted": false
+    }
+   ]
+  }
+ ]
+}

@@ -509,3 +509,12 @@
 - Beside the criterion: old flags 5 of 21 failures and 5 of 16 working compounds (p = 0.72). Tier A alone: no pair compared. Pair concordance: BDE_min 0.65, Delta E_dimer 0.47. Reduction order without a neutral ligand: H04 1 right, 1 held; H05 7 wrong, 2 held.
 - Spin: the lowest spin gives T_loss 655 to 855 °C for the Fe(II) complexes of H01, the quintet 151 to 293 °C. Neither is below 125 °C, so the verdict is the same.
 - Tests on the CPU, 278: 261 passed, 3 failed (test_05, test_09, test_20, known); 14 in `test_mlip_registry.py` and `test_sevenn_decomp_neb_benchmark.py` need the GPU and were not run, because another job was using it.
+
+## 2026-12-27 — item 13: exempting H-transfer paths by reaction energy, both criteria failed
+
+- `run_path_screen.py` (`derived/path_screen.json`), rule and criteria in the docstring before the run: 126 paths, a product for 116; exempted 11 of 52 in the 9 decomposing molecules and 9 of 74 in the 20 working ones. GPU time 1 h 40 min with 2 workers, 1.9 GB.
+- Criterion 1 (no decomposing molecule cleared, no reported path exempted): none cleared, but the reported beta-H path of Pt[(CH2)3NMe2]2 is exempted (Delta G 46.8). The product found keeps N on Pt (Delta E 51.8, SevenNet); the IRC of item 8 ends at 16.3.
+- Criterion 2 (a third of the working precursors cleared): 1 of 20 (TMA, 51.8). Without the margin of 5: 2 (GaMe3 37.4). Olefin loss with H to N or O costs 9 to 18 in 11 molecules, H transfer between NMe2 ligands 20 to 25 in TDMAT, TDMAZ, TDMAH.
+- Correction after the run: the first count also listed Pd and Ni, because the C-H beside N of the chelate has the same distance to the metal as the reported beta-H of the alkyl. The match now needs a ligand bound through C; the verdict is the same.
+- Temperature check (same frequencies, 30 paths): Delta G - Delta E has median -3.1 at 25 C and -5.5 at 300 C, range -14.7 to +0.3. With the limit for 1 % in a month at each temperature and no margin, 3 (25 C), 2 (100 C), 1 (200 C) and 0 (300 C) of 20 are cleared.
+- Some products are not the intended ones: the 3DMAS product (-15.6) also moved a CH3 to Si. Low products only leave a path open, so this does not change a verdict.
