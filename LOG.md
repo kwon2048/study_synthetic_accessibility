@@ -454,3 +454,12 @@
 ## 2026-12-26 — CREST conformers against the stored monomer structures (35 precursors)
 
 - `run_crest_conformers.py`: lower by more than 1 kcal/mol in 12 of 35 with 7net-omni and 21 of 35 with g-xTB; not adopted, DB not changed (README decision 2026-12-26).
+
+## 2026-12-27 — concerted barriers against measured activation parameters: failed
+
+- `run_concerted_barriers.py`: 6 complexes (37 to 79 atoms), 48 reactant relaxations, 11 paths, saddles by Sella (Pt: NEB, Sella, IRC), 2 workers 1.8 GB, Pt 1 worker 3.3 GB, about 1.5 h in all. Criterion fixed before the run: mean absolute error at most 5 kcal/mol (Delta H, Pt Delta G). Result 10.1; Delta G of all six 9.0. By model: SevenNet 6.2, MACE 11.1, ORB 11.3.
+- Errors (median of three models): TiNp4 +16.9, CpTaNp2Cl2 +14.6, W(CSiMe3)Np3 +1.1, Cp*2TiMe2 +9.7, Cp*2Hf(CH2Ph)2 +6.9, Pt[(CH2)3NMe2]2 +11.2.
+- Search: alpha and carbyne paths from all 8 conformers (108 starts for TiNp4) give the same three lowest starts as from 2. TiNp4 with C-H/H-C held at the saddle distances, six conformers: lowest 37.8. IRC ends are reactant and product for the lowest saddle of every path. No saddle was found for TiNp4 gamma and Cp*2Hf(CH2Ph)2 ortho, so a lower one there is not excluded (measured TiNp4 gamma is about 25 times slower than alpha).
+- Pt: Sella from held structures stalls at fmax 0.45 (soft N arm), forces agree with energy differences to 0.002 eV/A. The H transfer is downhill once C-H points at Pt; the saddle (37.5 SevenNet, 221i) is the loss of N, reductive elimination lies lower (29.7).
+- g-xTB single points on the SevenNet geometries: alpha 44 to 58, carbyne 44 to 48. Not a reference.
+- The 8 references of `run_sevenn_decomp_neb_benchmark.py` are computed values (HCDS: ab initio and experimental), so its mean error of 3.0 does not show agreement with experiment.

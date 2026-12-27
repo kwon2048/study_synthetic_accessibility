@@ -1,0 +1,318 @@
+{
+ "metadata": {
+  "description": "Activation parameters of concerted decompositions, kcal/mol (Delta S in cal/mol/K), relative to the lowest reactant conformer; per path the higher step.",
+  "mean_abs_error": {
+   "criterion": 10.1,
+   "delta_g": 9.0
+  },
+  "script": "scripts/benchmark/run_concerted_barriers.py"
+ },
+ "records": [
+  {
+   "name": "TiNp4",
+   "t_k": 353.15,
+   "measured_delta_h": 21.5,
+   "measured_delta_g": 27.4,
+   "lowest_path": "alpha",
+   "paths": {
+    "alpha": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.1,
+      "MACE-OMol": 40.7,
+      "ORB-v3-omol": 42.3
+     },
+     "delta_h": 38.4,
+     "delta_g": 39.1,
+     "delta_s_cal": -1.9,
+     "imag_cm1": -1253.19,
+     "d_donor_h": 1.632,
+     "d_acceptor_h": 1.397,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.11,
+       3.03
+      ],
+      [
+       2.41,
+       1.12
+      ]
+     ],
+     "irc_ends_kcal": [
+      0.8,
+      26.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "CpTaNp2Cl2",
+   "t_k": 373.15,
+   "measured_delta_h": 21.0,
+   "measured_delta_g": 22.5,
+   "lowest_path": "alpha",
+   "paths": {
+    "gamma": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 35.3,
+      "MACE-OMol": 76.7,
+      "ORB-v3-omol": 75.1
+     },
+     "delta_h": 70.8,
+     "delta_g": 68.5,
+     "delta_s_cal": 6.3,
+     "imag_cm1": -1236.99,
+     "d_donor_h": 1.549,
+     "d_acceptor_h": 1.275,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.1,
+       2.8
+      ],
+      [
+       2.46,
+       1.1
+      ]
+     ],
+     "irc_ends_kcal": [
+      -12.8,
+      25.9
+     ]
+    },
+    "alpha": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 34.2,
+      "MACE-OMol": 38.6,
+      "ORB-v3-omol": 38.6
+     },
+     "delta_h": 35.6,
+     "delta_g": 36.2,
+     "delta_s_cal": -1.7,
+     "imag_cm1": -1402.16,
+     "d_donor_h": 1.419,
+     "d_acceptor_h": 1.523,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.1,
+       2.88
+      ],
+      [
+       3.48,
+       1.1
+      ]
+     ],
+     "irc_ends_kcal": [
+      6.5,
+      -11.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "W(CSiMe3)Np3",
+   "t_k": 373.15,
+   "measured_delta_h": 27.5,
+   "measured_delta_g": 28.2,
+   "lowest_path": "carbyne",
+   "paths": {
+    "carbyne": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 29.8,
+      "MACE-OMol": 37.2,
+      "ORB-v3-omol": 31.3
+     },
+     "delta_h": 28.6,
+     "delta_g": 29.2,
+     "delta_s_cal": -1.5,
+     "imag_cm1": -1428.64,
+     "d_donor_h": 1.632,
+     "d_acceptor_h": 1.682,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.11,
+       3.06
+      ],
+      [
+       2.65,
+       1.14
+      ]
+     ],
+     "irc_ends_kcal": [
+      0.1,
+      5.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Cp*2TiMe2",
+   "t_k": 373.15,
+   "measured_delta_h": 27.6,
+   "measured_delta_g": 28.7,
+   "lowest_path": "alpha",
+   "paths": {
+    "ring": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.8,
+      "MACE-OMol": 57.6,
+      "ORB-v3-omol": 58.3
+     },
+     "delta_h": 53.7,
+     "delta_g": 53.5,
+     "delta_s_cal": 0.4,
+     "imag_cm1": -1371.73,
+     "d_donor_h": 1.375,
+     "d_acceptor_h": 1.427,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.1,
+       2.59
+      ],
+      [
+       3.71,
+       1.1
+      ]
+     ],
+     "irc_ends_kcal": [
+      1.0,
+      6.6
+     ]
+    },
+    "alpha": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 34.5,
+      "MACE-OMol": 40.0,
+      "ORB-v3-omol": 44.7
+     },
+     "delta_h": 37.3,
+     "delta_g": 37.7,
+     "delta_s_cal": -1.2,
+     "imag_cm1": -1363.45,
+     "d_donor_h": 1.513,
+     "d_acceptor_h": 1.386,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.1,
+       2.77
+      ],
+      [
+       3.13,
+       1.1
+      ]
+     ],
+     "irc_ends_kcal": [
+      1.0,
+      8.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Cp*2Hf(CH2Ph)2",
+   "t_k": 373.15,
+   "measured_delta_h": 34.0,
+   "measured_delta_g": 33.6,
+   "lowest_path": "ring",
+   "paths": {
+    "ring": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 34.4,
+      "MACE-OMol": 45.5,
+      "ORB-v3-omol": 45.4
+     },
+     "delta_h": 40.9,
+     "delta_g": 40.8,
+     "delta_s_cal": 0.3,
+     "imag_cm1": -1406.11,
+     "d_donor_h": 1.356,
+     "d_acceptor_h": 1.445,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.1,
+       2.63
+      ],
+      [
+       2.71,
+       1.1
+      ]
+     ],
+     "irc_ends_kcal": [
+      23.9,
+      3.7
+     ]
+    },
+    "alpha": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 35.5,
+      "MACE-OMol": 45.5,
+      "ORB-v3-omol": 48.2
+     },
+     "delta_h": 42.9,
+     "delta_g": 43.0,
+     "delta_s_cal": -0.3,
+     "imag_cm1": -1524.67,
+     "d_donor_h": 1.555,
+     "d_acceptor_h": 1.437,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.11,
+       3.05
+      ],
+      [
+       4.37,
+       1.1
+      ]
+     ],
+     "irc_ends_kcal": [
+      3.1,
+      7.1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Pt[(CH2)3NMe2]2",
+   "t_k": 383.15,
+   "measured_delta_h": null,
+   "measured_delta_g": 29.9,
+   "lowest_path": "beta",
+   "paths": {
+    "beta": {
+     "step": 1,
+     "delta_e": {
+      "SevenNet-Omni (MatPES-PBE)": 37.5,
+      "MACE-OMol": 43.3,
+      "ORB-v3-omol": 44.4
+     },
+     "delta_h": 42.0,
+     "delta_g": 41.1,
+     "delta_s_cal": 2.2,
+     "imag_cm1": -220.98,
+     "d_donor_h": 1.196,
+     "d_acceptor_h": 1.931,
+     "irc_ends_donor_h_acceptor_h": [
+      [
+       1.1,
+       3.33
+      ],
+      [
+       2.33,
+       1.56
+      ]
+     ],
+     "irc_ends_kcal": [
+      -0.0,
+      16.3
+     ]
+    }
+   }
+  }
+ ]
+}
