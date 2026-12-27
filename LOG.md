@@ -475,3 +475,14 @@
 - Pt: Sella from held structures stalls at fmax 0.45 (soft N arm), forces agree with energy differences to 0.002 eV/A. The H transfer is downhill once C-H points at Pt; the saddle (37.5 SevenNet, 221i) is the loss of N, reductive elimination lies lower (29.7).
 - g-xTB single points on the SevenNet geometries: alpha 44 to 58, carbyne 44 to 48. Not a reference.
 - The 8 references of `run_sevenn_decomp_neb_benchmark.py` are computed values (HCDS: ab initio and experimental), so its mean error of 3.0 does not show agreement with experiment.
+
+## 2026-12-27 — filter v2 fixed, criterion for the held-out set written before any of its values exist
+
+- Why not the old filter: at its rates on the matched series (5 of 27, 3 of 41) it would pass the default held-out criterion with a chance of about 6 %.
+- `python scripts/benchmark/filter_v2.py` (stored values, no GPU): warned 5 of 27 failures (Ce(thd)3 MOMA and DMDE, [Tm(tfaa)3(H2O)2], two ruthenocene acids by the gate) and 0 of 41 working compounds. Pairs 111: loss rule 5 right, reduction rule 9 right, none wrong, 97 held; S = 14, p = 0.004. Development data: both rules were found on these compounds.
+- [Ag(NHC)(hfac)] against (fod) is held: SevenNet and the other two models disagree. The loss rule has a temperature for 6 compounds only. With the temperature 20 °C lower or higher nothing changes; 40 °C lower loses one failure, 40 °C higher adds one false alarm.
+- Held-out set, fixed now. Models: 7net-omni, MACE-OMol, ORB-v3-omol, protocol of `run_neutral_ligand_loss.py` and `run_metal_reduction.py`; one metal unit as drawn. Temperatures: H01 125 °C (isothermal TGA of the paper), H03 130 °C (source of [Ag(cod)(hfac)]2, Table 4 of the review); the sources of H06, H07 and H08 give none, so the loss rule is held there. Reduction rule: the two pairs of H06 with PBu3. A compound without a result is held.
+- Reported beside the criterion, not part of it: the reduction rule on H04 and H05 (no neutral ligand; never tested for that), and the default criterion.
+- Chance of passing for assumed rates of the loss rule (warned failures / warned working compounds, reduction right): 90 / 10 %, 90 %: 93 %; 80 / 20 %, 80 %: 67 %; 70 / 30 %, 70 %: 33 %; no skill: 3 %.
+- New `tests/test_filter_v2.py` (5 tests). Full suite, 278 tests: 275 passed, 3 failed (test_05, test_09, test_20, known); the files that need the GPU were run on it separately.
+- Erratum of the locked set, no effect on labels: the note and condition of HOLD-014 name Table 3 of the review for the ALD use; it is Table 4 (p. 31). To be corrected with the next change of the set.
