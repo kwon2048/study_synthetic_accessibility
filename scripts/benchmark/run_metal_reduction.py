@@ -119,13 +119,13 @@ def _init_worker():
     _CALC = mlip.make_calculator()
 
 
-def _relax_one(key, smiles, seed):
+def _relax_one(key, smiles, seed, embed=None):
     from rdkit import Chem
 
     from dimer_search_v2 import relax
     from run_ligand_redistribution import _embed
 
-    emb = _embed(smiles, seed)
+    emb = (embed or _embed)(smiles, seed)
     if emb is None:
         return None
     syms, pos = emb

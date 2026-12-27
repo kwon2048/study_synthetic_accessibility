@@ -15,6 +15,7 @@ Two compounds of a series are compared by the loss rule if it warns about one an
 Criterion for the held-out set, fixed before any of its values exist: over all fail/work pairs of a series, S = right - wrong
 comparisons; passed if p < 0.05 for S under exact permutation of the outcomes within each series (one-sided). Passing supports
 v2 inside its scope only. The matched series below are development data: both rules were found on them.
+Result: not passed (S = -9, p = 0.88; run_holdout_v2.py, LOG.md 2026-12-27).
 
     python scripts/benchmark/filter_v2.py
 """

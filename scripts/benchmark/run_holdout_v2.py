@@ -46,7 +46,7 @@ BESIDE = ("H04_Ag_pyrazolates", "H05_Ag_guanidinate_amidinate")
 EV_TO_KCAL = 23.060548
 WORKERS = 2  # each worker holds its own model copy on the GPU (CLAUDE.md)
 
-BTMSA, PPH3, PBU3 = "C[Si](C)(C)C#C([Si](C)(C)C)", "P(c1ccccc1)(c1ccccc1)c1ccccc1", "P(CCCC)(CCCC)CCCC"
+BTMSA, PPH3, PBU3 = "C[Si](C)(C)C8#C([Si](C)(C)C)", "P(c1ccccc1)(c1ccccc1)c1ccccc1", "P(CCCC)(CCCC)CCCC"  # 8: both C of BTMSA on Ag
 TBU, CF3, C3F7 = red.TBU, red.CF3, red.C3F7
 
 
@@ -76,8 +76,8 @@ def _pyrazoles(r3, r5):
 # held-out name -> (SMILES of the complex, coupled ligand)
 IPR = "C(C)C"
 REDUCTION = {
-    "[Ag(BTMSA)(hfac)]": (_diketonate(CF3, CF3, BTMSA + "->"), "hfac-hfac"),
-    "[Ag(BTMSA)(fod)]": (_diketonate(TBU, C3F7, BTMSA + "->"), "fod-fod"),
+    "[Ag(BTMSA)(hfac)]": (_diketonate(CF3, CF3, BTMSA + "->", "<-8"), "hfac-hfac"),
+    "[Ag(BTMSA)(fod)]": (_diketonate(TBU, C3F7, BTMSA + "->", "<-8"), "fod-fod"),
     "[Ag(PPh3)(Nthd)]": (_ketoiminate(TBU, TBU, "", PPH3), "Nthd-Nthd"),
     "[Ag(PBu3)(Nthd)]": (_ketoiminate(TBU, TBU, "", PBU3), "Nthd-Nthd"),
     "[Ag(PPh3)(NacacMe)]": (_ketoiminate("C", "C", "C", PPH3), "nacac-nacac"),
@@ -157,6 +157,22 @@ def _run(path, fn, jobs, initializer):
                 print(f"  {os.path.basename(path)} {n}/{len(jobs)}", flush=True)
 
 
+def _embed_side_on(smiles, seed):
+    """Start geometry with the alkyne face-on; the embedding of red._relax_one breaks its triple bond."""
+    from rdkit import Chem
+
+    from element_physics import find_central_atom_intrinsic
+    from hapticity import embed_hapto_3d
+
+    mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+    pos = embed_hapto_3d(mol, find_central_atom_intrinsic(mol)[0], seed)
+    return None if pos is None else ([a.GetSymbol() for a in mol.GetAtoms()], pos)
+
+
+def _relax_side_on(key, smiles, seed):
+    return red._relax_one(key, smiles, seed, _embed_side_on)
+
+
 def _freq(key, geom):
     return dict(zip(("key", "freqs_cm"), loss._freq_one(key, geom)))
 
@@ -176,7 +192,8 @@ def run_relax():
     jobs = [(name, s, seed) for name, (smiles, _) in REDUCTION.items() if name in drawn
             for s in smiles or [drawn[name]] for seed in red.SEEDS]
     jobs += [(key, s, seed) for key, smiles in COUPLED.items() for s in smiles for seed in red.SEEDS_COUPLED]
-    _run(CONFORMERS, red._relax_one, [j for j in jobs if j not in done], red._init_worker)
+    for fn, side_on in ((red._relax_one, False), (_relax_side_on, True)):
+        _run(CONFORMERS, fn, [j for j in jobs if j not in done and ("BTMSA" in j[0]) == side_on], red._init_worker)
     with open(GEOMS, "w", encoding="utf-8") as fh:
         for g in [*geoms.values(), *(_conformer_geom(o) for o in _lines(CONFORMERS) if o["ok"])]:
             fh.write(json.dumps({"key": mlip.geometry_hash(g), "geom": g}) + "\n")

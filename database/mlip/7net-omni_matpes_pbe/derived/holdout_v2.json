@@ -1,0 +1,1487 @@
+{
+ "metadata": {
+  "script": "scripts/benchmark/run_holdout_v2.py",
+  "use": {
+   "date": "2026-12-27",
+   "commit": "618c02f",
+   "mlip": "7net-omni_matpes_pbe (geometries, frequencies), MACE-OMol, ORB-v3-omol",
+   "criterion": "S = right - wrong comparisons of filter_v2.compare over the 49 fail/work pairs of the series, exact permutation of the outcomes within each series, one-sided p < 0.05",
+   "script": "scripts/benchmark/run_holdout_v2.py"
+  },
+  "models": [
+   "SevenNet-Omni (MatPES-PBE)",
+   "MACE-OMol",
+   "ORB-v3-omol"
+  ],
+  "reduction": "kcal/mol, 1/2 E(L-L) - E(complex); only differences between compounds with one neutral ligand have a meaning"
+ },
+ "result": {
+  "criterion": {
+   "S": -9,
+   "p": 0.8809523809523809,
+   "passed": false,
+   "pairs": 49,
+   "loss_right": 2,
+   "loss_wrong": 12,
+   "reduction_right": 1,
+   "reduction_wrong": 0,
+   "held": 34
+  },
+  "compared_pairs": [
+   {
+    "fail": "[Ag(hfac)(SMe2)]",
+    "work": "[Ag(BTMSA)(hfac)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SMe2)]",
+    "work": "[Ag(BTMSA)(fod)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SMe2)]",
+    "work": "[Ag(cod)(hfac)]2",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SEt2)]",
+    "work": "[Ag(PMe3)(hfac)]",
+    "right": true,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SEt2)]",
+    "work": "[Ag(pmdien)(hfac)]",
+    "right": true,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SnPr2)]",
+    "work": "[Ag(BTMSA)(hfac)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SnPr2)]",
+    "work": "[Ag(BTMSA)(fod)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SnPr2)]",
+    "work": "[Ag(cod)(hfac)]2",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SnBu2)]",
+    "work": "[Ag(BTMSA)(hfac)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SnBu2)]",
+    "work": "[Ag(BTMSA)(fod)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(SnBu2)]",
+    "work": "[Ag(cod)(hfac)]2",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(1,4-oxathiane)]",
+    "work": "[Ag(BTMSA)(hfac)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(1,4-oxathiane)]",
+    "work": "[Ag(BTMSA)(fod)]",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(hfac)(1,4-oxathiane)]",
+    "work": "[Ag(cod)(hfac)]2",
+    "right": false,
+    "rule": "loss"
+   },
+   {
+    "fail": "[Ag(PBu3)(NacacMe)]",
+    "work": "[Ag(PBu3)(thd)]",
+    "right": true,
+    "rule": "reduction"
+   }
+  ],
+  "beside": {
+   "default_criterion_old_flags": {
+    "fail": [
+     5,
+     16
+    ],
+    "work": [
+     5,
+     11
+    ],
+    "p_two_sided": 0.7164744884433428
+   },
+   "default_criterion_v2": {
+    "fail": [
+     1,
+     20
+    ],
+    "work": [
+     3,
+     13
+    ],
+    "p_two_sided": 0.29623741388447267
+   },
+   "tier_a": {
+    "S_p": [
+     0,
+     1.0
+    ],
+    "old_flags": {
+     "fail": [
+      1,
+      1
+     ],
+     "work": [
+      1,
+      3
+     ],
+     "p_two_sided": 1.0
+    }
+   },
+   "concordance_bde_min": {
+    "mean": 0.6546666666666667,
+    "per_series": {
+     "H01_Fe_TMEDA": 1.0,
+     "H03_Ag_diketonate_adducts": 0.44,
+     "H06_Ag_phosphine_ketoiminates": 0.5,
+     "H08_Ag_aryloxides": 1.0,
+     "H09_Sr_aminoalkoxide_diketonates": 0.3333333333333333
+    }
+   },
+   "concordance_delta_e_dimer": {
+    "mean": 0.4686666666666667,
+    "per_series": {
+     "H01_Fe_TMEDA": 0.0,
+     "H03_Ag_diketonate_adducts": 0.76,
+     "H06_Ag_phosphine_ketoiminates": 0.25,
+     "H08_Ag_aryloxides": 1.0,
+     "H09_Sr_aminoalkoxide_diketonates": 0.3333333333333333
+    }
+   },
+   "reduction_without_neutral_ligand": [
+    {
+     "fail": "[Ag(3,5-tBu2pz)]3",
+     "work": "[Ag(3-CF3-5-tBu-pz)]3",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 1.88,
+      "MACE-OMol": -1.76,
+      "ORB-v3-omol": -1.31
+     }
+    },
+    {
+     "fail": "[Ag(3,5-tBu2pz)]3",
+     "work": "[Ag(3,5-(CF3)2pz)]3",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": -1.7,
+      "MACE-OMol": -9.31,
+      "ORB-v3-omol": -8.02
+     }
+    },
+    {
+     "fail": "[Ag(Me2NC(NiPr)2)]3",
+     "work": "[Ag(iPrNC(Me)NiPr)]2",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 2.26,
+      "MACE-OMol": 0.99,
+      "ORB-v3-omol": 2.07
+     }
+    },
+    {
+     "fail": "[Ag(Me2NC(NiPr)2)]3",
+     "work": "[Ag(tBu-iminopyrrolidinate)]2",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 4.44,
+      "MACE-OMol": 1.78,
+      "ORB-v3-omol": 2.63
+     }
+    },
+    {
+     "fail": "[Ag(Me2NC(NiPr)2)]3",
+     "work": "[Ag(bicyclic amidinate)]4",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 8.09,
+      "MACE-OMol": 8.77,
+      "ORB-v3-omol": 8.87
+     }
+    },
+    {
+     "fail": "[Ag(Et2NC(NiPr)2)]3",
+     "work": "[Ag(iPrNC(Me)NiPr)]2",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 0.45,
+      "MACE-OMol": -1.32,
+      "ORB-v3-omol": -0.23
+     }
+    },
+    {
+     "fail": "[Ag(Et2NC(NiPr)2)]3",
+     "work": "[Ag(tBu-iminopyrrolidinate)]2",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 2.64,
+      "MACE-OMol": -0.53,
+      "ORB-v3-omol": 0.34
+     }
+    },
+    {
+     "fail": "[Ag(Et2NC(NiPr)2)]3",
+     "work": "[Ag(bicyclic amidinate)]4",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 6.28,
+      "MACE-OMol": 6.46,
+      "ORB-v3-omol": 6.58
+     }
+    },
+    {
+     "fail": "[Ag(iPr2NC(NiPr)2)]3",
+     "work": "[Ag(iPrNC(Me)NiPr)]2",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 3.07,
+      "MACE-OMol": 0.28,
+      "ORB-v3-omol": 1.64
+     }
+    },
+    {
+     "fail": "[Ag(iPr2NC(NiPr)2)]3",
+     "work": "[Ag(tBu-iminopyrrolidinate)]2",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 5.25,
+      "MACE-OMol": 1.07,
+      "ORB-v3-omol": 2.21
+     }
+    },
+    {
+     "fail": "[Ag(iPr2NC(NiPr)2)]3",
+     "work": "[Ag(bicyclic amidinate)]4",
+     "fail_minus_work_kcal_mol": {
+      "SevenNet-Omni (MatPES-PBE)": 8.9,
+      "MACE-OMol": 8.06,
+      "ORB-v3-omol": 8.45
+     }
+    }
+   ],
+   "no_result": []
+  }
+ },
+ "loss": [
+  {
+   "name": "Fe(acac)2(TMEDA)",
+   "ligand": "CN(C)CCN(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 16.04,
+    "MACE-OMol": 65.62,
+    "ORB-v3-omol": 64.32
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -65.0,
+    "MACE-OMol": 675.0,
+    "ORB-v3-omol": 655.0
+   },
+   "t_loss_median_c": 655.0,
+   "quintet": {
+    "delta_e_kcal_mol": {
+     "SevenNet-Omni (MatPES-PBE)": 16.04,
+     "MACE-OMol": 30.92,
+     "ORB-v3-omol": 31.89
+    },
+    "t_loss_c": {
+     "SevenNet-Omni (MatPES-PBE)": -65.0,
+     "MACE-OMol": 151.0,
+     "ORB-v3-omol": 165.0
+    },
+    "t_loss_median_c": 151.0
+   }
+  },
+  {
+   "name": "Fe(tfac)2(TMEDA)",
+   "ligand": "CN(C)CCN(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 22.87,
+    "MACE-OMol": 72.59,
+    "ORB-v3-omol": 71.79
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 30.0,
+    "MACE-OMol": 769.0,
+    "ORB-v3-omol": 757.0
+   },
+   "t_loss_median_c": 757.0,
+   "quintet": {
+    "delta_e_kcal_mol": {
+     "SevenNet-Omni (MatPES-PBE)": 22.87,
+     "MACE-OMol": 37.36,
+     "ORB-v3-omol": 38.64
+    },
+    "t_loss_c": {
+     "SevenNet-Omni (MatPES-PBE)": 30.0,
+     "MACE-OMol": 240.0,
+     "ORB-v3-omol": 258.0
+    },
+    "t_loss_median_c": 240.0
+   }
+  },
+  {
+   "name": "Fe(hfac)2(TMEDA)",
+   "ligand": "CN(C)CCN(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 29.7,
+    "MACE-OMol": 81.23,
+    "ORB-v3-omol": 80.13
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 116.0,
+    "MACE-OMol": 871.0,
+    "ORB-v3-omol": 855.0
+   },
+   "t_loss_median_c": 855.0,
+   "quintet": {
+    "delta_e_kcal_mol": {
+     "SevenNet-Omni (MatPES-PBE)": 29.7,
+     "MACE-OMol": 42.1,
+     "ORB-v3-omol": 44.45
+    },
+    "t_loss_c": {
+     "SevenNet-Omni (MatPES-PBE)": 116.0,
+     "MACE-OMol": 293.0,
+     "ORB-v3-omol": 328.0
+    },
+    "t_loss_median_c": 293.0
+   }
+  },
+  {
+   "name": "[Ag(hfac)(SMe2)]",
+   "ligand": "CSC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 25.67,
+    "MACE-OMol": 27.36,
+    "ORB-v3-omol": 27.79
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 148.0,
+    "MACE-OMol": 178.0,
+    "ORB-v3-omol": 185.0
+   },
+   "t_loss_median_c": 178.0
+  },
+  {
+   "name": "[Ag(hfac)(SEt2)]",
+   "ligand": "CCSCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 22.63,
+    "MACE-OMol": 25.21,
+    "ORB-v3-omol": 25.63
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 80.0,
+    "MACE-OMol": 124.0,
+    "ORB-v3-omol": 131.0
+   },
+   "t_loss_median_c": 124.0
+  },
+  {
+   "name": "[Ag(hfac)(SnPr2)]",
+   "ligand": "CCCSCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 25.53,
+    "MACE-OMol": 27.78,
+    "ORB-v3-omol": 28.83
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 116.0,
+    "MACE-OMol": 153.0,
+    "ORB-v3-omol": 170.0
+   },
+   "t_loss_median_c": 153.0
+  },
+  {
+   "name": "[Ag(hfac)(SnBu2)]",
+   "ligand": "CCCCSCCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 24.45,
+    "MACE-OMol": 27.85,
+    "ORB-v3-omol": 28.87
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 87.0,
+    "MACE-OMol": 141.0,
+    "ORB-v3-omol": 157.0
+   },
+   "t_loss_median_c": 141.0
+  },
+  {
+   "name": "[Ag(hfac)(1,4-oxathiane)]",
+   "ligand": "C1CSCCO1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 24.36,
+    "MACE-OMol": 26.32,
+    "ORB-v3-omol": 26.57
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 110.0,
+    "MACE-OMol": 143.0,
+    "ORB-v3-omol": 148.0
+   },
+   "t_loss_median_c": 143.0
+  },
+  {
+   "name": "[Ag(BTMSA)(hfac)]",
+   "ligand": "C[Si](C)(C)C#C[Si](C)(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 22.51,
+    "MACE-OMol": 25.26,
+    "ORB-v3-omol": 25.45
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 53.0,
+    "MACE-OMol": 95.0,
+    "ORB-v3-omol": 98.0
+   },
+   "t_loss_median_c": 95.0
+  },
+  {
+   "name": "[Ag(BTMSA)(fod)]",
+   "ligand": "C[Si](C)(C)C#C[Si](C)(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 22.99,
+    "MACE-OMol": 26.44,
+    "ORB-v3-omol": 26.39
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 68.0,
+    "MACE-OMol": 122.0,
+    "ORB-v3-omol": 122.0
+   },
+   "t_loss_median_c": 122.0
+  },
+  {
+   "name": "[Ag(cod)(hfac)]2",
+   "ligand": "C1=CCC/C=C/CC1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 16.17,
+    "MACE-OMol": 22.63,
+    "ORB-v3-omol": 23.71
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -27.0,
+    "MACE-OMol": 78.0,
+    "ORB-v3-omol": 96.0
+   },
+   "t_loss_median_c": 78.0
+  },
+  {
+   "name": "[Ag(PMe3)(hfac)]",
+   "ligand": "CP(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 34.36,
+    "MACE-OMol": 37.35,
+    "ORB-v3-omol": 37.59
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 281.0,
+    "MACE-OMol": 334.0,
+    "ORB-v3-omol": 338.0
+   },
+   "t_loss_median_c": 334.0
+  },
+  {
+   "name": "[Ag(pmdien)(hfac)]",
+   "ligand": "CN(C)CCN(C)CCN(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 35.08,
+    "MACE-OMol": 47.07,
+    "ORB-v3-omol": 48.55
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 226.0,
+    "MACE-OMol": 413.0,
+    "ORB-v3-omol": 437.0
+   },
+   "t_loss_median_c": 413.0
+  },
+  {
+   "name": "[Ag(PPh3)(Nthd)]",
+   "ligand": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 32.4,
+    "MACE-OMol": 34.06,
+    "ORB-v3-omol": 33.96
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 213.0,
+    "MACE-OMol": 239.0,
+    "ORB-v3-omol": 238.0
+   },
+   "t_loss_median_c": 238.0
+  },
+  {
+   "name": "[Ag(PBu3)(Nthd)]",
+   "ligand": "CCCCP(CCCC)CCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 35.67,
+    "MACE-OMol": 38.47,
+    "ORB-v3-omol": 38.55
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 254.0,
+    "MACE-OMol": 298.0,
+    "ORB-v3-omol": 300.0
+   },
+   "t_loss_median_c": 298.0
+  },
+  {
+   "name": "[Ag(PPh3)(NacacMe)]",
+   "ligand": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 31.28,
+    "MACE-OMol": 33.08,
+    "ORB-v3-omol": 33.13
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 214.0,
+    "MACE-OMol": 244.0,
+    "ORB-v3-omol": 245.0
+   },
+   "t_loss_median_c": 244.0
+  },
+  {
+   "name": "[Ag(PBu3)(NacacMe)]",
+   "ligand": "CCCCP(CCCC)CCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 34.19,
+    "MACE-OMol": 36.38,
+    "ORB-v3-omol": 37.09
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 255.0,
+    "MACE-OMol": 290.0,
+    "ORB-v3-omol": 302.0
+   },
+   "t_loss_median_c": 290.0
+  },
+  {
+   "name": "[Ag(PBu3)(thd)]",
+   "ligand": "CCCCP(CCCC)CCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 34.09,
+    "MACE-OMol": 38.03,
+    "ORB-v3-omol": 37.52
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 230.0,
+    "MACE-OMol": 292.0,
+    "ORB-v3-omol": 284.0
+   },
+   "t_loss_median_c": 284.0
+  },
+  {
+   "name": "[Ag(PPh3)(Cp)]",
+   "ligand": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 34.36,
+    "MACE-OMol": 37.36,
+    "ORB-v3-omol": 38.15
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 268.0,
+    "MACE-OMol": 318.0,
+    "ORB-v3-omol": 332.0
+   },
+   "t_loss_median_c": 318.0
+  },
+  {
+   "name": "[Ag(PBu3)(1,2,4-(SiMe3)3C5H2)]",
+   "ligand": "CCCCP(CCCC)CCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 36.77,
+    "MACE-OMol": 47.2,
+    "ORB-v3-omol": 48.24
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 249.0,
+    "MACE-OMol": 408.0,
+    "ORB-v3-omol": 424.0
+   },
+   "t_loss_median_c": 408.0
+  },
+  {
+   "name": "[Ag(PEt3)(C5Ph5)]",
+   "ligand": "CCP(CC)CC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 35.87,
+    "MACE-OMol": 46.61,
+    "ORB-v3-omol": 47.34
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 275.0,
+    "MACE-OMol": 452.0,
+    "ORB-v3-omol": 464.0
+   },
+   "t_loss_median_c": 452.0
+  },
+  {
+   "name": "[Ag(PtBu3)(C5(CF3)5)]",
+   "ligand": "CC(C)(C)P(C(C)(C)C)C(C)(C)C",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 45.28,
+    "MACE-OMol": 57.71,
+    "ORB-v3-omol": 59.72
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": 399.0,
+    "MACE-OMol": 599.0,
+    "ORB-v3-omol": 631.0
+   },
+   "t_loss_median_c": 599.0
+  },
+  {
+   "name": "[Ag(PPh3)2(2,4,6-(Me2NCH2)3C6H2O)]",
+   "ligand": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 4.94,
+    "MACE-OMol": 21.13,
+    "ORB-v3-omol": 21.66
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -209.0,
+    "MACE-OMol": 24.0,
+    "ORB-v3-omol": 32.0
+   },
+   "t_loss_median_c": 24.0
+  },
+  {
+   "name": "[Ag(PnBu3)2(2-nitrophenoxide)]",
+   "ligand": "CCCCP(CCCC)CCCC",
+   "delta_e_kcal_mol": {
+    "SevenNet-Omni (MatPES-PBE)": 12.55,
+    "MACE-OMol": 18.58,
+    "ORB-v3-omol": 20.85
+   },
+   "t_loss_c": {
+    "SevenNet-Omni (MatPES-PBE)": -104.0,
+    "MACE-OMol": -15.0,
+    "ORB-v3-omol": 18.0
+   },
+   "t_loss_median_c": -15.0
+  }
+ ],
+ "records": [
+  {
+   "name": "Fe(acac)2(TMEDA)",
+   "series": "H01_Fe_TMEDA",
+   "outcome": "fail",
+   "metal": "Fe",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CN(C)CCN(C)C": 655.0
+   },
+   "source_temp_c": 125.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 16.04,
+   "delta_e_dimer_kcal_mol": 0.45,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "Fe(tfac)2(TMEDA)",
+   "series": "H01_Fe_TMEDA",
+   "outcome": "work",
+   "metal": "Fe",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CN(C)CCN(C)C": 757.0
+   },
+   "source_temp_c": 125.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 22.87,
+   "delta_e_dimer_kcal_mol": -0.01,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "Fe(hfac)2(TMEDA)",
+   "series": "H01_Fe_TMEDA",
+   "outcome": "work",
+   "metal": "Fe",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CN(C)CCN(C)C": 855.0
+   },
+   "source_temp_c": 125.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 29.7,
+   "delta_e_dimer_kcal_mol": -3.16,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(hfac)(SMe2)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CSC": 178.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 25.67,
+   "delta_e_dimer_kcal_mol": -9.62,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(hfac)(SEt2)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCSCC": 124.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 22.63,
+   "delta_e_dimer_kcal_mol": -11.04,
+   "verdict": [
+    "warning",
+    "loss"
+   ]
+  },
+  {
+   "name": "[Ag(hfac)(SnPr2)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCSCCC": 153.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 25.53,
+   "delta_e_dimer_kcal_mol": -7.15,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(hfac)(SnBu2)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCCSCCCC": 141.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 24.45,
+   "delta_e_dimer_kcal_mol": -9.97,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(hfac)(1,4-oxathiane)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "C1CSCCO1": 143.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 24.36,
+   "delta_e_dimer_kcal_mol": -9.46,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(BTMSA)(hfac)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "C[Si](C)(C)C#C[Si](C)(C)C": 95.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 3505.3305064418782,
+    "MACE-OMol": 653633.9056391263,
+    "ORB-v3-omol": 653631.8207627578
+   },
+   "bde_min_kcal_mol": 22.51,
+   "delta_e_dimer_kcal_mol": -3.12,
+   "verdict": [
+    "warning",
+    "loss"
+   ]
+  },
+  {
+   "name": "[Ag(BTMSA)(fod)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "C[Si](C)(C)C#C[Si](C)(C)C": 122.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 3512.1425497513274,
+    "MACE-OMol": 653632.376966096,
+    "ORB-v3-omol": 653631.2352410313
+   },
+   "bde_min_kcal_mol": 22.99,
+   "delta_e_dimer_kcal_mol": -2.36,
+   "verdict": [
+    "warning",
+    "loss"
+   ]
+  },
+  {
+   "name": "[Ag(cod)(hfac)]2",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "C1=CCC/C=C/CC1": 78.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 16.17,
+   "delta_e_dimer_kcal_mol": -8.38,
+   "verdict": [
+    "warning",
+    "loss"
+   ]
+  },
+  {
+   "name": "[Ag(PMe3)(hfac)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CP(C)C": 334.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 34.36,
+   "delta_e_dimer_kcal_mol": -11.72,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(pmdien)(hfac)]",
+   "series": "H03_Ag_diketonate_adducts",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CN(C)CCN(C)CCN(C)C": 413.0
+   },
+   "source_temp_c": 130.0,
+   "reduction": null,
+   "bde_min_kcal_mol": 35.08,
+   "delta_e_dimer_kcal_mol": -5.99,
+   "verdict": [
+    "held",
+    "ligand stays, other pathways not judged"
+   ]
+  },
+  {
+   "name": "[Ag(3,5-tBu2pz)]3",
+   "series": "H04_Ag_pyrazolates",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 16.79554844891611,
+    "MACE-OMol": 92183.40629049989,
+    "ORB-v3-omol": 92183.86502800781
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(3-CF3-5-tBu-pz)]3",
+   "series": "H04_Ag_pyrazolates",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 14.91101966166181,
+    "MACE-OMol": 92185.17013555852,
+    "ORB-v3-omol": 92185.17119185938
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(3,5-(CF3)2pz)]3",
+   "series": "H04_Ag_pyrazolates",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 18.494061508822032,
+    "MACE-OMol": 92192.71454443196,
+    "ORB-v3-omol": 92191.88217164844
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(Me2NC(NiPr)2)]3",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 32.02832238557909,
+    "MACE-OMol": 92202.36827784945,
+    "ORB-v3-omol": 92202.26392226171
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(Et2NC(NiPr)2)]3",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 30.221371480232218,
+    "MACE-OMol": 92200.0590303121,
+    "ORB-v3-omol": 92199.96687548829
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(iPr2NC(NiPr)2)]3",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 32.83432123368724,
+    "MACE-OMol": 92201.65736993268,
+    "ORB-v3-omol": 92201.836041
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(iPrNC(Me)NiPr)]2",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 29.76651036052566,
+    "MACE-OMol": 92201.37424362508,
+    "ORB-v3-omol": 92200.19207615235
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(tBu-iminopyrrolidinate)]2",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 27.584946661331255,
+    "MACE-OMol": 92200.59236239763,
+    "ORB-v3-omol": 92199.62907449219
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(bicyclic amidinate)]4",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 12 e-, 1 ligand"
+   ],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 23.93883211418006,
+    "MACE-OMol": 92193.60041034948,
+    "ORB-v3-omol": 92193.39101609765
+   },
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PPh3)(Nthd)]",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "c1ccc(P(c2ccccc2)c2ccccc2)cc1": 238.0
+   },
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 5181.606598058416,
+    "MACE-OMol": 742507.9097717825,
+    "ORB-v3-omol": 742508.1185975469
+   },
+   "bde_min_kcal_mol": 32.4,
+   "delta_e_dimer_kcal_mol": -1.33,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PBu3)(Nthd)]",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCCP(CCCC)CCCC": 298.0
+   },
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 5008.705436290478,
+    "MACE-OMol": 603523.032369172,
+    "ORB-v3-omol": 603523.1866844688
+   },
+   "bde_min_kcal_mol": 35.67,
+   "delta_e_dimer_kcal_mol": -0.6,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PPh3)(NacacMe)]",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "c1ccc(P(c2ccccc2)c2ccccc2)cc1": 244.0
+   },
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 5165.701544581907,
+    "MACE-OMol": 742497.1734740416,
+    "ORB-v3-omol": 742497.3540058048
+   },
+   "bde_min_kcal_mol": 31.28,
+   "delta_e_dimer_kcal_mol": -1.43,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PBu3)(NacacMe)]",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCCP(CCCC)CCCC": 290.0
+   },
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 4994.34648615809,
+    "MACE-OMol": 603514.2986241777,
+    "ORB-v3-omol": 603514.6740993672
+   },
+   "bde_min_kcal_mol": 34.19,
+   "delta_e_dimer_kcal_mol": -2.98,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PBu3)(thd)]",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCCP(CCCC)CCCC": 284.0
+   },
+   "source_temp_c": null,
+   "reduction": {
+    "SevenNet-Omni (MatPES-PBE)": 5009.06727469571,
+    "MACE-OMol": 603522.2789691032,
+    "ORB-v3-omol": 603523.1641644024
+   },
+   "bde_min_kcal_mol": 34.09,
+   "delta_e_dimer_kcal_mol": -1.71,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PPh3)(Cp)]",
+   "series": "H07_Ag_cyclopentadienyls",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "c1ccc(P(c2ccccc2)c2ccccc2)cc1": 318.0
+   },
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 34.36,
+   "delta_e_dimer_kcal_mol": -2.98,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PBu3)(1,2,4-(SiMe3)3C5H2)]",
+   "series": "H07_Ag_cyclopentadienyls",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCCP(CCCC)CCCC": 408.0
+   },
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 36.77,
+   "delta_e_dimer_kcal_mol": -1.06,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PEt3)(C5Ph5)]",
+   "series": "H07_Ag_cyclopentadienyls",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCP(CC)CC": 452.0
+   },
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 32.69,
+   "delta_e_dimer_kcal_mol": -1.25,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PtBu3)(C5(CF3)5)]",
+   "series": "H07_Ag_cyclopentadienyls",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": true,
+   "hold_reasons": [
+    "Ag 14 e-, 2 ligands"
+   ],
+   "t_loss_c": {
+    "CC(C)(C)P(C(C)(C)C)C(C)(C)C": 599.0
+   },
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": null,
+   "delta_e_dimer_kcal_mol": null,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PPh3)2(2,4,6-(Me2NCH2)3C6H2O)]",
+   "series": "H08_Ag_aryloxides",
+   "outcome": "fail",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "c1ccc(P(c2ccccc2)c2ccccc2)cc1": 24.0
+   },
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 4.94,
+   "delta_e_dimer_kcal_mol": -2.51,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Ag(PnBu3)2(2-nitrophenoxide)]",
+   "series": "H08_Ag_aryloxides",
+   "outcome": "work",
+   "metal": "Ag",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {
+    "CCCCP(CCCC)CCCC": -15.0
+   },
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 12.55,
+   "delta_e_dimer_kcal_mol": 0.02,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Sr(bdmp)(hfac)]3",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "outcome": "fail",
+   "metal": "Sr",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 87.52,
+   "delta_e_dimer_kcal_mol": 2.16,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Sr(bdeamp)(hfac)]3",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "outcome": "fail",
+   "metal": "Sr",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 87.05,
+   "delta_e_dimer_kcal_mol": 1.93,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Sr(dadamb)(hfac)]3",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "outcome": "fail",
+   "metal": "Sr",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 80.19,
+   "delta_e_dimer_kcal_mol": -3.74,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  },
+  {
+   "name": "[Sr(demamp)(tmhd)]2",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "outcome": "work",
+   "metal": "Sr",
+   "gate_reasons": [],
+   "held": false,
+   "hold_reasons": [],
+   "t_loss_c": {},
+   "source_temp_c": null,
+   "reduction": null,
+   "bde_min_kcal_mol": 80.4,
+   "delta_e_dimer_kcal_mol": 0.16,
+   "verdict": [
+    "held",
+    "no rule applies"
+   ]
+  }
+ ]
+}
