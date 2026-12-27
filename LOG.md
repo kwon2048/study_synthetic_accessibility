@@ -455,6 +455,18 @@
 
 - `run_crest_conformers.py`: lower by more than 1 kcal/mol in 12 of 35 with 7net-omni and 21 of 35 with g-xTB; not adopted, DB not changed (README decision 2026-12-26).
 
+## 2026-12-27 — held-out test set from unused literature failures (no physics run)
+
+- `database/external/literature_holdout_set.json`, 8 series, 21 fail and 16 work; rule, scoring protocol and the excluded compounds with reasons are in the file (README decision 2026-12-27).
+- Of the 41 `negative` records 18 were unused; 10 of them gave drawn compounds with a working partner, 8 are classes, have no partner, or have no one-metal unit.
+- The overlap check removed Fe(acac)2 and the Zn series: Fe(acac)2 and Zn(acac)2 are in the training data of the T_dec composition model (`zenodo_feats.csv`).
+- Figures 9 and 10 and Table 2 of the silver review were read from page images. Its Fig. 9 prints R and R' of the guanidinates the wrong way round (checked with the abstract of 10.1002/ejic.201100262).
+- `pytest tests/test_literature_holdout.py`: 6 passed (hash, formulas, 39 quotes on the cited pages, no reuse). A changed label and a reused compound in another drawing both make it fail. Full suite on the CPU: 251 passed, 3 failed (test_05, test_09, test_20, known), 19 skipped (GPU).
+- Label review sheet for a human check: `docs/literature/holdout_label_review.html` (37 drawings, quotes, PDF links; delete it after the review). Every source sentence was read again.
+  - Set changed after the first lock (39 compounds, SHA-256 b7cfa3ef00a5, never used), decided by the user: HOLD-004 Cu(tfac)2(TMEDA) removed, because it leaves 18 % at 1 atm but sublimes in high vacuum, like HOLD-015, which counts as working. HOLD-005 went with it (no failure left in the Cu series). Page of the HOLD-014 quote corrected from 12 to 13. New SHA-256 630c7bdeb620.
+  - Labels kept although the source is not clear-cut: HOLD-001 (20 % residue, but linear mass loss at 125 °C), HOLD-015, HOLD-033 (no volatility data), HOLD-035 (decomposes in TGA, used in spray MOCVD).
+  - Indirect evidence or inferred drawing, 21 compounds: marked in the sheet, not checked by a second reader yet. Better quotes, not entered: HOLD-002 p. 8 ("1, 2 and 4 are suitable MOCVD precursors"), HOLD-037 p. 7 (residues 40, 36, 30, 29 %).
+
 ## 2026-12-27 — concerted barriers against measured activation parameters: failed
 
 - `run_concerted_barriers.py`: 6 complexes (37 to 79 atoms), 48 reactant relaxations, 11 paths, saddles by Sella (Pt: NEB, Sella, IRC), 2 workers 1.8 GB, Pt 1 worker 3.3 GB, about 1.5 h in all. Criterion fixed before the run: mean absolute error at most 5 kcal/mol (Delta H, Pt Delta G). Result 10.1; Delta G of all six 9.0. By model: SevenNet 6.2, MACE 11.1, ORB 11.3.

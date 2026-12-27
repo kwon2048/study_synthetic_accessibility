@@ -1,0 +1,1055 @@
+{
+ "metadata": {
+  "title": "Held-out test set of literature precursor failures and working partners",
+  "created": "2026-12-27",
+  "status": "LOCKED. No filter, SA, gate, physics or T_dec-model value has been computed for these compounds.",
+  "lock": "tests/test_literature_holdout.py holds the SHA-256 of everything except `uses`, and fails if a compound also appears in another database file.",
+  "limits": [
+   "Labels and drawings are one reader's work from the local PDFs; a second reader has not checked them.",
+   "The set is locked, not blind: docs/physics_filter_ideas.md already discusses failure mechanisms of some of these classes.",
+   "30 of the 37 compounds are Ag(I). Compounds of one class often share one sentence as evidence, so they are not independent.",
+   "Six series compare measurements of different papers or labs, five of them through one review (tier B)."
+  ],
+  "candidates": "All 18 negative records of literature_failed_precursors_candidates.json that no earlier test had used, plus conditional compounds of the same sources.",
+  "smiles_convention": "as in literature_matched_series_eval.json: one metal unit (reported oligomer size in `nuclearity`), kappa1 anionic chelates, neutral donors dative, eta1 Cp in `smiles` and eta5 Cp in `geometry_smiles`",
+  "fields": {
+   "formula": "one metal unit, summed from ligand formulas, not from the SMILES",
+   "tga_residue_pct": "stated in the text (Sr) or read from Fig. 2 at 500 °C (Stienen 2022); null if not given",
+   "litneg_label": "label_verified of the parent record in literature_failed_precursors_candidates.json",
+   "evidence": "page = page of the local PDF"
+  }
+ },
+ "inclusion_rule": [
+  "A named compound with a known drawing, not a class.",
+  "The thermal result is stated in a source with a local PDF. fail = decomposes on heating or sublimation, or leaves a high residue; work = sublimes, evaporates or is used from the vapor. H07 is judged on thermal stability only.",
+  "The metal and ligand combination is drawn in no other file under database/ (a compound listed there by name only is allowed).",
+  "Each series has at least one fail and one work compound from the same source and metal."
+ ],
+ "protocol": {
+  "before_a_run": "Commit the filter version to be tested. Write in LOG.md: the commit, the MLIP(s), the flags counted, and any criterion that replaces the default one. Add an entry to `uses`.",
+  "default_criterion": "The filter is supported if it flags a larger share of the fail than of the work compounds, Fisher exact two-sided p < 0.05 over all compounds.",
+  "also_report": [
+   "the same numbers for tier A series only",
+   "fail/work pair concordance of BDE_min and dE_dimer within a series, averaged over the series with equal weight",
+   "compounds without a result, by name; they count as not flagged"
+  ],
+  "after_a_run": "A set that led to a change of the filter is development data. Do not report a later version on it as a held-out result.",
+  "result_files": "Put `holdout` in the name of every result file, so that the overlap check skips it."
+ },
+ "series": {
+  "H01_Fe_TMEDA": {
+   "tier": "A",
+   "tier_meaning": "same paper, same measurement",
+   "basis": "vapor",
+   "source": "10.1039/d2ra01338j"
+  },
+  "H03_Ag_diketonate_adducts": {
+   "tier": "B",
+   "tier_meaning": "different papers or labs",
+   "basis": "vapor",
+   "source": "10.3390/molecules29235705"
+  },
+  "H04_Ag_pyrazolates": {
+   "tier": "A",
+   "tier_meaning": "same paper, same measurement",
+   "basis": "vapor",
+   "source": "10.3390/molecules29235705 (its ref. 46)"
+  },
+  "H05_Ag_guanidinate_amidinate": {
+   "tier": "B",
+   "tier_meaning": "different papers or labs",
+   "basis": "vapor",
+   "source": "10.3390/molecules29235705"
+  },
+  "H06_Ag_phosphine_ketoiminates": {
+   "tier": "B",
+   "tier_meaning": "different papers or labs",
+   "basis": "vapor",
+   "source": "10.3390/molecules29235705"
+  },
+  "H07_Ag_cyclopentadienyls": {
+   "tier": "B",
+   "tier_meaning": "different papers or labs",
+   "basis": "stability",
+   "source": "10.3390/molecules29235705; 10.1039/d3sc06299f"
+  },
+  "H08_Ag_aryloxides": {
+   "tier": "B",
+   "tier_meaning": "different papers or labs",
+   "basis": "vapor",
+   "source": "10.3390/molecules29235705"
+  },
+  "H09_Sr_aminoalkoxide_diketonates": {
+   "tier": "B",
+   "tier_meaning": "different papers or labs",
+   "basis": "vapor",
+   "source": "10.1021/acsomega.1c01624"
+  }
+ },
+ "records": [
+  {
+   "id": "HOLD-001",
+   "series": "H01_Fe_TMEDA",
+   "name": "Fe(acac)2(TMEDA)",
+   "metal": "Fe",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-063",
+   "litneg_label": "negative",
+   "condition": "TGA, inert gas, 1 atm",
+   "tga_residue_pct": 20,
+   "nuclearity": 1,
+   "formula": "C16H30FeN2O4",
+   "smiles": "C[N]1(C)CC[N](C)(C)->[Fe]<-1(O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "geometry_smiles": "C[N]1(C)CC[N](C)(C)->[Fe]<-1(O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "evidence": [
+    {
+     "bib_key": "stienen2022MtfacTMEDA",
+     "page": 3,
+     "quote": "a high amount of non-volatile residues remained for Fe(acac)2 and Fe(acac)2(TMEDA)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-002",
+   "series": "H01_Fe_TMEDA",
+   "name": "Fe(tfac)2(TMEDA)",
+   "metal": "Fe",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "TGA, inert gas, 1 atm",
+   "tga_residue_pct": 2,
+   "nuclearity": 1,
+   "formula": "C16H24F6FeN2O4",
+   "smiles": "C[N]1(C)CC[N](C)(C)->[Fe]<-1(O/C(C)=C\\C(=O)C(F)(F)F)O/C(C)=C\\C(=O)C(F)(F)F",
+   "geometry_smiles": "C[N]1(C)CC[N](C)(C)->[Fe]<-1(O/C(C)=C\\C(=O)C(F)(F)F)O/C(C)=C\\C(=O)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "stienen2022MtfacTMEDA",
+     "page": 3,
+     "quote": "Fe(hfac)2(TMEDA) almost completely evaporated (residues <1%)"
+    }
+   ],
+   "note": "The Fe paragraph calls this compound \"3\" (3 is the Cu complex); Fig. 2a shows that the Fe(tfac)2(TMEDA) curve is meant."
+  },
+  {
+   "id": "HOLD-003",
+   "series": "H01_Fe_TMEDA",
+   "name": "Fe(hfac)2(TMEDA)",
+   "metal": "Fe",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "TGA, inert gas, 1 atm",
+   "tga_residue_pct": 1,
+   "nuclearity": 1,
+   "formula": "C16H18F12FeN2O4",
+   "smiles": "C[N]1(C)CC[N](C)(C)->[Fe]<-1(O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F)O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "C[N]1(C)CC[N](C)(C)->[Fe]<-1(O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F)O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "stienen2022MtfacTMEDA",
+     "page": 3,
+     "quote": "Fe(hfac)2(TMEDA) almost completely evaporated (residues <1%)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-006",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(hfac)(SMe2)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-024",
+   "litneg_label": "negative",
+   "condition": "sublimation at 0.05 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C7H7AgF6O2S",
+   "smiles": "C[S](C)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "C[S](C)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 13,
+     "quote": "when attempting sublimation, decomposition was observed even at reduced pressure (0.05 Torr)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-007",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(hfac)(SEt2)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-024",
+   "litneg_label": "negative",
+   "condition": "sublimation at 0.05 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C9H11AgF6O2S",
+   "smiles": "CC[S](CC)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CC[S](CC)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 13,
+     "quote": "when attempting sublimation, decomposition was observed even at reduced pressure (0.05 Torr)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-008",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(hfac)(SnPr2)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-024",
+   "litneg_label": "negative",
+   "condition": "sublimation at 0.05 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C11H15AgF6O2S",
+   "smiles": "CCC[S](CCC)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CCC[S](CCC)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 13,
+     "quote": "when attempting sublimation, decomposition was observed even at reduced pressure (0.05 Torr)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-009",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(hfac)(SnBu2)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-024",
+   "litneg_label": "negative",
+   "condition": "sublimation at 0.05 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C13H19AgF6O2S",
+   "smiles": "CCCC[S](CCCC)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CCCC[S](CCCC)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 13,
+     "quote": "when attempting sublimation, decomposition was observed even at reduced pressure (0.05 Torr)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-010",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(hfac)(1,4-oxathiane)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-024",
+   "litneg_label": "negative",
+   "condition": "sublimation at 0.05 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C9H9AgF6O3S",
+   "smiles": "C1COCC[S]1->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "C1COCC[S]1->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 13,
+     "quote": "when attempting sublimation, decomposition was observed even at reduced pressure (0.05 Torr)"
+    }
+   ],
+   "note": "Drawn S-bound (the review lists it as an S-donor adduct)."
+  },
+  {
+   "id": "HOLD-011",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(BTMSA)(hfac)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 30-40 °C, 0.1 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 1,
+   "formula": "C13H19AgF6O2Si2",
+   "smiles": "C[Si](C)(C)C#C([Si](C)(C)C)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "C[Si](C)(C)C#C([Si](C)(C)C)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 11,
+     "quote": "only Ag(BTMSA)(L) (L = hfac and fod with R = C3F7 and R′ = tBu) were sublimated under relatively mild conditions"
+    }
+   ],
+   "note": "Limited stability: melts incongruently at 64 °C."
+  },
+  {
+   "id": "HOLD-012",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(BTMSA)(fod)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 30-40 °C, 0.1 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 1,
+   "formula": "C18H28AgF7O2Si2",
+   "smiles": "C[Si](C)(C)C#C([Si](C)(C)C)->[Ag]O/C(C(C)(C)C)=C\\C(=O)C(F)(F)C(F)(F)C(F)(F)F",
+   "geometry_smiles": "C[Si](C)(C)C#C([Si](C)(C)C)->[Ag]O/C(C(C)(C)C)=C\\C(=O)C(F)(F)C(F)(F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 11,
+     "quote": "only Ag(BTMSA)(L) (L = hfac and fod with R = C3F7 and R′ = tBu) were sublimated under relatively mild conditions"
+    }
+   ],
+   "note": "Limited stability: melts incongruently at 88 °C."
+  },
+  {
+   "id": "HOLD-013",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(cod)(hfac)]2",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "stable up to 120 °C; CVD/ALD source",
+   "tga_residue_pct": null,
+   "nuclearity": 2,
+   "formula": "C13H13AgF6O2",
+   "smiles": "[Ag]2(O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F)<-C1=CCC/C->2=C/CC1",
+   "geometry_smiles": "[Ag]2(O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F)<-C1=CCC/C->2=C/CC1",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 11,
+     "quote": "the most commonly used precursor in this class was [Ag(cod)(hfac)]2, which is much less volatile but more thermally stable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-014",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(PMe3)(hfac)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "thermal ALD source at 63-66 °C (Table 3)",
+   "tga_residue_pct": null,
+   "nuclearity": 1,
+   "formula": "C8H10AgF6O2P",
+   "smiles": "CP(C)(C)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CP(C)(C)->[Ag]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 13,
+     "quote": "Almost all fluorinated complexes are easily distilled or sublimated"
+    }
+   ],
+   "note": "The quote covers the phosphine adduct class; the ALD entry in Table 3 names this compound."
+  },
+  {
+   "id": "HOLD-015",
+   "series": "H03_Ag_diketonate_adducts",
+   "name": "[Ag(pmdien)(hfac)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 80-100 °C, 0.01 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 1,
+   "formula": "C14H24AgF6N3O2",
+   "smiles": "C[N]1(C)CC[N](C)2CC[N](C)(C)->[Ag]<-1<-2O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "C[N]1(C)CC[N](C)2CC[N](C)(C)->[Ag]<-1<-2O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 15,
+     "quote": "polyamine derivatives can be quantitatively sublimated at temperatures from 80 to 100 °C and a pressure of 0.01 Torr"
+    }
+   ],
+   "note": "Decomposes in TGA at 1 atm, as all N-donor adducts of the class."
+  },
+  {
+   "id": "HOLD-016",
+   "series": "H04_Ag_pyrazolates",
+   "name": "[Ag(3,5-tBu2pz)]3",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-026",
+   "litneg_label": "negative",
+   "condition": "heating (TGA, 1 atm)",
+   "tga_residue_pct": null,
+   "nuclearity": 3,
+   "formula": "C11H19AgN2",
+   "smiles": "CC(C)(C)c1cc(C(C)(C)C)n([Ag])n1",
+   "geometry_smiles": "CC(C)(C)c1cc(C(C)(C)C)n([Ag])n1",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 17,
+     "quote": "The non-fluorinated complex decomposed upon heating"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-017",
+   "series": "H04_Ag_pyrazolates",
+   "name": "[Ag(3-CF3-5-tBu-pz)]3",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 110-135 °C, 0.5 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 3,
+   "formula": "C8H10AgF3N2",
+   "smiles": "FC(F)(F)c1cc(C(C)(C)C)n([Ag])n1",
+   "geometry_smiles": "FC(F)(F)c1cc(C(C)(C)C)n([Ag])n1",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 17,
+     "quote": "both complexes can be sublimated in a low vacuum (110–135 °C, 0.5 Torr)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-018",
+   "series": "H04_Ag_pyrazolates",
+   "name": "[Ag(3,5-(CF3)2pz)]3",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 110-135 °C, 0.5 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 3,
+   "formula": "C5HAgF6N2",
+   "smiles": "FC(F)(F)c1cc(C(F)(F)F)n([Ag])n1",
+   "geometry_smiles": "FC(F)(F)c1cc(C(F)(F)F)n([Ag])n1",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 17,
+     "quote": "both complexes can be sublimated in a low vacuum (110–135 °C, 0.5 Torr)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-019",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "name": "[Ag(Me2NC(NiPr)2)]3",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-018",
+   "litneg_label": "negative",
+   "condition": "sublimation",
+   "tga_residue_pct": null,
+   "nuclearity": 3,
+   "formula": "C9H20AgN3",
+   "smiles": "CC(C)N=C(N(C)C)N(C(C)C)[Ag]",
+   "geometry_smiles": "CC(C)N=C(N(C)C)N(C(C)C)[Ag]",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 16,
+     "quote": "trinuclear guanidinates decompose during sublimation"
+    }
+   ],
+   "note": "Donor N carries iPr: made from diisopropylcarbodiimide (abstract of 10.1002/ejic.201100262). Fig. 9 of the review prints R and R' the other way round."
+  },
+  {
+   "id": "HOLD-020",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "name": "[Ag(Et2NC(NiPr)2)]3",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-018",
+   "litneg_label": "negative",
+   "condition": "sublimation",
+   "tga_residue_pct": null,
+   "nuclearity": 3,
+   "formula": "C11H24AgN3",
+   "smiles": "CC(C)N=C(N(CC)CC)N(C(C)C)[Ag]",
+   "geometry_smiles": "CC(C)N=C(N(CC)CC)N(C(C)C)[Ag]",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 16,
+     "quote": "trinuclear guanidinates decompose during sublimation"
+    }
+   ],
+   "note": "Donor N carries iPr: made from diisopropylcarbodiimide (abstract of 10.1002/ejic.201100262). Fig. 9 of the review prints R and R' the other way round."
+  },
+  {
+   "id": "HOLD-021",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "name": "[Ag(iPr2NC(NiPr)2)]3",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-018",
+   "litneg_label": "negative",
+   "condition": "sublimation",
+   "tga_residue_pct": null,
+   "nuclearity": 3,
+   "formula": "C13H28AgN3",
+   "smiles": "CC(C)N=C(N(C(C)C)C(C)C)N(C(C)C)[Ag]",
+   "geometry_smiles": "CC(C)N=C(N(C(C)C)C(C)C)N(C(C)C)[Ag]",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 16,
+     "quote": "trinuclear guanidinates decompose during sublimation"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-022",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "name": "[Ag(iPrNC(Me)NiPr)]2",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 80 °C, 0.04 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 2,
+   "formula": "C8H17AgN2",
+   "smiles": "CC(C)N=C(C)N(C(C)C)[Ag]",
+   "geometry_smiles": "CC(C)N=C(C)N(C(C)C)[Ag]",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 16,
+     "quote": "The first complex sublimes quantitatively in vacuum (80 °C, 0.04 Torr)"
+    }
+   ],
+   "note": "Dimer and trimer in equilibrium."
+  },
+  {
+   "id": "HOLD-023",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "name": "[Ag(tBu-iminopyrrolidinate)]2",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "isothermal TGA at 180-210 °C, 1 atm; stable to 290 °C (DSC)",
+   "tga_residue_pct": null,
+   "nuclearity": 2,
+   "formula": "C10H19AgN2",
+   "smiles": "CC1(C)CCC(=NC(C)(C)C)N1[Ag]",
+   "geometry_smiles": "CC1(C)CCC(=NC(C)(C)C)N1[Ag]",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 16,
+     "quote": "the second one is capable of evaporation already at atmospheric pressure"
+    }
+   ],
+   "note": "tdec_literature_2026/records.csv lists the 290 °C value by name, without a structure; no model used it."
+  },
+  {
+   "id": "HOLD-024",
+   "series": "H05_Ag_guanidinate_amidinate",
+   "name": "[Ag(bicyclic amidinate)]4",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "sublimes at 160-170 °C, 0.03 Torr",
+   "tga_residue_pct": null,
+   "nuclearity": 4,
+   "formula": "C10H17AgN2",
+   "smiles": "CC1(C)CC2CC(C)(C)N=C2N1[Ag]",
+   "geometry_smiles": "CC1(C)CC2CC(C)(C)N=C2N1[Ag]",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 16,
+     "quote": "the tetra-nuclear complex (bicyclic amidinate) also demonstrates the ability to sublimate"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-025",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "name": "[Ag(PPh3)(Nthd)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-029",
+   "litneg_label": "negative",
+   "condition": "heating",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C29H35AgNOP",
+   "smiles": "[Ag](<-P(c1ccccc1)(c1ccccc1)c1ccccc1)O/C(C(C)(C)C)=C\\C(=N)C(C)(C)C",
+   "geometry_smiles": "[Ag](<-P(c1ccccc1)(c1ccccc1)c1ccccc1)O/C(C(C)(C)C)=C\\C(=N)C(C)(C)C",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 24,
+     "quote": "All of these adducts decomposed upon heating"
+    }
+   ],
+   "note": "Nthd: tBu/tBu, N-H."
+  },
+  {
+   "id": "HOLD-026",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "name": "[Ag(PBu3)(Nthd)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-029",
+   "litneg_label": "negative",
+   "condition": "heating",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C23H47AgNOP",
+   "smiles": "[Ag](<-P(CCCC)(CCCC)CCCC)O/C(C(C)(C)C)=C\\C(=N)C(C)(C)C",
+   "geometry_smiles": "[Ag](<-P(CCCC)(CCCC)CCCC)O/C(C(C)(C)C)=C\\C(=N)C(C)(C)C",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 24,
+     "quote": "All of these adducts decomposed upon heating"
+    }
+   ],
+   "note": "Nthd: tBu/tBu, N-H."
+  },
+  {
+   "id": "HOLD-027",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "name": "[Ag(PPh3)(NacacMe)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-029",
+   "litneg_label": "negative",
+   "condition": "heating",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C24H25AgNOP",
+   "smiles": "[Ag](<-P(c1ccccc1)(c1ccccc1)c1ccccc1)O/C(C)=C\\C(C)=NC",
+   "geometry_smiles": "[Ag](<-P(c1ccccc1)(c1ccccc1)c1ccccc1)O/C(C)=C\\C(C)=NC",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 24,
+     "quote": "All of these adducts decomposed upon heating"
+    }
+   ],
+   "note": "NacacMe: Me/Me, N-Me."
+  },
+  {
+   "id": "HOLD-028",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "name": "[Ag(PBu3)(NacacMe)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-029",
+   "litneg_label": "negative",
+   "condition": "heating",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C18H37AgNOP",
+   "smiles": "[Ag](<-P(CCCC)(CCCC)CCCC)O/C(C)=C\\C(C)=NC",
+   "geometry_smiles": "[Ag](<-P(CCCC)(CCCC)CCCC)O/C(C)=C\\C(C)=NC",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 24,
+     "quote": "All of these adducts decomposed upon heating"
+    }
+   ],
+   "note": "NacacMe: Me/Me, N-Me."
+  },
+  {
+   "id": "HOLD-029",
+   "series": "H06_Ag_phosphine_ketoiminates",
+   "name": "[Ag(PBu3)(thd)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "goes to the gas phase (TGA)",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C23H46AgO2P",
+   "smiles": "[Ag](<-P(CCCC)(CCCC)CCCC)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "[Ag](<-P(CCCC)(CCCC)CCCC)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 12,
+     "quote": "This is the only known example of a volatile non-fluorinated β-diketonate silver complex"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-030",
+   "series": "H07_Ag_cyclopentadienyls",
+   "name": "[Ag(PPh3)(Cp)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-031",
+   "litneg_label": "negative",
+   "condition": "minutes at room temperature, inert gas",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C23H20AgP",
+   "smiles": "C1=CC=CC1[Ag]<-P(c1ccccc1)(c1ccccc1)c1ccccc1",
+   "geometry_smiles": "[cH]12->[Ag+]345(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-P(c1ccccc1)(c1ccccc1)c1ccccc1",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 28,
+     "quote": "decomposes within a few minutes at room temperature"
+    },
+    {
+     "bib_key": "sievers2024CoinageCp",
+     "page": 4,
+     "quote": "in contrast decomposes within minutes at room temperature under an argon atmosphere"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-031",
+   "series": "H07_Ag_cyclopentadienyls",
+   "name": "[Ag(PBu3)(1,2,4-(SiMe3)3C5H2)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-032",
+   "litneg_label": "negative",
+   "condition": "decomposes at 32 °C",
+   "tga_residue_pct": null,
+   "nuclearity": 1,
+   "formula": "C26H56AgPSi3",
+   "smiles": "C[Si](C)(C)C1=CC([Si](C)(C)C)=C([Si](C)(C)C)C1[Ag]<-P(CCCC)(CCCC)CCCC",
+   "geometry_smiles": "C[Si](C)(C)[c]12->[Ag+]345(<-[cH]1[c]([Si](C)(C)C)->3[cH-]->4[c]->52[Si](C)(C)C)<-P(CCCC)(CCCC)CCCC",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 28,
+     "quote": "the introduction of three SiMe3 substituents into the Cp ligand increased the decomposition temperature to 32"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-032",
+   "series": "H07_Ag_cyclopentadienyls",
+   "name": "[Ag(PEt3)(C5Ph5)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-033",
+   "litneg_label": "negative",
+   "condition": "decomposes at 40 °C",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C41H40AgP",
+   "smiles": "CCP(CC)(CC)->[Ag]C1(c2ccccc2)C(c2ccccc2)=C(c2ccccc2)C(c2ccccc2)=C1c1ccccc1",
+   "geometry_smiles": "c1ccccc1[c]12->[Ag+]345(<-[c]1(c1ccccc1)[c](c1ccccc1)->3[c-](c1ccccc1)->4[c]->52c1ccccc1)<-P(CC)(CC)CC",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 28,
+     "quote": "the introduction of five Ph groups led to its increase only up to 40"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-033",
+   "series": "H07_Ag_cyclopentadienyls",
+   "name": "[Ag(PtBu3)(C5(CF3)5)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "stable in storage",
+   "tga_residue_pct": null,
+   "nuclearity": 1,
+   "formula": "C22H27AgF15P",
+   "smiles": "CC(C)(C)P(C(C)(C)C)(C(C)(C)C)->[Ag]C1(C(F)(F)F)C(C(F)(F)F)=C(C(F)(F)F)C(C(F)(F)F)=C1C(F)(F)F",
+   "geometry_smiles": "CC(C)(C)P(C(C)(C)C)(C(C)(C)C)->[Ag]C1(C(F)(F)F)C(C(F)(F)F)=C(C(F)(F)F)C(C(F)(F)F)=C1C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "sievers2024CoinageCp",
+     "page": 4,
+     "quote": "is not only thermostable and relatively insensitive against air"
+    }
+   ],
+   "note": "Judged on stability only: no volatility data. The ring is bound eta3/eta1, so geometry_smiles keeps eta1."
+  },
+  {
+   "id": "HOLD-034",
+   "series": "H08_Ag_aryloxides",
+   "name": "[Ag(PPh3)2(2,4,6-(Me2NCH2)3C6H2O)]",
+   "metal": "Ag",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-038",
+   "litneg_label": "negative",
+   "condition": "decomposes at 55 °C (TGA)",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C51H56AgN3OP2",
+   "smiles": "CN(C)Cc1cc(CN(C)C)cc(CN(C)C)c1O[Ag](<-P(c1ccccc1)(c1ccccc1)c1ccccc1)<-P(c1ccccc1)(c1ccccc1)c1ccccc1",
+   "geometry_smiles": "CN(C)Cc1cc(CN(C)C)cc(CN(C)C)c1O[Ag](<-P(c1ccccc1)(c1ccccc1)c1ccccc1)<-P(c1ccccc1)(c1ccccc1)c1ccccc1",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 22,
+     "quote": "55 °C (R = CH2N(CH3)2) << 195 °C (Cl)"
+    },
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 22,
+     "quote": "were ineffective even in the AA-MOCVD process"
+    }
+   ],
+   "note": "Table 2 prints 2 PPh3 once for the trisubstituted phenoxides (Cl row)."
+  },
+  {
+   "id": "HOLD-035",
+   "series": "H08_Ag_aryloxides",
+   "name": "[Ag(PnBu3)2(2-nitrophenoxide)]",
+   "metal": "Ag",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "vapor used in pulsed-spray MOCVD; vapor decomposes at 190 °C",
+   "tga_residue_pct": null,
+   "nuclearity": null,
+   "formula": "C30H58AgNO3P2",
+   "smiles": "[O-][N+](=O)c1ccccc1O[Ag](<-P(CCCC)(CCCC)CCCC)<-P(CCCC)(CCCC)CCCC",
+   "geometry_smiles": "[O-][N+](=O)c1ccccc1O[Ag](<-P(CCCC)(CCCC)CCCC)<-P(CCCC)(CCCC)CCCC",
+   "evidence": [
+    {
+     "bib_key": "vikulova2024AgPrecursors",
+     "page": 22,
+     "quote": "the manifested volatility allowed for the use of this adduct in MOCVD with pulsed spray evaporation technique"
+    }
+   ],
+   "note": "Decomposes in TGA at 1 atm, as all adducts of the class. Table 2 draws the substituent ortho to O."
+  },
+  {
+   "id": "HOLD-036",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "name": "[Sr(bdmp)(hfac)]3",
+   "metal": "Sr",
+   "outcome": "fail",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "TGA, N2",
+   "tga_residue_pct": 40,
+   "nuclearity": 3,
+   "formula": "C12H18F6N2O3Sr",
+   "smiles": "CN(C)CC(CN(C)C)O[Sr]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CN(C)CC(CN(C)C)O[Sr]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "park2021SrComplexes",
+     "page": 6,
+     "quote": "TGA showed that complexes 4 and 6 were thermally unstable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-037",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "name": "[Sr(bdeamp)(hfac)]3",
+   "metal": "Sr",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-085",
+   "litneg_label": "negative",
+   "condition": "TGA, N2",
+   "tga_residue_pct": 36,
+   "nuclearity": 3,
+   "formula": "C13H20F6N2O3Sr",
+   "smiles": "CN(C)CC(C)(CN(C)C)O[Sr]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CN(C)CC(C)(CN(C)C)O[Sr]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "park2021SrComplexes",
+     "page": 6,
+     "quote": "The TGA plots of complexes 5 and 7 displayed two-step weight loss"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-038",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "name": "[Sr(dadamb)(hfac)]3",
+   "metal": "Sr",
+   "outcome": "fail",
+   "litneg_id": "LITNEG-085",
+   "litneg_label": "negative",
+   "condition": "TGA, N2",
+   "tga_residue_pct": 30,
+   "nuclearity": 3,
+   "formula": "C14H22F6N2O3Sr",
+   "smiles": "CCC(CN(C)C)(CN(C)C)O[Sr]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "geometry_smiles": "CCC(CN(C)C)(CN(C)C)O[Sr]O/C(=C\\C(=O)C(F)(F)F)C(F)(F)F",
+   "evidence": [
+    {
+     "bib_key": "park2021SrComplexes",
+     "page": 6,
+     "quote": "TGA showed that complexes 4 and 6 were thermally unstable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "HOLD-039",
+   "series": "H09_Sr_aminoalkoxide_diketonates",
+   "name": "[Sr(demamp)(tmhd)]2",
+   "metal": "Sr",
+   "outcome": "work",
+   "litneg_id": null,
+   "litneg_label": null,
+   "condition": "ALD source; TGA residue 9.6 % at 370 °C",
+   "tga_residue_pct": 9.6,
+   "nuclearity": 2,
+   "formula": "C20H40N2O3Sr",
+   "smiles": "CN(C)CCN(C)CC(C)(C)O[Sr]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "geometry_smiles": "CN(C)CCN(C)CC(C)(C)O[Sr]O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "evidence": [
+    {
+     "bib_key": "park2021SrComplexes",
+     "page": 1,
+     "quote": "is a suitable atomic layer deposition (ALD) precursor for SrTiO3 (STO) thin films because of its high vapor pressure"
+    }
+   ],
+   "note": "Ligand structure and residue from the abstract of 10.1002/ejic.201301296 (other lab run than the failures)."
+  }
+ ],
+ "excluded": [
+  {
+   "name": "[Ni(acac)2]n, Ni(acac)2(TMEDA), Ni(tfac)2(TMEDA), Ni(hfac)2(TMEDA)",
+   "litneg_id": null,
+   "reason": "[Ni(acac)2]n is already in the database (EXT-ALD-059); without it the Ni series has no failure."
+  },
+  {
+   "name": "Cu(acac)2",
+   "litneg_id": null,
+   "reason": "Already in the database."
+  },
+  {
+   "name": "Cu(tfac)2(TMEDA), Cu(hfac)2(TMEDA)",
+   "litneg_id": "LITNEG-066",
+   "reason": "Mixed label: Cu(tfac)2(TMEDA) leaves about 18 % in TGA at 1 atm and its authors limit its MOCVD use, but it sublimes without decomposition in high vacuum. Without it the Cu series has no failure."
+  },
+  {
+   "name": "Fe(acac)2",
+   "litneg_id": "LITNEG-063",
+   "reason": "In the training data of the T_dec composition model (tdec_literature_2026/derived/zenodo_feats.csv)."
+  },
+  {
+   "name": "[Zn(acac)2]n, Zn(acac)2(TMEDA), Zn(tfac)2(TMEDA), Zn(hfac)2(TMEDA)",
+   "litneg_id": "LITNEG-064",
+   "reason": "[Zn(acac)2]n is in the same training data; without it the Zn series has no failure."
+  },
+  {
+   "name": "Ag(hfac) adducts of diglyme, triglyme, tetraglyme",
+   "litneg_id": "LITNEG-025",
+   "reason": "Label conditional; the review reports that they decompose, but the denticity is not given (the triglyme one is an ion pair)."
+  },
+  {
+   "name": "Ag(VTES)(hfac)",
+   "litneg_id": null,
+   "reason": "Only a partial transition to the gas phase is reported."
+  },
+  {
+   "name": "[Ag(hfac)(bipy)]2, [Ag(hfac)(tmeda)]n",
+   "litneg_id": null,
+   "reason": "Sublime only at 0.001 Torr; not comparable with the other adducts."
+  },
+  {
+   "name": "Fluorinated Ag ketoiminate PPh3 adducts (hfacNhex, hfacNchex)",
+   "litneg_id": null,
+   "reason": "Decompose on heating but work in AA-MOCVD; mixed label."
+  },
+  {
+   "name": "[Ag(PR3)(PPh2Cp)]2",
+   "litneg_id": null,
+   "reason": "R is not given, and the bridging ligand has no one-metal drawing."
+  },
+  {
+   "name": "Base-free Ag beta-diketonates",
+   "litneg_id": "LITNEG-023",
+   "reason": "Class."
+  },
+  {
+   "name": "Ag methanesulfonate and methanedisulfonate",
+   "litneg_id": "LITNEG-027",
+   "reason": "No working partner in the source."
+  },
+  {
+   "name": "Ag N-hydroxysuccinimide",
+   "litneg_id": "LITNEG-028",
+   "reason": "No working partner in the source."
+  },
+  {
+   "name": "Non-fluorinated Ag alkoxides",
+   "litneg_id": "LITNEG-037",
+   "reason": "Class."
+  },
+  {
+   "name": "Me(R)PtQ2, Q = nitrile",
+   "litneg_id": "LITNEG-050",
+   "reason": "Class; R of the nitrile is not given."
+  },
+  {
+   "name": "Ag and Cu simple alkyls",
+   "litneg_id": "LITNEG-075",
+   "reason": "Class."
+  },
+  {
+   "name": "[Sr3(dadamb)4(tmhd)2]",
+   "litneg_id": "LITNEG-085",
+   "reason": "No one-metal unit with the reported composition."
+  },
+  {
+   "name": "[(La(L1)2tmhd)2M(tmhd)2], M = Cu, Co, Ni, Mn",
+   "litneg_id": "LITNEG-095, LITNEG-096",
+   "reason": "Heterometallic coordination polymers; no one-metal unit."
+  },
+  {
+   "name": "Ag and Cu NHC nacac/nacnac complexes",
+   "litneg_id": "LITNEG-087, LITNEG-088",
+   "reason": "Already used in the metal-reduction test."
+  },
+  {
+   "name": "[Ca(demamp)(tmhd)]2, [Ba(demamp)(tmhd)]3",
+   "litneg_id": null,
+   "reason": "Only the abstract of 10.1002/ejic.201301296 is available."
+  }
+ ],
+ "uses": []
+}
