@@ -543,3 +543,22 @@
 - The report (4 passages, 3 figures) and `umlip_ensemble_198.json` (`phys_risk_flags_status`) say that the flags are not validated; `test_physics_flags_are_marked_as_not_validated`. Values, flags and verdicts are unchanged.
 - On the held-out set only BDE_min < 25 occurred, from SevenNet alone (the DB flag needs 2 of 3 models), so the dimer flag and the consensus are untested there.
 - Found, not fixed: old counts in the report text. Filter table 26 flagged precursors (now 25), Section 4 text 21 warned and 200 clear (now 20 and 201) and 17 dimer flags (now 16), Module 8 "17" low-BDE (now 9). The presentation tab still says BDE_min blocks unstable alkyls, although the flags do not change a verdict.
+
+## 2026-12-28 — idea 16: vapor pressure table and cluster convergence trial (no model passed)
+
+- `database/external/vaporization_reference.json`: 38 compounds, 32 enthalpies and 21 temperatures of 1 Torr usable, 17 with both. Left out: TGA enthalpies (59.4 kJ/mol for W(CO)6, 69.7 to 78.9 elsewhere), Al(acac)3 (methods disagree), (cod)W(CO)4 (19.5 % residue). Nothing found for TDMAT, TDMAZ, TDMAH.
+- Measured values only (17): T(1 Torr) from the measured enthalpy and one mean entropy per phase (39.2 liquids, 50.8 crystals, cal/mol/K, leave-one-out) has rank correlation 0.95 and mean error 22 K; molecular weight 0.60. With 2 kcal/mol of added error 0.81 and 43 K.
+- `run_vaporization.py` (`derived/vaporization_convergence.json`), criterion in the docstring before the run; 42 clusters, 1 GPU process. e_bulk +- se (shift without the smallest size), then dH and the measured dH, kcal/mol:
+
+| | SevenNet + D3 | ORB-v3-omol | MACE-OMol | measured |
+|---|---|---|---|---|
+| TiCl4 | 13.4 +- 0.3 (-0.1), 12.1 | -1.9 +- 0.3 (0.7), -3.2 | 9.0 +- 0.6 (-0.7), 7.6 | 9.5 |
+| Ni(CO)4 | 10.6 +- 0.3 (-0.1), 9.5 | 7.3 +- 0.1 (0.0), 6.3 | 50.7 +- 6.9 (20.0), 49.7 | 7.1 |
+| Cr(CO)6 | 19.7 +- 0.9 (1.3), 18.3 | 1.1 +- 0.4 (-0.0), -0.3 | 63.2 +- 4.6 (11.2), 61.8 | 16.4 |
+| GeMe4 | 12.6 +- 2.7 (5.7), 11.4 | 12.8 +- 2.6 (7.0), 11.7 | 12.4 +- 2.2 (7.2), 11.3 | 6.7 |
+
+- GeMe4 fails in every model because of the packing: two of the three clusters of 16 stayed loose (nearest centers 6.8 A, 5.4 A in the clusters of 32) and one cluster of 8 lost a molecule (left out).
+- ORB and MACE, checked after the run: ORB in float64 agrees within 0.1 kcal/mol; it makes nearest neighbours repel in TiCl4 (-1.2 on average) and Cr(CO)6 (-2.1), where SevenNet + D3 binds them by 4.1 and 6.1. MACE gives 0 for molecules 25 A apart and the same energy on CPU and GPU, so its values for the carbonyls come from the model.
+- Six relaxations stopped at 800 steps with fmax 0.04 to 0.08 eV/A (limit 0.03).
+- D3: SevenNet's own code does not compile on Windows without a change and then gave NaN; `nvalchemiops` with the same reference data agrees with the published formula (test).
+- Criteria changed by the user after this result (2026-12-28): size dependence 2 instead of 1 kcal/mol, mean error of dH 5 instead of 2; rank correlation of the 1 Torr temperature at least 0.8 stays. Reason: the errors of SevenNet + D3 are alike (+2.6, +2.4, +1.9), and an error shared by all compounds hardly changes a ranking. Random errors added to the 17 measured enthalpies give 0.73 (mean error 2), 0.58 (3) and 0.39 (5), but 0.87 for +5 on all with a scatter of 1; the temperature is then 122 K off, so only the ranking is usable. The cluster trial fails under the new limits too (GeMe4 shift 5.7).

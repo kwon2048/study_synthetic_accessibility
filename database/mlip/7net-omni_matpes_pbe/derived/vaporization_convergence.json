@@ -1,0 +1,378 @@
+{
+ "metadata": {
+  "description": "Energy per molecule of clusters and its bulk limit, kcal/mol (mean and SD over packings).",
+  "tol": 1.0,
+  "models_passed": [],
+  "script": "scripts/benchmark/run_vaporization.py"
+ },
+ "records": [
+  {
+   "name": "TiCl4",
+   "model": "SevenNet-Omni (MatPES-PBE) + D3",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     5.71,
+     0.51
+    ],
+    "16": [
+     7.32,
+     0.34
+    ],
+    "32": [
+     8.61,
+     0.03
+    ],
+    "64": [
+     9.54,
+     0.08
+    ]
+   },
+   "e_bulk": 13.43,
+   "se": 0.32,
+   "shift_without_smallest": -0.07,
+   "converged": true,
+   "dh": 12.1,
+   "dh_measured": 9.5,
+   "core": {
+    "8": 6.27,
+    "16": 9.47,
+    "32": 12.22,
+    "64": 12.34
+   }
+  },
+  {
+   "name": "Ni(CO)4",
+   "model": "SevenNet-Omni (MatPES-PBE) + D3",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     4.43,
+     0.17
+    ],
+    "16": [
+     5.76,
+     0.49
+    ],
+    "32": [
+     6.71,
+     0.16
+    ],
+    "64": [
+     7.49,
+     0.05
+    ]
+   },
+   "e_bulk": 10.55,
+   "se": 0.29,
+   "shift_without_smallest": -0.13,
+   "converged": true,
+   "dh": 9.5,
+   "dh_measured": 7.1,
+   "core": {
+    "8": 5.02,
+    "16": 7.15,
+    "32": 8.91,
+    "64": 9.72
+   }
+  },
+  {
+   "name": "Cr(CO)6",
+   "model": "SevenNet-Omni (MatPES-PBE) + D3",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     9.77,
+     0.46
+    ],
+    "16": [
+     11.54,
+     0.7
+    ],
+    "32": [
+     13.51,
+     0.23
+    ]
+   },
+   "e_bulk": 19.72,
+   "se": 0.89,
+   "shift_without_smallest": 1.34,
+   "converged": false,
+   "dh": 18.3,
+   "dh_measured": 16.4,
+   "core": {
+    "8": 10.87,
+    "16": 15.09,
+    "32": 19.18
+   }
+  },
+  {
+   "name": "GeMe4",
+   "model": "SevenNet-Omni (MatPES-PBE) + D3",
+   "n_left_out": 1,
+   "e_per_molecule": {
+    "8": [
+     1.55,
+     0.26
+    ],
+    "16": [
+     2.49,
+     1.74
+    ],
+    "32": [
+     5.75,
+     0.8
+    ]
+   },
+   "e_bulk": 12.58,
+   "se": 2.66,
+   "shift_without_smallest": 5.7,
+   "converged": false,
+   "dh": 11.4,
+   "dh_measured": 6.7,
+   "core": {
+    "8": 1.81,
+    "16": 3.34,
+    "32": 8.7
+   }
+  },
+  {
+   "name": "TiCl4",
+   "model": "ORB-v3-omol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     -1.02,
+     0.28
+    ],
+    "16": [
+     -1.56,
+     0.38
+    ],
+    "32": [
+     -1.44,
+     0.0
+    ],
+    "64": [
+     -1.44,
+     0.0
+    ]
+   },
+   "e_bulk": -1.92,
+   "se": 0.31,
+   "shift_without_smallest": 0.71,
+   "converged": true,
+   "dh": -3.2,
+   "dh_measured": 9.5,
+   "core": {
+    "8": -0.41,
+    "16": -0.76,
+    "32": 0.6,
+    "64": 3.51
+   }
+  },
+  {
+   "name": "Ni(CO)4",
+   "model": "ORB-v3-omol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     5.04,
+     0.18
+    ],
+    "16": [
+     5.55,
+     0.05
+    ],
+    "32": [
+     5.8,
+     0.05
+    ],
+    "64": [
+     6.25,
+     0.1
+    ]
+   },
+   "e_bulk": 7.34,
+   "se": 0.14,
+   "shift_without_smallest": 0.01,
+   "converged": true,
+   "dh": 6.3,
+   "dh_measured": 7.1,
+   "core": {
+    "8": 4.05,
+    "16": 4.93,
+    "32": 5.37,
+    "64": 10.21
+   }
+  },
+  {
+   "name": "Cr(CO)6",
+   "model": "ORB-v3-omol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     -1.47,
+     0.32
+    ],
+    "16": [
+     -0.93,
+     0.19
+    ],
+    "32": [
+     -0.51,
+     0.1
+    ]
+   },
+   "e_bulk": 1.13,
+   "se": 0.37,
+   "shift_without_smallest": -0.02,
+   "converged": true,
+   "dh": -0.3,
+   "dh_measured": 16.4,
+   "core": {
+    "8": -0.54,
+    "16": 1.32,
+    "32": 5.57
+   }
+  },
+  {
+   "name": "GeMe4",
+   "model": "ORB-v3-omol",
+   "n_left_out": 1,
+   "e_per_molecule": {
+    "8": [
+     0.9,
+     0.25
+    ],
+    "16": [
+     1.74,
+     1.53
+    ],
+    "32": [
+     5.46,
+     0.14
+    ]
+   },
+   "e_bulk": 12.83,
+   "se": 2.56,
+   "shift_without_smallest": 6.95,
+   "converged": false,
+   "dh": 11.7,
+   "dh_measured": 6.7,
+   "core": {
+    "8": 0.92,
+    "16": 1.95,
+    "32": 8.93
+   }
+  },
+  {
+   "name": "TiCl4",
+   "model": "MACE-OMol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     3.56,
+     0.23
+    ],
+    "16": [
+     5.06,
+     0.68
+    ],
+    "32": [
+     5.64,
+     0.57
+    ],
+    "64": [
+     6.25,
+     0.34
+    ]
+   },
+   "e_bulk": 8.97,
+   "se": 0.55,
+   "shift_without_smallest": -0.74,
+   "converged": true,
+   "dh": 7.6,
+   "dh_measured": 9.5
+  },
+  {
+   "name": "Ni(CO)4",
+   "model": "MACE-OMol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     -5.5,
+     0.12
+    ],
+    "16": [
+     -2.08,
+     3.42
+    ],
+    "32": [
+     8.55,
+     1.66
+    ],
+    "64": [
+     25.76,
+     5.61
+    ]
+   },
+   "e_bulk": 50.71,
+   "se": 6.87,
+   "shift_without_smallest": 20.01,
+   "converged": false,
+   "dh": 49.7,
+   "dh_measured": 7.1
+  },
+  {
+   "name": "Cr(CO)6",
+   "model": "MACE-OMol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     12.59,
+     0.5
+    ],
+    "16": [
+     20.71,
+     3.38
+    ],
+    "32": [
+     31.78,
+     2.03
+    ]
+   },
+   "e_bulk": 63.17,
+   "se": 4.58,
+   "shift_without_smallest": 11.24,
+   "converged": false,
+   "dh": 61.8,
+   "dh_measured": 16.4
+  },
+  {
+   "name": "GeMe4",
+   "model": "MACE-OMol",
+   "n_left_out": 0,
+   "e_per_molecule": {
+    "8": [
+     0.51,
+     0.21
+    ],
+    "16": [
+     1.48,
+     1.56
+    ],
+    "32": [
+     5.22,
+     0.12
+    ]
+   },
+   "e_bulk": 12.41,
+   "se": 2.21,
+   "shift_without_smallest": 7.22,
+   "converged": false,
+   "dh": 11.3,
+   "dh_measured": 6.7
+  }
+ ]
+}
