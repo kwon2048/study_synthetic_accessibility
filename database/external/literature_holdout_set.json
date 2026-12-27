@@ -1051,5 +1051,13 @@
    "reason": "Only the abstract of 10.1002/ejic.201301296 is available."
   }
  ],
- "uses": []
+ "uses": [
+  {
+   "date": "2026-12-27",
+   "commit": "618c02f",
+   "mlip": "7net-omni_matpes_pbe (geometries, frequencies), MACE-OMol, ORB-v3-omol",
+   "criterion": "S = right - wrong comparisons of filter_v2.compare over the 49 fail/work pairs of the series, exact permutation of the outcomes within each series, one-sided p < 0.05",
+   "script": "scripts/benchmark/run_holdout_v2.py"
+  }
+ ]
 }

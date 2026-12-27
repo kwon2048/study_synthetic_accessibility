@@ -197,6 +197,7 @@ synth_acc/
 │       ├── run_concerted_barriers.py   # barriers of H transfer inside 6 complexes against measured ones (10 kcal/mol too high; not used, cause open)
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── filter_v2.py                # filter v2: warns only by the gate and by ligand loss, ranks Cu/Ag pairs by reduction, holds the rest; scores the matched series
+│       ├── run_holdout_v2.py           # the one logged use of the locked held-out set: values for filter v2 (GPU) and its fixed criterion
 │       ├── summarize_literature_matched_series.py # summary of literature_matched_series_eval.json from its stored per-record values
 │       ├── run_patent_expansion_sevenn.py # SevenNet-0 LBFGS relaxation, BDE, Dimer & dEf/vM enrichment for 38 expansion candidates
 │       ├── history_and_expansion_html_section.py # Section 21 analysis history & Section 22 / Step 4-5 patent-lit expansion builder

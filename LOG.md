@@ -486,3 +486,11 @@
 - Chance of passing for assumed rates of the loss rule (warned failures / warned working compounds, reduction right): 90 / 10 %, 90 %: 93 %; 80 / 20 %, 80 %: 67 %; 70 / 30 %, 70 %: 33 %; no skill: 3 %.
 - New `tests/test_filter_v2.py` (5 tests). Full suite, 278 tests: 275 passed, 3 failed (test_05, test_09, test_20, known); the files that need the GPU were run on it separately.
 - Erratum of the locked set, no effect on labels: the note and condition of HOLD-014 name Table 3 of the review for the ALD use; it is Table 4 (p. 31). To be corrected with the next change of the set.
+
+## 2026-12-27 — held-out set used for filter v2 (commit 618c02f); written before the run
+
+- Script `scripts/benchmark/run_holdout_v2.py`, criterion as fixed in the entry above: S over the 49 fail/work pairs, exact permutation within the series, one-sided p < 0.05. No value of the set exists yet; the use is logged in `uses`.
+- Details fixed now. The reduction rule is calculated for every two compounds of a series with the same neutral ligand (H03 BTMSA, H06 PPh3 and PBu3), because the permutation also needs the pairs with equal outcome; only the two PBu3 pairs of H06 are fail/work pairs. Structures: kappa2 and kappa1 forms, 8 seeds each, 24 for the coupled ligand, as in the ketoiminate set of `run_metal_reduction.py`.
+- Spin: lowest spin in MACE-OMol and ORB, as in the development data. The Fe(II) complexes of H01 are high spin, so T_loss with quintet complexes is reported beside it; it does not change the verdict.
+- Beside the criterion: reduction order in H04 and H05 for one metal unit as drawn (N-N coupled ligand, for pyrazolates also C4-C4), the default criterion, tier A only, pair concordance of BDE_min and Delta E_dimer.
+- Checks on development data: the script gives the stored T_loss (23 of 23 records), reduction energies (14 complexes, within 0.005 kcal/mol), gate results (78 of 78) and S = 14, p = 0.0040; two compounds recalculated on the GPU give BDE_min and Delta E_dimer within 0.5 kcal/mol.
