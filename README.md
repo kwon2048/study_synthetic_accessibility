@@ -194,7 +194,8 @@ synth_acc/
 │       ├── run_redistribution_step.py  # one-step ligand redistribution against the reported Sn, In, Ga cases (low value = possible only; not a DB flag)
 │       ├── run_reference_relative.py   # difference to molecules in use (same metal) against the absolute value, matched series; not better, not used
 │       ├── run_oligomer_size.py        # free energy of (MX)n against n for Li/Na/K alkoxides and amides (finds the gas nuclearity; does not separate failures, not a DB flag)
-│       ├── run_concerted_barriers.py   # barriers of H transfer inside 6 complexes against measured ones (10 kcal/mol too high; not used, cause open)
+│       ├── run_concerted_barriers.py   # barriers of H transfer inside 6 complexes against measured ones (10 kcal/mol too high; not used)
+│       ├── run_concerted_barriers_dft.py # DFT single points on the same geometries (WSL, PySCF): the functional is the main error; PBE fails too (6.5 on the test three)
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── filter_v2.py                # filter v2: warns only by the gate and by ligand loss, ranks Cu/Ag pairs by reduction, holds the rest; scores the matched series
 │       ├── run_holdout_v2.py           # the one logged use of the locked held-out set: values for filter v2 (GPU) and its fixed criterion
@@ -331,6 +332,7 @@ python generate_html.py
 python scripts/data/verify_failed_precursor_evidence.py
 ```
 
+- Decision (2026-12-27): barriers of concerted decompositions (H transfer inside the complex) are not used for any verdict. Against 6 measured activation parameters the three MLIPs are 10.1 kcal/mol off (limit 5, all too high). MACE-OMol and ORB follow their training functional (1.1 and 2.8), but wB97M-V itself is 10.1 off on three complexes; PBE passed on those (4.0) and failed on the other three (6.5, errors of both signs). The 3.0 of the NEB benchmark is against computed references, not measurements.
 - Decision (2026-12-27): `database/external/literature_holdout_set.json` is the held-out test set for the filter. The 13 matched series are development data, because the flags, new terms and thresholds were judged on them many times.
   - Content: 37 compounds in 8 series (21 fail, 16 work) from 10 of the 18 `negative` records that no earlier test had used, and working partners of the same sources. No filter, SA, gate or physics value exists for them.
   - Lock: `tests/test_literature_holdout.py` holds the SHA-256 of the set, and fails if a compound is drawn in another database file or if a script reads the set before a use is logged in `uses`.

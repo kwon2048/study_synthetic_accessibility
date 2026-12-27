@@ -1,0 +1,243 @@
+{
+ "metadata": {
+  "description": "DFT single points on the SevenNet reactants and saddles, kcal/mol.",
+  "mean_abs_difference": {
+   "model_minus_its_functional": {
+    "SevenNet-Omni (MatPES-PBE)": 4.5,
+    "MACE-OMol": 1.1,
+    "ORB-v3-omol": 2.8
+   },
+   "dft_minus_measured_delta_h": {
+    "PBE": 4.0,
+    "r2SCAN-D4": 6.1,
+    "wB97M-V": 10.1
+   },
+   "dft_minus_measured_delta_g": {
+    "PBE": 2.4,
+    "r2SCAN-D4": 4.0,
+    "wB97M-V": 8.1
+   }
+  },
+  "checks_delta_e": {
+   "TiNp4 def2-tzvp grid 3": {
+    "PBE": 31.9,
+    "r2SCAN-D4": 36.1,
+    "wB97M-V": 40.4
+   },
+   "TiNp4 def2-svp grid 3": {
+    "PBE": 31.8,
+    "r2SCAN-D4": 35.9,
+    "wB97M-V": 39.8
+   },
+   "TiNp4 def2-svp grid 5": {
+    "PBE": 31.8,
+    "r2SCAN-D4": 35.9
+   }
+  },
+  "pbe_test_mean_abs_error": {
+   "criterion_new_3": 6.5,
+   "criterion_all_6": 5.2,
+   "delta_g_new_3": 6.0,
+   "delta_g_all_6": 4.2
+  },
+  "not_converged": [
+   "Cp*2Hf(CH2Ph)2 ring PBE"
+  ],
+  "script": "scripts/benchmark/run_concerted_barriers_dft.py"
+ },
+ "records": [
+  {
+   "name": "W(CSiMe3)Np3",
+   "path": "carbyne",
+   "t_k": 373.15,
+   "measured_delta_h": 27.5,
+   "measured_delta_g": 28.2,
+   "delta_e_dft": {
+    "PBE": 32.1,
+    "r2SCAN-D4": 33.6,
+    "wB97M-V": 34.9
+   },
+   "delta_e_model": {
+    "SevenNet-Omni (MatPES-PBE)": 29.8,
+    "MACE-OMol": 37.2,
+    "ORB-v3-omol": 33.9
+   },
+   "delta_h_dft": {
+    "PBE": 29.5,
+    "r2SCAN-D4": 31.0,
+    "wB97M-V": 32.3
+   },
+   "delta_g_dft": {
+    "PBE": 30.0,
+    "r2SCAN-D4": 31.5,
+    "wB97M-V": 32.9
+   }
+  },
+  {
+   "name": "Cp*2TiMe2",
+   "path": "alpha",
+   "t_k": 373.15,
+   "measured_delta_h": 27.6,
+   "measured_delta_g": 28.7,
+   "delta_e_dft": {
+    "PBE": 28.6,
+    "r2SCAN-D4": 32.8,
+    "wB97M-V": 39.2
+   },
+   "delta_e_model": {
+    "SevenNet-Omni (MatPES-PBE)": 34.5,
+    "MACE-OMol": 40.0,
+    "ORB-v3-omol": 44.6
+   },
+   "delta_h_dft": {
+    "PBE": 25.8,
+    "r2SCAN-D4": 30.0,
+    "wB97M-V": 36.4
+   },
+   "delta_g_dft": {
+    "PBE": 26.3,
+    "r2SCAN-D4": 30.4,
+    "wB97M-V": 36.8
+   }
+  },
+  {
+   "name": "TiNp4",
+   "path": "alpha",
+   "t_k": 353.15,
+   "measured_delta_h": 21.5,
+   "measured_delta_g": 27.4,
+   "delta_e_dft": {
+    "PBE": 31.9,
+    "r2SCAN-D4": 36.1,
+    "wB97M-V": 40.4
+   },
+   "delta_e_model": {
+    "SevenNet-Omni (MatPES-PBE)": 37.1,
+    "MACE-OMol": 40.7,
+    "ORB-v3-omol": 42.3
+   },
+   "delta_h_dft": {
+    "PBE": 29.7,
+    "r2SCAN-D4": 33.8,
+    "wB97M-V": 38.1
+   },
+   "delta_g_dft": {
+    "PBE": 30.3,
+    "r2SCAN-D4": 34.5,
+    "wB97M-V": 38.8
+   }
+  }
+ ],
+ "pbe_test": [
+  {
+   "name": "CpTaNp2Cl2",
+   "measured_delta_h": 21.0,
+   "measured_delta_g": 22.5,
+   "lowest_path": "alpha",
+   "error": 10.3,
+   "paths": {
+    "gamma": {
+     "step": 1,
+     "delta_e_pbe": 45.1,
+     "delta_e_sevennet": 35.3,
+     "delta_h": 40.8,
+     "delta_g": 38.5
+    },
+    "alpha": {
+     "step": 1,
+     "delta_e_pbe": 34.3,
+     "delta_e_sevennet": 34.2,
+     "delta_h": 31.3,
+     "delta_g": 32.0
+    }
+   }
+  },
+  {
+   "name": "Cp*2Hf(CH2Ph)2",
+   "measured_delta_h": 34.0,
+   "measured_delta_g": 33.6,
+   "lowest_path": "alpha",
+   "error": -4.2,
+   "paths": {
+    "alpha": {
+     "step": 1,
+     "delta_e_pbe": 32.5,
+     "delta_e_sevennet": 35.5,
+     "delta_h": 29.8,
+     "delta_g": 30.0
+    }
+   }
+  },
+  {
+   "name": "Pt[(CH2)3NMe2]2",
+   "measured_delta_h": null,
+   "measured_delta_g": 29.9,
+   "lowest_path": "beta",
+   "error": 4.9,
+   "paths": {
+    "beta": {
+     "step": 1,
+     "delta_e_pbe": 37.0,
+     "delta_e_sevennet": 37.5,
+     "delta_h": 35.6,
+     "delta_g": 34.8
+    }
+   }
+  },
+  {
+   "name": "W(CSiMe3)Np3",
+   "measured_delta_h": 27.5,
+   "measured_delta_g": 28.2,
+   "lowest_path": "carbyne",
+   "error": 2.0,
+   "paths": {
+    "carbyne": {
+     "step": 1,
+     "delta_e_pbe": 32.1,
+     "delta_e_sevennet": 29.8,
+     "delta_h": 29.5,
+     "delta_g": 30.0
+    }
+   }
+  },
+  {
+   "name": "Cp*2TiMe2",
+   "measured_delta_h": 27.6,
+   "measured_delta_g": 28.7,
+   "lowest_path": "alpha",
+   "error": -1.8,
+   "paths": {
+    "ring": {
+     "step": 1,
+     "delta_e_pbe": 47.9,
+     "delta_e_sevennet": 37.8,
+     "delta_h": 43.9,
+     "delta_g": 43.8
+    },
+    "alpha": {
+     "step": 1,
+     "delta_e_pbe": 28.6,
+     "delta_e_sevennet": 34.5,
+     "delta_h": 25.8,
+     "delta_g": 26.3
+    }
+   }
+  },
+  {
+   "name": "TiNp4",
+   "measured_delta_h": 21.5,
+   "measured_delta_g": 27.4,
+   "lowest_path": "alpha",
+   "error": 8.2,
+   "paths": {
+    "alpha": {
+     "step": 1,
+     "delta_e_pbe": 31.9,
+     "delta_e_sevennet": 37.1,
+     "delta_h": 29.7,
+     "delta_g": 30.3
+    }
+   }
+  }
+ ]
+}

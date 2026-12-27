@@ -475,6 +475,10 @@
 - Pt: Sella from held structures stalls at fmax 0.45 (soft N arm), forces agree with energy differences to 0.002 eV/A. The H transfer is downhill once C-H points at Pt; the saddle (37.5 SevenNet, 221i) is the loss of N, reductive elimination lies lower (29.7).
 - g-xTB single points on the SevenNet geometries: alpha 44 to 58, carbyne 44 to 48. Not a reference.
 - The 8 references of `run_sevenn_decomp_neb_benchmark.py` are computed values (HCDS: ab initio and experimental), so its mean error of 3.0 does not show agreement with experiment.
+- Cause, `run_concerted_barriers_dft.py`: 28 single points at 6 fixed SevenNet geometries, PySCF 2.15.1 in WSL (`~/venvs/pyscf`), 8 threads, 3.1 h, all converged. Delta E of the barrier, PBE / r2SCAN-D4 / wB97M-V: W 32.1 / 33.6 / 34.9, Cp*2TiMe2 28.6 / 32.8 / 39.2, TiNp4 31.9 / 36.1 / 40.4. Criterion "model follows its functional" (3): MACE 1.1, ORB 2.8, SevenNet against PBE 4.5 (-2.3, +5.9, +5.2). Criterion "DFT agrees with the measured Delta H" (5): PBE 4.0, r2SCAN-D4 6.1, wB97M-V 10.1.
+- Settings of the DFT: def2-SVP to def2-TZVP 0.1 to 0.6 and grid 3 to 5 below 0.1 (TiNp4 barrier); wB97M-V/def2-TZVPD total energy of CH4 within 0.001 eV of MACE-OMol and ORB, TiCl4 within 0.12 eV; VV10 once instead of in the SCF 0.001 (CH4). PBE has no dispersion: D4 would change the three barriers by -0.6, -0.3, +1.8 (D3: -0.6, -0.4, -0.5).
+- PBE test on the other three, criterion written before the run (5): failed with 6.5. CpTaNp2Cl2 +10.3, Cp*2Hf(CH2Ph)2 -4.2, Pt +4.9; all six 5.2, Delta G of all six 4.2. 10 single points, 1.6 h. Rank correlation of Delta G with the measured values, n = 6: PBE -0.2, median of the MLIPs 0.7.
+- Cp*2Hf(CH2Ph)2 ring saddle with PBE: not converged (gap 0.35 eV), left out; a value below the alpha path (32.5) would only increase the error of Hf, so the verdict stands. The saddles of two other paths have small gaps as well (CpTaNp2Cl2 gamma 0.33, Cp*2TiMe2 ring 0.69 eV); there PBE is 10 above SevenNet, and MACE and ORB 20 to 40.
 
 ## 2026-12-27 — filter v2 fixed, criterion for the held-out set written before any of its values exist
 
