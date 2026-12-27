@@ -788,6 +788,8 @@ def run_aggregate() -> None:
             "n_molecules": len(out_records),
             "confidence_summary": grade_counts,
             "hold_summary": n_hold,
+            "phys_risk_flags_status": "not validated (2026-12-27): on the held-out set BDE_min < 25 (SevenNet alone) flagged 5 of 21 "
+                                      "failures and 5 of 16 working compounds (p = 0.72); no dimer flag occurred there",
             "bde_protocol_counts": protocol_counts,
             "stale_bde_ids": stale_ids,
         },

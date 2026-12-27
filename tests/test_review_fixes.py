@@ -302,3 +302,23 @@ def test_monomer_that_lost_a_donor_keeps_the_lower_minimum(monkeypatch, e_second
     got = p2.relax_bound_monomer(mol, ["Cl", "Zn", "Cl"], np.zeros((3, 3)), None, {1}, (-1.0, "first", 1, 0.0))
     assert got[1] == kept
     assert len(calls[0]) == 2 and calls[1] is None  # both Zn-Cl held, then released
+
+
+# The physics flags did not separate failures from working compounds on the held-out set (2026-12-27)
+def test_physics_flags_are_marked_as_not_validated():
+    import json
+
+    import mlip
+
+    mark = "검증 안 됨"
+    for fname in ("index.html", "synthetic_accessibility_report.html"):
+        with open(os.path.join(PROJECT_ROOT, fname), encoding="utf-8") as fh:
+            text = fh.read()
+        for passage in ("다중 모델 합의 플래그", "SAPIENS 판정 성능 요약", "2차 3D uMLIP 리스크 플래그", "물리 리스크 플래그 — 판정 불변 진단",
+                        "2차 물리 필터의 경고 플래그"):
+            assert mark in text[text.index(passage):][:2000], (fname, passage)
+    for name in ("fig01_vanilla_vs_sapis_209", "fig03_decision_space_209", "fig04_decision_space_option_b"):
+        with open(os.path.join(PROJECT_ROOT, "docs", "architecture", f"pres_sec04_{name}.svg"), encoding="utf-8") as fh:
+            assert mark in fh.read(), name
+    with open(mlip.derived_path("umlip_ensemble_198.json"), encoding="utf-8") as fh:
+        assert json.load(fh)["metadata"]["phys_risk_flags_status"].startswith("not validated")

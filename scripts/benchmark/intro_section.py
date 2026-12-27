@@ -35,7 +35,7 @@ def build_intro_html() -> str:
               <li><strong>평가 대상:</strong> 프리커서 · 인히비터 · 신규 화학종</li>
               <li><strong>점수 범위:</strong> 1.0 (용이) ~ 10.0 (난해)</li>
               <li><strong>합성 판정:</strong> 합성성 필터 $\\le 4.0$ &amp; 화학·배위 규칙 게이트</li>
-              <li><strong>물리 진단:</strong> uMLIP 리스크 플래그 (판정 불변)</li>
+              <li><strong>물리 진단:</strong> uMLIP 리스크 플래그 (판정 불변, 검증 안 됨)</li>
             </ul>
           </div>
         </div>
@@ -151,6 +151,9 @@ def build_intro_html() -> str:
           <div style="border-left:3px solid #0d9488; padding-left:12px;">
             <strong style="color:#0f172a;">필터 ③ uMLIP 물리 리스크 플래그 — 판정 불변 진단</strong>
             <p style="margin:4px 0 0 0; line-height:1.65;">
+              <strong style="color:#b91c1c;">검증 안 됨 (2026-12-27):</strong> 이 경고가 실제 실패를 골라낸다는 근거는 없습니다. 규칙을 만들 때 쓰지 않은 시험셋(실패 21건, 작동 16건)에서 저 BDE 경고(SevenNet-Omni 단일 모델)는 실패 5건과 작동 5건에 나와 둘을 구분하지 못했습니다(p = 0.72). 이합체 경고는 한 건도 나오지 않아 아직 시험되지 않았습니다. 경고가 있다고 후보에서 빼거나, 경고가 없다고 안전하다고 보지 마세요.
+            </p>
+            <p style="margin:4px 0 0 0; line-height:1.65;">
               ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-Omni</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
               $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 3개 모델 중 2개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
               프리커서 25/227, 대조군 6/40에 걸립니다. 이합체 에너지가 +10 kcal/mol을 넘어 모델 오차로 보이는 프리커서 20건은 이합체 판정을, 이완 중 공여체가 떨어진 In(dmamp)<sub>3</sub>는 물리 판정 전체를 보류합니다. 저 BDE 9건 중 5건은 InMe<sub>3</sub>·THF, GaMe<sub>3</sub>·아민처럼 3개 모델 모두 공여체 해리에 6~19 kcal/mol을 주는 In/Ga 알킬 루이스 산·염기 부가물(실제로 약한 배위 결합), 3건은 PF<sub>3</sub> 착물(Ir/Rh(PF<sub>3</sub>)<sub>4</sub>H, Pt(PF<sub>3</sub>)<sub>4</sub>)처럼 의도적으로 열 해리성 리간드를 쓴 사례이며, Ir(CO)<sub>3</sub>(tBu<sub>3</sub>Cyp)(모델 간 9.7~25.1 kcal/mol)는 DFT 확인 대상입니다. β-다이케토네이트를 한쪽 O로만 그린 구조에서 나왔던 경고 10건(Ir(acac)<sub>3</sub>, Rh(acac)<sub>3</sub>, In(thd)<sub>3</sub> 등)은 양쪽 O가 결합한 킬레이트로 다시 계산해 사라졌습니다. 같은 이유로 한쪽만 그린 In(triaz)<sub>3</sub>와 다이엔이 펴진 채 시작한 Ru(DMBD)(CO)<sub>3</sub>의 경고도 구조를 바로잡은 뒤 사라졌습니다. 이합체 16건은 모두 할로겐·알콕사이드·아마이드로 가교할 수 있는 주족·알칼리금속 프리커서와 TaF<sub>5</sub>이고 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 프리커서를 포함하므로 비휘발성이 아니라 회합 경향을 뜻합니다. 반대로 경고가 없다고 단분자라는 뜻은 아닙니다. 현재 이합체 탐색은 킬레이트 리간드가 가교로 바뀌는 배치를 찾지 못해, 별도 확인에서 Ca(thd)<sub>2</sub>와 Sr(thd)<sub>2</sub>에 SevenNet-Omni 기준 -18, -25 kcal/mol인 O 가교 이합체가 나왔지만 표의 값은 -0.7, -0.5 kcal/mol입니다. 대조군 6건은 수산화물 4건과 실라사이클로뷰타다이엔·CoEt<sub>4</sub>(저 BDE)입니다.
@@ -173,7 +176,7 @@ def build_intro_html() -> str:
               <tr><td style="padding:5px 8px;">필터 ① 단독</td><td style="padding:5px 8px;">위음성(실재 물질 기각)</td><td style="padding:5px 8px; text-align:right;">221</td><td style="padding:5px 8px; text-align:right;">0</td><td style="padding:5px 8px;">결정</td></tr>
               <tr style="background:#f8fafc;"><td style="padding:5px 8px;">필터 ② 단독</td><td style="padding:5px 8px;">위양성(불안정 물질 통과)</td><td style="padding:5px 8px; text-align:right;">227</td><td style="padding:5px 8px; text-align:right;">40</td><td style="padding:5px 8px;">결정</td></tr>
               <tr><td style="padding:5px 8px;"><strong>① ∧ ②</strong></td><td style="padding:5px 8px;">이진 판정</td><td style="padding:5px 8px; text-align:right;"><strong>221</strong></td><td style="padding:5px 8px; text-align:right;"><strong>40</strong></td><td style="padding:5px 8px;">최종 Pass/Fail</td></tr>
-              <tr style="background:#f8fafc;"><td style="padding:5px 8px;">필터 ③</td><td style="padding:5px 8px;">공정 리스크 누락</td><td style="padding:5px 8px; text-align:right;">플래그 26</td><td style="padding:5px 8px; text-align:right;">플래그 6</td><td style="padding:5px 8px;">없음 (경고만)</td></tr>
+              <tr style="background:#f8fafc;"><td style="padding:5px 8px;">필터 ③</td><td style="padding:5px 8px;">공정 리스크 누락</td><td style="padding:5px 8px; text-align:right;">플래그 26</td><td style="padding:5px 8px; text-align:right;">플래그 6</td><td style="padding:5px 8px;">없음 (경고만, 검증 안 됨)</td></tr>
             </tbody>
           </table>
         </div>

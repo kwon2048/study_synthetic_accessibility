@@ -344,7 +344,7 @@ def build_sec04_fig01_svg() -> str:
   <text x="760" y="266" font-size="14" fill="#475569" text-anchor="middle">대조군 40/40 차단 (in-sample)</text>
   <text x="760" y="310" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">+</text>
   <rect x="624" y="320" width="272" height="114" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="760" y="353" font-size="18" font-weight="800" fill="#0f766e" text-anchor="middle">2차 물리 필터 (경고)</text>
+  <text x="760" y="353" font-size="18" font-weight="800" fill="#0f766e" text-anchor="middle">2차 물리 경고 (검증 안 됨)</text>
   <text x="760" y="384" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">uMLIP 앙상블 물성 평가</text>
   <text x="760" y="414" font-size="14.5" fill="#475569" text-anchor="middle">BDE &#183; %V<tspan dy="3" font-size="10.5">bur</tspan><tspan dy="-3"> &#183; </tspan>&#916;E<tspan dy="3" font-size="10.5">dimer</tspan></text>
   <line x1="654" y1="472" x2="860" y2="472" stroke="#0f766e" stroke-width="3.2" marker-end="url(#arrTeal)"/>
@@ -367,7 +367,7 @@ def build_sec04_fig01_svg() -> str:
   <rect x="952" y="328" width="520" height="146" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
   <text x="976" y="368" font-size="18.5" font-weight="800" fill="#047857">개선 효과: 통과율 19.8% &#8594; 97.4% &#183; 차단율 50% &#8594; 100%</text>
   <text x="976" y="408" font-size="16.5" fill="#334155">1차 SA 필터(리간드 분리) 통과 + 화학 규칙으로 대조군 차단.</text>
-  <text x="976" y="438" font-size="16.5" fill="#334155">2차 물리 필터(uMLIP 앙상블)는 독립 리스크 경고로 분리.</text>
+  <text x="976" y="438" font-size="16.5" fill="#334155">2차 물리 필터(uMLIP)는 리스크 경고로 분리 (검증 안 됨).</text>
 </svg>
 """
 
@@ -564,6 +564,7 @@ def build_sec04_fig03_svg() -> str:
   <text x="{x0 - 14}" y="{(y_top + y_mid)/2 + 12:.1f}" font-size="12.5" fill="#475569" text-anchor="end">(0 Flags)</text>
   <text x="{x0 - 14}" y="{(y_mid + y_bot)/2 - 8:.1f}" font-size="14.5" font-weight="800" fill="#92400e" text-anchor="end">물리 경고</text>
   <text x="{x0 - 14}" y="{(y_mid + y_bot)/2 + 12:.1f}" font-size="12.5" fill="#475569" text-anchor="end">(2/3 합의)</text>
+  <text x="{x0 - 14}" y="{(y_mid + y_bot)/2 + 32:.1f}" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="end">검증 안 됨</text>
   <text x="{(x0 + x1)/2:.1f}" y="538" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="middle">1차 합성 필터: SAPIENS Score (오름차순 정렬: 1.0 &#8594; 9.0, 임계선 4.0)</text>
   <text x="{(gx0 + gx1)/2:.1f}" y="504" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">대조군 100% 차단</text>
   <text x="30" y="{(y_top + y_bot)/2:.1f}" font-size="16" font-weight="700" fill="#0f172a" transform="rotate(-90 30 {(y_top + y_bot)/2:.1f})" text-anchor="middle">2차 물리 필터 (리스크 플래그 판정)</text>
@@ -734,6 +735,7 @@ def build_sec04_fig04_svg() -> str:
         + f'<text x="{ox - 8}" y="{(oy + y_mid) / 2 + 15:.1f}" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="end">없음</text>'
         + f'<text x="{ox - 8}" y="{(y_mid + oy + ph) / 2:.1f}" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="end">경고</text>'
         + f'<text x="{ox - 8}" y="{(y_mid + oy + ph) / 2 + 15:.1f}" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="end">플래그</text>'
+        + f'<text x="{ox - 8}" y="{(y_mid + oy + ph) / 2 + 33:.1f}" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="end">검증 안 됨</text>'
         + "".join(pts_tl)
         + f'<text x="{ox + pw}" y="{oy + ph + 62}" font-size="11.5" fill="#64748b" text-anchor="end">밴드 내 세로 위치는 겹침 방지용 배치 (값 아님) &#183; 리스크 없음 프리커서 {n_ok} &#183; 경고 {n_fl} ({flag_label})</text>'
         + border(ox, oy)
@@ -751,7 +753,7 @@ def build_sec04_fig04_svg() -> str:
     legend = (
         f'<rect x="220" y="{ly - 24}" width="1080" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>'
         f'{marker("ok", 250, ly - 4)}<text x="264" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#0f172a">프리커서 · 물리 리스크 없음 ({n_ok})</text>'
-        f'{marker("flag", 520, ly - 3)}<text x="534" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#92400e">프리커서 · 물리 경고 플래그 ({n_fl})</text>'
+        f'{marker("flag", 520, ly - 3)}<text x="534" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#92400e">프리커서 · 물리 경고 ({n_fl}, 검증 안 됨)</text>'
         f'{marker("neg", 800, ly - 4)}<text x="814" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#991b1b">합성 불가 대조군 ({len(neg)}, 화학·배위 규칙으로 전수 차단)</text>'
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1080" width="1520" height="1080" style="font-family:{FONT_SANS};">

@@ -1,0 +1,545 @@
+{
+ "metadata": {
+  "script": "scripts/benchmark/run_ligand_loss_reference.py",
+  "units": "kcal/mol, cal/mol/K, C",
+  "t_loss": "half dissociated at 1 Torr; measured: from the measured Delta H and the calculated entropy"
+ },
+ "result": {
+  "criterion": {
+   "max_mae_kcal_mol": 3.0,
+   "min_right_share": 0.8,
+   "max_gap_kcal_mol": 10.0,
+   "mae": 6.04,
+   "mean_error": -2.72,
+   "close_pairs": 50,
+   "right_order": 31,
+   "right_share": 0.62,
+   "passed": false
+  },
+  "beside": {
+   "models": {
+    "SevenNet-Omni (MatPES-PBE)": {
+     "mae": 5.72,
+     "mean_error": -5.14,
+     "close_pairs": 50,
+     "right_order": 39,
+     "right_share": 0.78,
+     "passed": false
+    },
+    "MACE-OMol": {
+     "mae": 6.17,
+     "mean_error": -2.08,
+     "close_pairs": 50,
+     "right_order": 29,
+     "right_share": 0.58,
+     "passed": false
+    },
+    "ORB-v3-omol": {
+     "mae": 12.19,
+     "mean_error": -6.18,
+     "close_pairs": 50,
+     "right_order": 26,
+     "right_share": 0.52,
+     "passed": false
+    }
+   },
+   "families": {
+    "carbonyl": {
+     "median": {
+      "mae": 9.48,
+      "mean_error": -9.48,
+      "close_pairs": 4,
+      "right_order": 3,
+      "right_share": 0.75,
+      "passed": false
+     },
+     "SevenNet-Omni (MatPES-PBE)": {
+      "mae": 3.9,
+      "mean_error": -1.93,
+      "close_pairs": 4,
+      "right_order": 1,
+      "right_share": 0.25,
+      "passed": false
+     },
+     "MACE-OMol": {
+      "mae": 9.89,
+      "mean_error": -8.54,
+      "close_pairs": 4,
+      "right_order": 3,
+      "right_share": 0.75,
+      "passed": false
+     },
+     "ORB-v3-omol": {
+      "mae": 18.82,
+      "mean_error": -18.82,
+      "close_pairs": 4,
+      "right_order": 3,
+      "right_share": 0.75,
+      "passed": false
+     }
+    },
+    "pi ligand or N2": {
+     "median": {
+      "mae": 7.65,
+      "mean_error": 0.58,
+      "close_pairs": 11,
+      "right_order": 5,
+      "right_share": 0.455,
+      "passed": false
+     },
+     "SevenNet-Omni (MatPES-PBE)": {
+      "mae": 5.79,
+      "mean_error": -5.79,
+      "close_pairs": 11,
+      "right_order": 9,
+      "right_share": 0.818,
+      "passed": false
+     },
+     "MACE-OMol": {
+      "mae": 7.99,
+      "mean_error": 1.1,
+      "close_pairs": 11,
+      "right_order": 5,
+      "right_share": 0.455,
+      "passed": false
+     },
+     "ORB-v3-omol": {
+      "mae": 16.76,
+      "mean_error": -2.85,
+      "close_pairs": 11,
+      "right_order": 5,
+      "right_share": 0.455,
+      "passed": false
+     }
+    },
+    "main-group adduct": {
+     "median": {
+      "mae": 1.56,
+      "mean_error": -0.37,
+      "close_pairs": 5,
+      "right_order": 5,
+      "right_share": 1.0,
+      "passed": true
+     },
+     "SevenNet-Omni (MatPES-PBE)": {
+      "mae": 7.17,
+      "mean_error": -7.17,
+      "close_pairs": 5,
+      "right_order": 3,
+      "right_share": 0.6,
+      "passed": false
+     },
+     "MACE-OMol": {
+      "mae": 1.27,
+      "mean_error": 0.12,
+      "close_pairs": 5,
+      "right_order": 5,
+      "right_share": 1.0,
+      "passed": true
+     },
+     "ORB-v3-omol": {
+      "mae": 2.09,
+      "mean_error": 1.03,
+      "close_pairs": 5,
+      "right_order": 5,
+      "right_share": 1.0,
+      "passed": true
+     }
+    }
+   },
+   "triplet_iron_fragments": {
+    "median": {
+     "mae": 9.69,
+     "mean_error": 1.15,
+     "close_pairs": 50,
+     "right_order": 30,
+     "right_share": 0.6,
+     "passed": false
+    },
+    "SevenNet-Omni (MatPES-PBE)": {
+     "mae": 5.72,
+     "mean_error": -5.14,
+     "close_pairs": 50,
+     "right_order": 39,
+     "right_share": 0.78,
+     "passed": false
+    },
+    "MACE-OMol": {
+     "mae": 9.58,
+     "mean_error": 1.33,
+     "close_pairs": 50,
+     "right_order": 29,
+     "right_share": 0.58,
+     "passed": false
+    },
+    "ORB-v3-omol": {
+     "mae": 15.18,
+     "mean_error": -0.88,
+     "close_pairs": 50,
+     "right_order": 27,
+     "right_share": 0.54,
+     "passed": false
+    }
+   },
+   "triplet_rows": [
+    {
+     "name": "Fe(CO)5",
+     "measured": 41.5,
+     "median": 53.98,
+     "SevenNet-Omni (MatPES-PBE)": 40.16,
+     "MACE-OMol": 53.98,
+     "ORB-v3-omol": 62.69
+    },
+    {
+     "name": "Fe(CO)3(C2H4)2",
+     "measured": 21.3,
+     "median": 54.46,
+     "SevenNet-Omni (MatPES-PBE)": 14.38,
+     "MACE-OMol": 54.46,
+     "ORB-v3-omol": 57.88
+    },
+    {
+     "name": "Fe(CO)3(DMB)2",
+     "measured": 15.2,
+     "median": 46.4,
+     "SevenNet-Omni (MatPES-PBE)": 0.88,
+     "MACE-OMol": 46.4,
+     "ORB-v3-omol": 50.18
+    },
+    {
+     "name": "Fe(CO)4(N2)",
+     "measured": 17.6,
+     "median": 29.29,
+     "SevenNet-Omni (MatPES-PBE)": 17.1,
+     "MACE-OMol": 29.29,
+     "ORB-v3-omol": 37.04
+    }
+   ]
+  }
+ },
+ "records": [
+  {
+   "name": "Fe(CO)5",
+   "family": "carbonyl",
+   "measured": 41.5,
+   "uncertainty": 3.0,
+   "SevenNet-Omni (MatPES-PBE)": 40.16,
+   "MACE-OMol": 44.86,
+   "ORB-v3-omol": 31.97,
+   "median": 40.16,
+   "delta_s_calc_cal_mol_k": 39.4,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 464.0,
+   "t_loss_measured_c": 489.0,
+   "lowest_freqs_cm": [
+    37.0,
+    28.01,
+    2115.06
+   ]
+  },
+  {
+   "name": "Cr(CO)6",
+   "family": "carbonyl",
+   "measured": 36.8,
+   "uncertainty": 3.0,
+   "SevenNet-Omni (MatPES-PBE)": 40.82,
+   "MACE-OMol": 21.75,
+   "ORB-v3-omol": -1.1,
+   "median": 21.75,
+   "delta_s_calc_cal_mol_k": 38.7,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 130.0,
+   "t_loss_measured_c": 411.0,
+   "lowest_freqs_cm": [
+    55.75,
+    39.17,
+    2115.42
+   ]
+  },
+  {
+   "name": "Mo(CO)6",
+   "family": "carbonyl",
+   "measured": 40.5,
+   "uncertainty": 3.0,
+   "SevenNet-Omni (MatPES-PBE)": 33.53,
+   "MACE-OMol": 29.66,
+   "ORB-v3-omol": 25.23,
+   "median": 29.66,
+   "delta_s_calc_cal_mol_k": 37.7,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 289.0,
+   "t_loss_measured_c": 498.0,
+   "lowest_freqs_cm": [
+    37.36,
+    38.29,
+    2115.42
+   ]
+  },
+  {
+   "name": "W(CO)6",
+   "family": "carbonyl",
+   "measured": 46.0,
+   "uncertainty": 3.0,
+   "SevenNet-Omni (MatPES-PBE)": 39.74,
+   "MACE-OMol": 32.73,
+   "ORB-v3-omol": 28.21,
+   "median": 32.73,
+   "delta_s_calc_cal_mol_k": 38.0,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 344.0,
+   "t_loss_measured_c": 602.0,
+   "lowest_freqs_cm": [
+    43.85,
+    32.78,
+    2114.87
+   ]
+  },
+  {
+   "name": "Ni(CO)4",
+   "family": "carbonyl",
+   "measured": 25.0,
+   "uncertainty": 2.0,
+   "SevenNet-Omni (MatPES-PBE)": 25.89,
+   "MACE-OMol": 18.08,
+   "ORB-v3-omol": 11.39,
+   "median": 18.08,
+   "delta_s_calc_cal_mol_k": 35.2,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 85.0,
+   "t_loss_measured_c": 224.0,
+   "lowest_freqs_cm": [
+    38.5,
+    -23.31,
+    2115.35
+   ]
+  },
+  {
+   "name": "Cr(CO)5(C2H4)",
+   "family": "pi ligand or N2",
+   "measured": 25.1,
+   "uncertainty": 1.0,
+   "SevenNet-Omni (MatPES-PBE)": 19.85,
+   "MACE-OMol": 15.71,
+   "ORB-v3-omol": 6.67,
+   "median": 15.71,
+   "delta_s_calc_cal_mol_k": 43.0,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": -4.0,
+   "t_loss_measured_c": 158.0,
+   "lowest_freqs_cm": [
+    54.25,
+    39.38,
+    814.42
+   ]
+  },
+  {
+   "name": "Cr(CO)5(C2Cl4)",
+   "family": "pi ligand or N2",
+   "measured": 12.8,
+   "uncertainty": 1.6,
+   "SevenNet-Omni (MatPES-PBE)": 10.86,
+   "MACE-OMol": 10.88,
+   "ORB-v3-omol": -4.08,
+   "median": 10.86,
+   "delta_s_calc_cal_mol_k": 50.0,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": -106.0,
+   "t_loss_measured_c": -77.0,
+   "lowest_freqs_cm": [
+    46.54,
+    39.48,
+    94.71
+   ]
+  },
+  {
+   "name": "Cr(CO)5(DMB)",
+   "family": "pi ligand or N2",
+   "measured": 20.1,
+   "uncertainty": 1.7,
+   "SevenNet-Omni (MatPES-PBE)": 14.32,
+   "MACE-OMol": 10.75,
+   "ORB-v3-omol": 6.68,
+   "median": 10.75,
+   "delta_s_calc_cal_mol_k": 49.1,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": -106.0,
+   "t_loss_measured_c": 39.0,
+   "lowest_freqs_cm": [
+    35.2,
+    39.7,
+    106.05
+   ]
+  },
+  {
+   "name": "Fe(CO)3(C2H4)2",
+   "family": "pi ligand or N2",
+   "measured": 21.3,
+   "uncertainty": 2.0,
+   "SevenNet-Omni (MatPES-PBE)": 14.38,
+   "MACE-OMol": 37.97,
+   "ORB-v3-omol": 45.08,
+   "median": 37.97,
+   "delta_s_calc_cal_mol_k": 44.9,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 361.0,
+   "t_loss_measured_c": 80.0,
+   "lowest_freqs_cm": [
+    15.29,
+    -17.61,
+    814.8
+   ]
+  },
+  {
+   "name": "Fe(CO)3(DMB)2",
+   "family": "pi ligand or N2",
+   "measured": 15.2,
+   "uncertainty": 3.8,
+   "SevenNet-Omni (MatPES-PBE)": 0.88,
+   "MACE-OMol": 23.22,
+   "ORB-v3-omol": 33.15,
+   "median": 23.22,
+   "delta_s_calc_cal_mol_k": 52.2,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 71.0,
+   "t_loss_measured_c": -48.0,
+   "lowest_freqs_cm": [
+    30.09,
+    17.55,
+    106.48
+   ]
+  },
+  {
+   "name": "Fe(CO)4(N2)",
+   "family": "pi ligand or N2",
+   "measured": 17.6,
+   "uncertainty": 1.8,
+   "SevenNet-Omni (MatPES-PBE)": 17.1,
+   "MACE-OMol": 20.18,
+   "ORB-v3-omol": 7.49,
+   "median": 17.1,
+   "delta_s_calc_cal_mol_k": 40.3,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 34.0,
+   "t_loss_measured_c": 43.0,
+   "lowest_freqs_cm": [
+    45.31,
+    27.84,
+    2409.15
+   ]
+  },
+  {
+   "name": "GaMe3(NH3)",
+   "family": "main-group adduct",
+   "measured": 16.3,
+   "uncertainty": 0.5,
+   "SevenNet-Omni (MatPES-PBE)": 10.56,
+   "MACE-OMol": 16.91,
+   "ORB-v3-omol": 14.38,
+   "median": 14.38,
+   "delta_s_calc_cal_mol_k": 32.5,
+   "delta_s_measured_cal_mol_k": 32.4,
+   "t_loss_c": 29.0,
+   "t_loss_measured_c": 68.0,
+   "lowest_freqs_cm": [
+    23.28,
+    29.39,
+    1006.74
+   ]
+  },
+  {
+   "name": "InMe3(NH3)",
+   "family": "main-group adduct",
+   "measured": 15.0,
+   "uncertainty": 0.6,
+   "SevenNet-Omni (MatPES-PBE)": 8.71,
+   "MACE-OMol": 14.41,
+   "ORB-v3-omol": 13.95,
+   "median": 13.95,
+   "delta_s_calc_cal_mol_k": 31.3,
+   "delta_s_measured_cal_mol_k": 30.3,
+   "t_loss_c": 27.0,
+   "t_loss_measured_c": 49.0,
+   "lowest_freqs_cm": [
+    -45.4,
+    -40.09,
+    1004.35
+   ]
+  },
+  {
+   "name": "InMe3(NMe3)",
+   "family": "main-group adduct",
+   "measured": 19.4,
+   "uncertainty": 1.4,
+   "SevenNet-Omni (MatPES-PBE)": 8.4,
+   "MACE-OMol": 18.16,
+   "ORB-v3-omol": 19.19,
+   "median": 18.16,
+   "delta_s_calc_cal_mol_k": 38.8,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 63.0,
+   "t_loss_measured_c": 86.0,
+   "lowest_freqs_cm": [
+    20.91,
+    -20.17,
+    246.57
+   ]
+  },
+  {
+   "name": "AlI3(py)",
+   "family": "main-group adduct",
+   "measured": 37.3,
+   "uncertainty": 1.7,
+   "SevenNet-Omni (MatPES-PBE)": 28.26,
+   "MACE-OMol": 37.02,
+   "ORB-v3-omol": 39.91,
+   "median": 37.02,
+   "delta_s_calc_cal_mol_k": 42.2,
+   "delta_s_measured_cal_mol_k": 34.9,
+   "t_loss_c": 371.0,
+   "t_loss_measured_c": 375.0,
+   "lowest_freqs_cm": [
+    10.93,
+    60.06,
+    373.15
+   ]
+  },
+  {
+   "name": "AlBr3(pyz)",
+   "family": "main-group adduct",
+   "measured": 30.1,
+   "uncertainty": 3.3,
+   "SevenNet-Omni (MatPES-PBE)": 27.4,
+   "MACE-OMol": 33.66,
+   "ORB-v3-omol": 35.27,
+   "median": 33.66,
+   "delta_s_calc_cal_mol_k": 41.9,
+   "delta_s_measured_cal_mol_k": 30.6,
+   "t_loss_c": 315.0,
+   "t_loss_measured_c": 254.0,
+   "lowest_freqs_cm": [
+    8.5,
+    87.38,
+    348.33
+   ]
+  },
+  {
+   "name": "GaCl3(pyz)",
+   "family": "main-group adduct",
+   "measured": 29.7,
+   "uncertainty": 0.7,
+   "SevenNet-Omni (MatPES-PBE)": 21.42,
+   "MACE-OMol": 28.38,
+   "ORB-v3-omol": 31.28,
+   "median": 28.38,
+   "delta_s_calc_cal_mol_k": 40.2,
+   "delta_s_measured_cal_mol_k": null,
+   "t_loss_c": 238.0,
+   "t_loss_measured_c": 262.0,
+   "lowest_freqs_cm": [
+    -5.26,
+    114.29,
+    348.41
+   ]
+  }
+ ]
+}

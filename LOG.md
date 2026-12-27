@@ -518,3 +518,28 @@
 - Correction after the run: the first count also listed Pd and Ni, because the C-H beside N of the chelate has the same distance to the metal as the reported beta-H of the alkyl. The match now needs a ligand bound through C; the verdict is the same.
 - Temperature check (same frequencies, 30 paths): Delta G - Delta E has median -3.1 at 25 C and -5.5 at 300 C, range -14.7 to +0.3. With the limit for 1 % in a month at each temperature and no margin, 3 (25 C), 2 (100 C), 1 (200 C) and 0 (300 C) of 20 are cleared.
 - Some products are not the intended ones: the 3DMAS product (-15.6) also moved a CH3 to Si. Low products only leave a path open, so this does not change a verdict.
+
+## 2026-12-27 — ligand-loss energies against measurements: criterion fixed before the run
+
+- Question: did the loss rule of filter v2 fail because T_loss is wrong, or because of the labels and temperatures? T_loss had never been compared with measured values.
+- Set: `database/external/gas_phase_ligand_loss.json`, 17 measured gas-phase losses (5 CO, 6 olefin or N2, 6 main-group adducts), 12.8 to 46.0 kcal/mol, 4 with a measured entropy. TGA steps are not used: only one ligand-loss temperature with a clear assignment was found (Ce(thd)3(MOMA), 183 °C), and they depend on heating rate and pressure.
+- Criterion (`run_ligand_loss_reference.py`), median of the three models: mean absolute error of Delta H <= 3.0 kcal/mol (about 60 °C in T_loss), and >= 80 % of the close pairs in the right order. Failed: the loss rule is dropped.
+- Not covered: beta-diketonates, Cu and Ag. No measured gas-phase value was found for them, so passing does not clear the Ag(hfac) adducts.
+- State before the run: Mo(CO)6 and W(CO)6 already have a T_loss in `neutral_ligand_loss.json`; the other 15 have no value. (Corrected after the run: the CO loss of these two and of CpCo(CO)2 had been compared with measurements on 2026-12-25, errors 4.9 / 9.2 / 12.3 for SevenNet / MACE-OMol / ORB. This was overlooked; without Mo and W the verdict is the same, 5.2 kcal/mol and 29 of 46 pairs.) SHA-256 (first 16): script 1bd43a050572605c, set 319f9af44c4aed53.
+
+### Result: failed, the loss rule is dropped
+
+- `run_ligand_loss_reference.py` (`derived/ligand_loss_reference.json`), 17 of 17 reactions, 10 min on the GPU with 2 workers, 1.5 GB. Median of the three models: mean absolute error 6.0 kcal/mol (limit 3.0), 31 of 50 close pairs in the right order (62 %, limit 80 %). T_loss 108 °C off on average. An independent script gives the same numbers.
+- Each model alone fails too (error, share of right pairs): SevenNet 5.7, 78 %; MACE-OMol 6.2, 58 %; ORB 12.2, 52 %.
+- By class, seen after the run: 6 Al, Ga, In adducts 1.6 (SevenNet 7.2, MACE-OMol 1.3, ORB 2.1); 11 CO, olefin and N2 complexes 8.5 (4.9, 8.9, 17.7). Triplet Fe(CO)4 and Fe(CO)3L in MACE-OMol and ORB make it worse (9.7).
+- Measured entropies: GaMe3(NH3) 32.5 calculated, 32.4 measured; InMe3(NH3) 31.3, 30.3; AlI3(py) 42.2, 34.9 +- 2.2; AlBr3(pyz) 41.9, 30.6 +- 5.3 cal/mol/K.
+- Checked because ORB gives -1.1 for Cr(CO)6: every bond is kept in the 17 complexes, Cr(CO)5 and CO have the same energy in every reaction, and Mo(CO)6 and W(CO)6 give the values stored on 2026-12-25 within 1 kcal/mol.
+- DFT on the same geometries (diagnosis after the run, `run_concerted_barriers_dft.single_points`, def2-TZVP, WSL, 9 min; Delta H, measured in brackets): wB97M-V Cr(CO)6 38.5 (36.8), Ni(CO)4 21.7 (25.0), GaMe3(NH3) 17.5 (16.3); PBE 43.1, 28.6, 14.3. So MACE-OMol and ORB miss their own functional, and it is not the functional that fails.
+- After the run the script changed only in the number type of the JSON output (the first scoring stopped there, before any value was printed) and in the docstring.
+- Tests, 315: 312 passed, 3 failed (test_05, test_09, test_20, known). This includes the GPU tests that were not run for filter v2 (42 passed in those two files).
+
+## 2026-12-27 — physics flags marked as not validated
+
+- The report (4 passages, 3 figures) and `umlip_ensemble_198.json` (`phys_risk_flags_status`) say that the flags are not validated; `test_physics_flags_are_marked_as_not_validated`. Values, flags and verdicts are unchanged.
+- On the held-out set only BDE_min < 25 occurred, from SevenNet alone (the DB flag needs 2 of 3 models), so the dimer flag and the consensus are untested there.
+- Found, not fixed: old counts in the report text. Filter table 26 flagged precursors (now 25), Section 4 text 21 warned and 200 clear (now 20 and 201) and 17 dimer flags (now 16), Module 8 "17" low-BDE (now 9). The presentation tab still says BDE_min blocks unstable alkyls, although the flags do not change a verdict.
