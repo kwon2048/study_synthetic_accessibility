@@ -77,3 +77,12 @@ def test_verdict_needs_valid_runs_size_and_accuracy():
     assert not vl.judge(rows(valid=False))["passed"]
     assert not vl.judge(rows(small=7.5))["passed"]
     assert not vl.judge(rows(small=13.0, big=13.5))["passed"]
+
+
+def test_temperature_uses_the_entropy_of_the_other_compounds():
+    t = vl.temperatures([10.0, 12.0, 9.0], [10.0, 10.0, 8.0], [250.0, 200.0, 200.0])  # entropies 0.04, 0.05, 0.04
+    assert t == pytest.approx([10 / 0.045, 12 / 0.04, 9 / 0.045])
+
+
+def test_gas_formula_counts_half_rt_per_vibration():
+    assert vl.gas_energy(0.0, 5, 300.0) == pytest.approx(4.5 * 1.987204e-3 * 300)

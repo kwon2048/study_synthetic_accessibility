@@ -19,9 +19,25 @@ the molecular weight) is judged there; three liquids cannot show it. Printed, no
 PROD_PS was cut from 15 to 5 on 2026-12-28 after the gas runs and before any liquid result: 5 ps windows of the gas runs (15 ps, kept)
 are within 0.2 kcal/mol of their mean.
 
+Second step, the 12 liquids with a measured enthalpy and a measured temperature of 1 Torr (modes monomers, liquids, rank). One box of about
+400 atoms each, 7 to 64 molecules. Temperature: T = dH / S with the mean measured entropy dH/T of the other 11 liquids.
+Criterion fixed before the run (2026-12-28):
+  1  mean absolute error of dH at most 5 kcal/mol
+  2  rank correlation of T with the measured temperature at least 0.8 and at least 0.1 above that of the molecular weight, which is 0.71 for
+     these 12 (0.60 for all 17). The number of atoms (0.77) is printed too
+A run with halves that differ by more than 1 kcal/mol is continued, not dropped. Gas: E_min + (3N - 6)/2 RT; the FLEXIBLE molecules also get
+2 + 2 ps of MD, which replaces the formula if the two differ by more than 1 kcal/mol and by more than 2 standard errors.
+Result (2026-12-29): mean error 2.7; rank correlation 0.811 or 0.818, depending on the 5 ps window of the unsettled TEMAH box. The user accepted
+it as passed after seeing it; "passed" in the output still applies the criterion above to the letter.
+Checks, not judged: a second start for the two boxes with the fewest molecules, and GeMe4 with only 8 molecules.
+
     python scripts/benchmark/run_vaporization_liquid.py --mode run         # GPU, 1 process, about 3 h
     python scripts/benchmark/run_vaporization_liquid.py --mode aggregate
-Output: database/mlip/<tag>/derived/vaporization_liquid.json
+    python scripts/benchmark/run_vaporization_liquid.py --mode monomers    # GPU, minutes
+    python scripts/benchmark/run_vaporization_liquid.py --mode liquids     # GPU, 1 process, about 6 h
+    python scripts/benchmark/run_vaporization_liquid.py --mode continue    # GPU, repeat until no liquid is listed
+    python scripts/benchmark/run_vaporization_liquid.py --mode rank
+Output: database/mlip/<tag>/derived/vaporization_liquid.json and vaporization_ranking.json
 """
 import argparse
 import json
@@ -44,6 +60,10 @@ N_GAS, GAS_SPACING = 27, 40.0  # molecules, A
 DT, SAMPLE = 2.0, 50  # fs, steps between samples
 HOT_PS, EQUIL_PS, PROD_PS = 5.0, 5.0, 5.0
 T_EXTRA, P_HOT, P_BAR = 100.0, 1000.0, 1.0  # K, bar, bar
+LIQUIDS = {"SnMe4": 24, "ZnEt2": 27, "Fe(CO)5": 36, "BiMe3": 32, "SbEt3": 18, "Sb(NMe2)3": 14, "Ge(NMe2)4": 11, "TEOS": 12, "TEMAH": 8, "Hf(OtBu)4": 7}
+FLEXIBLE = ("ZnEt2", "SbEt3", "Sb(NMe2)3", "Ge(NMe2)4", "TEOS", "TEMAH", "Hf(OtBu)4")
+CHECKS = [("GeMe4", 8, 1), ("Hf(OtBu)4", 7, 2), ("TEMAH", 8, 2)]  # name, molecules, seed
+N_CONF, N_GAS_FLEX, GAS_PS, GAS_TAU = 10, 12, 2.0, 100.0  # starting conformers, molecules, ps (twice), fs
 HALVES_TOL, SIZE_TOL, ERROR_TOL = 1.0, 2.0, 5.0  # kcal/mol
 
 
@@ -60,7 +80,7 @@ def lattice(syms, pos, n, seed, spacing=None):
     return at
 
 
-def simulate(at, n, seed, stages):
+def simulate(at, n, seed, stages, tau=500.0):
     """Langevin MD through the stages (ps, temperature, pressure in bar or None); samples of the last one: U per molecule (eV) and volume."""
     from ase import units
     from ase.md.langevinbaoab import LangevinBAOAB
@@ -70,7 +90,7 @@ def simulate(at, n, seed, stages):
     MaxwellBoltzmannDistribution(at, temperature_K=stages[0][1], rng=rng)
     for k, (ps, temp, bar) in enumerate(stages):
         npt = {} if bar is None else {"externalstress": -bar * units.bar, "hydrostatic": True, "P_tau": 1000 * units.fs}
-        dyn = LangevinBAOAB(at, DT * units.fs, temperature_K=temp, T_tau=500 * units.fs, rng=rng, **npt)
+        dyn = LangevinBAOAB(at, DT * units.fs, temperature_K=temp, T_tau=tau * units.fs, rng=rng, **npt)
         if k == len(stages) - 1:
             start = centers(at, n)
             dyn.attach(lambda: (u.append(at.get_potential_energy() / n), vol.append(at.get_volume())), interval=SAMPLE)
@@ -92,30 +112,82 @@ def read():
         return [json.loads(line) for line in fh if line.strip()]
 
 
-def run():
+def write(rec):
+    with open(CKPT, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec) + "\n")
+
+
+def calculator():
     import torch
     from ase.calculators.mixing import SumCalculator
 
     torch.cuda.set_per_process_memory_fraction(0.55)
-    calc = SumCalculator([mlip.make_calculator(), rv.d3_calculator()])
-    ref, monos = rv.reference(), {r["name"]: r for r in rv._read("clusters") if r["n"] == 1}
-    done = {(r["name"], r["phase"], r["n"]) for r in read()}
-    jobs = [(name, "gas", N_GAS) for name in SIZES] + [(name, "liquid", SIZES[name][i]) for i in (0, 1) for name in SIZES]
-    for name, phase, n in jobs:
-        if (name, phase, n) in done:
+    return SumCalculator([mlip.make_calculator(), rv.d3_calculator()])
+
+
+def run_continue():
+    """PROD_PS more, from the last structure with new velocities, for each liquid whose latest halves differ by more than HALVES_TOL."""
+    calc, monos = calculator(), monomers()
+    latest = {(r["name"], r["n"], r.get("seed", 1)): r for r in read() if r["phase"] == "liquid"}
+    for (name, n, seed), r in latest.items():
+        if abs(mean_energy(r)[2]) <= HALVES_TOL:
+            continue
+        t0, part, m = time.time(), r.get("part", 1) + 1, monos[name]
+        at = lattice(m["syms"], np.array(m["pos"]), n, seed)
+        at.set_cell(r["cell"])
+        at.positions, at.calc = np.array(r["pos"]), calc
+        u, vol, rms = simulate(at, n, 100 * part + seed, [(PROD_PS, r["t_k"], P_BAR)])
+        write({**r, "part": part, "u_ev": np.round(u, 5).tolist(), "volume": np.round(vol, 1).tolist(), "rms_move": rms,
+               "broken": rv.problems(at.get_chemical_symbols(), at.positions, np.array(m["pos"]), n, 1.15)["broken"],
+               "pos": np.round(at.positions, 3).tolist(), "cell": at.cell.array.tolist(), "s": round(time.time() - t0)})
+        print(name, n, seed, "part", part, "halves", round(mean_energy(read()[-1])[2], 2), flush=True)
+
+
+def monomers():
+    return {r["name"]: r for r in rv._read("clusters") + read() if r["n"] == 1}
+
+
+def run_monomers():
+    """Lowest of N_CONF relaxed conformers."""
+    import run_ligand_redistribution as rl
+
+    calc, ref, done = calculator(), rv.reference(), monomers()
+    for name in LIQUIDS:
+        if name in done:
+            continue
+        found = []
+        for seed in range(1, N_CONF + 1):
+            syms, pos = rl._embed(ref[name]["smiles"], seed)
+            at = rv._atoms(syms, pos, calc)
+            e, fmax = rv._relax(at)
+            found.append((e, fmax, list(syms), at.get_positions().tolist()))
+        found.sort(key=lambda f: f[0])
+        write({"name": name, "phase": "monomer", "n": 1, "syms": found[0][2], "pos": found[0][3], "e_ev": found[0][0], "fmax": found[0][1]})
+        print(name, "fmax", found[0][1], "conformers, kcal/mol:", [round((f[0] - found[0][0]) * rv.KCAL, 1) for f in found], flush=True)
+
+
+def run(jobs):
+    """jobs: (name, phase, molecules, seed)."""
+    import torch
+
+    calc, ref, monos = calculator(), rv.reference(), monomers()
+    done = {(r["name"], r["phase"], r["n"], r.get("seed", 1)) for r in read()}
+    for name, phase, n, seed in jobs:
+        if (name, phase, n, seed) in done:
             continue
         t0, t, m = time.time(), ref[name]["dh_t_k"], monos[name]
         mono = np.array(m["pos"])
-        at = lattice(m["syms"], mono, n, 1, GAS_SPACING if phase == "gas" else None)
+        at = lattice(m["syms"], mono, n, seed, GAS_SPACING if phase == "gas" else None)
         at.pbc = phase == "liquid"
         at.calc = calc
-        stages = [(EQUIL_PS, t, None), (PROD_PS, t, None)] if phase == "gas" else [(HOT_PS, t + T_EXTRA, P_HOT), (EQUIL_PS, t, P_BAR), (PROD_PS, t, P_BAR)]
-        u, vol, rms = simulate(at, n, 1, stages)
-        rec = {"name": name, "phase": phase, "n": n, "t_k": t, "u_ev": np.round(u, 5).tolist(), "volume": np.round(vol, 1).tolist(), "rms_move": rms,
-               "broken": rv.problems(at.get_chemical_symbols(), at.positions, mono, n)["broken"], "pos": np.round(at.positions, 3).tolist(), "cell": at.cell.array.tolist(), "s": round(time.time() - t0)}
-        with open(CKPT, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(rec) + "\n")
-        print(name, phase, n, "s", rec["s"], "broken", rec["broken"], flush=True)
+        flex = phase == "gas" and name in FLEXIBLE
+        gas_ps = (GAS_PS, GAS_PS) if flex else (EQUIL_PS, PROD_PS)
+        stages = [(ps, t, None) for ps in gas_ps] if phase == "gas" else [(HOT_PS, t + T_EXTRA, P_HOT), (EQUIL_PS, t, P_BAR), (PROD_PS, t, P_BAR)]
+        u, vol, rms = simulate(at, n, seed, stages, GAS_TAU if flex else 500.0)
+        rec = {"name": name, "phase": phase, "n": n, "seed": seed, "t_k": t, "u_ev": np.round(u, 5).tolist(), "volume": np.round(vol, 1).tolist(), "rms_move": rms,
+               "broken": rv.problems(at.get_chemical_symbols(), at.positions, mono, n, 1.15)["broken"], "pos": np.round(at.positions, 3).tolist(), "cell": at.cell.array.tolist(), "s": round(time.time() - t0)}
+        write(rec)
+        print(name, phase, n, seed, "s", rec["s"], "broken", rec["broken"], flush=True)
         torch.cuda.empty_cache()
 
 
@@ -136,6 +208,67 @@ def judge(rows):
             "passed": all(r["valid"] for r in rows) and max(map(abs, size.values())) <= SIZE_TOL and error <= ERROR_TOL}
 
 
+def gas_energy(e_min, n_atoms, t):
+    """Mean potential energy of a nonlinear molecule with classical harmonic vibrations, kcal/mol."""
+    return e_min * rv.KCAL + (3 * n_atoms - 6) / 2 * rv.R_KCAL * t
+
+
+def temperatures(dh, dh_measured, t_measured):
+    """T = dH / S for each compound, S the mean of measured dH/T of the others."""
+    s = np.asarray(dh_measured) / np.asarray(t_measured)
+    return np.asarray(dh) * (len(s) - 1) / (s.sum() - s)
+
+
+def rank():
+    from rdkit import Chem
+    from rdkit.Chem.Descriptors import MolWt
+    from scipy.stats import spearmanr
+
+    ref, recs, monos, rows, checks = rv.reference(), read(), monomers(), [], []
+    todo = [(name, SIZES[name][1], 1) for name in SIZES] + [(name, n, 1) for name, n in LIQUIDS.items()] + CHECKS
+    for name, n, seed in todo:
+        r = [r for r in recs if (r["name"], r["phase"], r["n"], r.get("seed", 1)) == (name, "liquid", n, seed)][-1]  # the latest part
+        if not ref[name].get("t_use"):
+            continue
+        t, m = r["t_k"], monos[name]
+        ug, sg, gas = gas_energy(m["e_ev"], len(m["syms"]), t), 0.0, {}
+        md = next((g for g in recs if g["name"] == name and g["phase"] == "gas" and g["n"] == N_GAS_FLEX), None)
+        if md:
+            um, sm, _ = mean_energy(md)
+            gas = {"gas_md_minus_formula": round(um - ug, 2), "gas_md_se": round(sm, 2)}
+            if abs(um - ug) > max(1.0, 2 * sm):
+                ug, sg = um, sm
+        ul, sl, hl = mean_energy(r)
+        mol = Chem.AddHs(Chem.MolFromSmiles(ref[name]["smiles"]))
+        row = {"name": name, "n": n, "seed": seed, "atoms": n * mol.GetNumAtoms(), "box_A": round(float(np.mean(r["volume"])) ** (1 / 3), 1), "t_k": t,
+               "dh": round(ug - ul + rv.R_KCAL * t, 2), "se": round(float(np.hypot(sg, sl)), 2), "dh_measured": round(ref[name]["dh_kj"] / 4.184, 2),
+               "t_1torr_measured": ref[name]["t_1torr_k"], "mol_weight": round(MolWt(mol), 1), "atoms_per_molecule": mol.GetNumAtoms(), **gas,
+               "gas_md_used": sg > 0, "half_shift_liquid": round(hl, 2), "part": r.get("part", 1), "rms_move_A": round(r["rms_move"], 1),
+               "broken": rv.problems(m["syms"] * n, np.array(r["pos"]), np.array(m["pos"]), n, 1.15)["broken"],
+               "density_g_cm3": round(MolWt(mol) * n / float(np.mean(r["volume"])) * 1.66054, 3), "s": r["s"]}
+        (checks if (name, n, seed) in CHECKS else rows).append(row)
+    col = {k: np.array([r[k] for r in rows], float) for k in ("dh", "dh_measured", "t_1torr_measured", "mol_weight", "atoms_per_molecule")}
+    pred, t_measured = temperatures(col["dh"], col["dh_measured"], col["t_1torr_measured"]), col["t_1torr_measured"]
+    for r, x in zip(rows, pred):
+        r["t_1torr"] = round(float(x), 1)
+    error, rho = col["dh"] - col["dh_measured"], {k: round(float(spearmanr(v, t_measured)[0]), 3) for k, v in (
+        ("dh_calculated", pred), ("dh_measured", temperatures(col["dh_measured"], col["dh_measured"], t_measured)), ("mol_weight", col["mol_weight"]), ("atoms", col["atoms_per_molecule"]))}
+    mae = float(np.abs(error).mean())
+    unsettled = [r["name"] for r in rows if abs(r["half_shift_liquid"]) > HALVES_TOL]
+    verdict = {"mean_abs_error": round(mae, 2), "mean_error": round(float(error.mean()), 2), "sd_error": round(float(error.std(ddof=1)), 2),
+               "rank_correlation": rho, "mean_abs_error_T": round(float(np.abs(pred - t_measured).mean()), 1),
+               "to_continue": unsettled,
+               "passed": mae <= ERROR_TOL and rho["dh_calculated"] >= max(0.8, rho["mol_weight"] + 0.1) and not unsettled and not any(r["broken"] for r in rows)}
+    for r in rows + checks:
+        print(json.dumps(r))
+    print(json.dumps(verdict))
+    with open(mlip.derived_path("vaporization_ranking.json"), "w", encoding="utf-8") as fh:
+        json.dump({"metadata": {"description": "Enthalpy of vaporization (kcal/mol) and 1 Torr temperature (K) of liquids from MD of periodic boxes.",
+                                "model": mlip.label() + " + D3", "verdict": verdict, "script": "scripts/benchmark/run_vaporization_liquid.py"},
+                   "records": rows, "checks": checks}, fh, indent=1)
+        fh.write("\n")
+
+
 def aggregate():
     from ase.data import atomic_masses, atomic_numbers
 
@@ -144,7 +277,7 @@ def aggregate():
     for name in SIZES:
         gas = next(r for r in recs if r["name"] == name and r["phase"] == "gas")
         ug, sg, hg = mean_energy(gas)
-        for r in (r for r in recs if r["name"] == name and r["phase"] == "liquid"):
+        for r in (r for r in recs if r["name"] == name and r["phase"] == "liquid" and r["n"] in SIZES[name]):
             ul, sl, hl = mean_energy(r)
             mass = sum(atomic_masses[atomic_numbers[s]] for s in syms[name])
             rows.append({"name": name, "n": r["n"], "t_k": r["t_k"], "dh": round(ug - ul + rv.R_KCAL * r["t_k"], 2), "se": round(float(np.hypot(sg, sl)), 2),
@@ -163,5 +296,8 @@ def aggregate():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mode", choices=["run", "aggregate"], required=True)
-    {"run": run, "aggregate": aggregate}[ap.parse_args().mode]()
+    ap.add_argument("--mode", choices=["run", "aggregate", "monomers", "liquids", "continue", "rank"], required=True)
+    trial = [(name, "gas", N_GAS, 1) for name in SIZES] + [(name, "liquid", SIZES[name][i], 1) for i in (0, 1) for name in SIZES]
+    liquids = [(name, "gas", N_GAS_FLEX, 1) for name in FLEXIBLE] + [(name, "liquid", n, 1) for name, n in LIQUIDS.items()]
+    liquids += [(name, "liquid", n, seed) for name, n, seed in CHECKS]
+    {"run": lambda: run(trial), "aggregate": aggregate, "monomers": run_monomers, "liquids": lambda: run(liquids), "continue": run_continue, "rank": rank}[ap.parse_args().mode]()

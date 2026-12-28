@@ -140,13 +140,13 @@ def pack(pos, n, seed, gap=2.8):
     return np.concatenate(placed)
 
 
-def problems(syms, pos, mono, n):
-    """Broken molecules (a bond of the free molecule changed by over 0.3 A) and molecules without a contact below 5 A."""
+def problems(syms, pos, mono, n, factor=1.3):
+    """Broken molecules (a bond of the free molecule, up to factor times the sum of the covalent radii, changed by over 0.3 A) and molecules without a contact below 5 A."""
     from ase.data import atomic_numbers, covalent_radii
 
     m, r = len(mono), np.array([covalent_radii[atomic_numbers[s]] for s in syms[: len(mono)]])
     d0 = np.linalg.norm(mono[:, None] - mono[None], axis=-1)
-    bond = (d0 < 1.3 * (r[:, None] + r[None])) & (d0 > 0)
+    bond = (d0 < factor * (r[:, None] + r[None])) & (d0 > 0)
     mols = pos.reshape(n, m, 3)
     broken = sum(bool(np.abs(np.linalg.norm(x[:, None] - x[None], axis=-1) - d0)[bond].max() > 0.3) for x in mols)
     d = np.linalg.norm(pos[:, None] - pos[None], axis=-1)
