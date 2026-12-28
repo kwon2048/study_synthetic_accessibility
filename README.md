@@ -128,6 +128,7 @@ synth_acc/
 │   │   ├── literature_failed_precursors_candidates.json # 104 literature-reported failed/conditional precursors (2026-12-18); second pass 2026-12-19, third pass 2026-12-22: use verification.label_verified (evidence: docs/literature/failed_precursors/); read by no pipeline
 │   │   ├── experimental_bde_reference.json # 24 measured bond enthalpies (18 compared, 6 uncertain) with 298 K corrections; read by scripts/benchmark/compare_mlip_experiment.py
 │   │   ├── vaporization_reference.json # 38 measured vaporization/sublimation enthalpies and 1 Torr temperatures with sources (32 enthalpies and 21 temperatures usable, 17 both); test: tests/test_vaporization_reference.py
+│   │   ├── volatility_window.json     # measured evaporation and decomposition temperatures of the matched series, from the papers; test: tests/test_volatility_window.py
 │   │   ├── gas_phase_ligand_loss.json # 17 measured gas-phase enthalpies for the loss of one neutral ligand, with sources; read by scripts/benchmark/run_ligand_loss_reference.py
 │   │   ├── literature_matched_series_eval.json # 13 same-paper fail/work series (78 SMILES) scored by the current filter; exploratory; outcome_verified added 2026-12-19 (14 outcomes changed); physics recomputed 2026-12-25 by scripts/benchmark/run_literature_matched_series.py, summary from summarize_literature_matched_series.py
 │   │   ├── literature_holdout_set.json # LOCKED test set: 8 fail/work series (21 failures, 16 working), used once, for filter v2 (`derived/holdout_v2.json`); read `protocol` in the file before any use (lock: tests/test_literature_holdout.py)
@@ -201,6 +202,7 @@ synth_acc/
 │       ├── run_path_screen.py          # H-transfer paths exempted by the free energy of their product, 9 decomposing and 20 working precursors (clears 1 of 20; not used)
 │       ├── run_vaporization.py         # cluster energies for the enthalpy of vaporization, convergence trial with 4 molecules (no model passed; open)
 │       ├── run_vaporization_liquid.py  # the same enthalpy from MD of a periodic liquid box, 12 liquids: mean error 2.7 kcal/mol (limit 5), rank correlation of the 1 Torr temperature 0.81; accepted, not yet in the filter
+│       ├── run_volatility_window.py    # margin between the two temperatures, failed against working compounds (no verdict: no decided pair)
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── run_ligand_loss_reference.py # ligand-loss energies against 17 measured gas-phase values (6.0 kcal/mol off, limit 3; the loss rule is dropped)
 │       ├── filter_v2.py                # filter v2 (its loss rule is dropped since 2026-12-27): warns only by the gate and by ligand loss, ranks Cu/Ag pairs by reduction, holds the rest; scores the matched series

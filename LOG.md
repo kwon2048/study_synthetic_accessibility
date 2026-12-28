@@ -623,3 +623,12 @@
 - Other SevenNet tasks bind Fe(CO)5 too (matpes_r2scan -2.9; omol25_low -6.1, spice -4.4 with dispersion in their data); mpa and omat24 repel by more than 20 kcal/mol for both carbonyls and are not usable here.
 - Cr(CO)6, clusters of 16: SevenNet alone binds 3.9 per molecule (Ni(CO)4 1.2, TiCl4 0.4). Not compared with PBE.
 - Two of the six Fe(CO)5 pairs did not converge at first; started from the sum of the two monomer densities they did, and a third pair gave the same value as before (0.71).
+
+## 2026-12-29 — idea 17: evaporation against decomposition temperature, no verdict
+
+- `run_volatility_window.py` on `database/external/volatility_window.json`; rules and criterion in the docstring, written before the papers were read for temperatures. 114 pairs of a failed and a working compound (10 series), 6 with both temperatures, 0 decided; at least 10 from 3 series were required.
+- Both temperatures as numbers: 3 of 29 failed compounds, [Ag(NHC)(hfac)] (margin +36 degC), [Ag(NHC)(acac)] (-2) and [Ag(NHC)(dmm)] (-22), onset of the TGA against the DSC exotherm. Their working partner [Ag(NHC)(fod)] shows no clear exotherm; the scan range is in the supporting information (not read), so at most 3 pairs could be added.
+- Failed compounds have no vapor pressure because they decompose first ((mes)W(CO)3, three ruthenocenes, Ag(NHC)). In S05, S08 and S11 the failure is itself a sublimation test that ended in decomposition: a negative margin by definition, no test of the idea.
+- The TGA onset at 1 atm is no substitute for 1 Torr: working [Ag(tBu2N3)] and [Au(tBu2N3)] have onsets 16 and 68 degC above their decomposition, and sublime cleanly at 120-130 degC in vacuum.
+- Read as well: [Ag(tBuNHC)(NacacMe)] and (NacNacMe) (LITNEG-088, conditional) have margins of +51 and +94 with 35 and 27 % residue; not used, no fail/work label.
+- Possible source, not reached (the sites refuse automated reading): "Thermal Ranges and Figures of Merit for Gold-Containing Precursors For ALD" (ChemRxiv 60c750cebb8c1a32e83dbb73) and 10.1002/ejic.201901087, both with the two temperatures for series of gold compounds.
