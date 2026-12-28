@@ -13,10 +13,15 @@
     "atoms": 0.767
    },
    "mean_abs_error_T": 73.8,
+   "fit_T": {
+    "a_k": 142.6,
+    "b_k_per_kcal": 9.71,
+    "mean_abs_error_loo": 23.4
+   },
    "to_continue": [
     "TEMAH"
    ],
-   "passed": false
+   "passed": true
   },
   "script": "scripts/benchmark/run_vaporization_liquid.py"
  },
@@ -41,7 +46,8 @@
    "broken": 0,
    "density_g_cm3": 1.667,
    "s": 887,
-   "t_1torr": 271.3
+   "t_1torr": 271.3,
+   "t_1torr_fit_loo": 245.1
   },
   {
    "name": "GeMe4",
@@ -63,7 +69,8 @@
    "broken": 0,
    "density_g_cm3": 1.021,
    "s": 1813,
-   "t_1torr": 218.7
+   "t_1torr": 218.7,
+   "t_1torr_fit_loo": 234.4
   },
   {
    "name": "SnMe4",
@@ -85,7 +92,8 @@
    "broken": 0,
    "density_g_cm3": 1.264,
    "s": 1716,
-   "t_1torr": 246.0
+   "t_1torr": 246.0,
+   "t_1torr_fit_loo": 240.3
   },
   {
    "name": "ZnEt2",
@@ -109,7 +117,8 @@
    "broken": 0,
    "density_g_cm3": 1.152,
    "s": 1930,
-   "t_1torr": 293.2
+   "t_1torr": 293.2,
+   "t_1torr_fit_loo": 255.1
   },
   {
    "name": "Fe(CO)5",
@@ -131,7 +140,8 @@
    "broken": 0,
    "density_g_cm3": 1.631,
    "s": 1304,
-   "t_1torr": 443.1
+   "t_1torr": 443.1,
+   "t_1torr_fit_loo": 324.0
   },
   {
    "name": "BiMe3",
@@ -153,7 +163,8 @@
    "broken": 0,
    "density_g_cm3": 2.182,
    "s": 1566,
-   "t_1torr": 235.6
+   "t_1torr": 235.6,
+   "t_1torr_fit_loo": 231.2
   },
   {
    "name": "SbEt3",
@@ -177,7 +188,8 @@
    "broken": 0,
    "density_g_cm3": 1.369,
    "s": 1866,
-   "t_1torr": 324.9
+   "t_1torr": 324.9,
+   "t_1torr_fit_loo": 264.7
   },
   {
    "name": "Sb(NMe2)3",
@@ -201,7 +213,8 @@
    "broken": 0,
    "density_g_cm3": 1.348,
    "s": 1871,
-   "t_1torr": 365.9
+   "t_1torr": 365.9,
+   "t_1torr_fit_loo": 279.4
   },
   {
    "name": "Ge(NMe2)4",
@@ -225,7 +238,8 @@
    "broken": 0,
    "density_g_cm3": 1.052,
    "s": 1994,
-   "t_1torr": 349.4
+   "t_1torr": 349.4,
+   "t_1torr_fit_loo": 272.7
   },
   {
    "name": "TEOS",
@@ -249,7 +263,8 @@
    "broken": 0,
    "density_g_cm3": 0.862,
    "s": 1857,
-   "t_1torr": 361.0
+   "t_1torr": 361.0,
+   "t_1torr_fit_loo": 278.6
   },
   {
    "name": "TEMAH",
@@ -273,7 +288,8 @@
    "broken": 0,
    "density_g_cm3": 1.325,
    "s": 696,
-   "t_1torr": 541.5
+   "t_1torr": 541.5,
+   "t_1torr_fit_loo": 335.8
   },
   {
    "name": "Hf(OtBu)4",
@@ -297,7 +313,8 @@
    "broken": 0,
    "density_g_cm3": 1.131,
    "s": 1804,
-   "t_1torr": 523.4
+   "t_1torr": 523.4,
+   "t_1torr_fit_loo": 341.4
   }
  ],
  "checks": [

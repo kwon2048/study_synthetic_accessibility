@@ -27,8 +27,11 @@ Criterion fixed before the run (2026-12-28):
      these 12 (0.60 for all 17). The number of atoms (0.77) is printed too
 A run with halves that differ by more than 1 kcal/mol is continued, not dropped. Gas: E_min + (3N - 6)/2 RT; the FLEXIBLE molecules also get
 2 + 2 ps of MD, which replaces the formula if the two differ by more than 1 kcal/mol and by more than 2 standard errors.
-Result (2026-12-29): mean error 2.7; rank correlation 0.811 or 0.818, depending on the 5 ps window of the unsettled TEMAH box. The user accepted
-it as passed after seeing it; "passed" in the output still applies the criterion above to the letter.
+Result: mean error 2.7; rank correlation 0.811 or 0.818, depending on the 5 ps window of the TEMAH box, which is still unsettled after three
+continuations. The user then (2026-12-29) set the limit of criterion 2 to 0.8, without the margin to the molecular weight, and accepted the
+unsettled box; "passed" in the output uses these limits.
+The temperatures above are too high like the enthalpies, so rank also fits T = a + b dH to the measured temperatures; its error is that of
+leave-one-out. The fit does not change the order.
 Checks, not judged: a second start for the two boxes with the fewest molecules, and GeMe4 with only 8 molecules.
 
     python scripts/benchmark/run_vaporization_liquid.py --mode run         # GPU, 1 process, about 3 h
@@ -65,6 +68,7 @@ FLEXIBLE = ("ZnEt2", "SbEt3", "Sb(NMe2)3", "Ge(NMe2)4", "TEOS", "TEMAH", "Hf(OtB
 CHECKS = [("GeMe4", 8, 1), ("Hf(OtBu)4", 7, 2), ("TEMAH", 8, 2)]  # name, molecules, seed
 N_CONF, N_GAS_FLEX, GAS_PS, GAS_TAU = 10, 12, 2.0, 100.0  # starting conformers, molecules, ps (twice), fs
 HALVES_TOL, SIZE_TOL, ERROR_TOL = 1.0, 2.0, 5.0  # kcal/mol
+RANK_TOL = 0.8
 
 
 def lattice(syms, pos, n, seed, spacing=None):
@@ -219,6 +223,14 @@ def temperatures(dh, dh_measured, t_measured):
     return np.asarray(dh) * (len(s) - 1) / (s.sum() - s)
 
 
+def fitted(dh, t_measured):
+    """(b, a) of T = a + b dH over all compounds, and T of each compound from the fit to the others."""
+    dh, t_measured = np.asarray(dh), np.asarray(t_measured)
+    fit = lambda keep: np.polyfit(dh[keep], t_measured[keep], 1)  # noqa: E731
+    every = np.arange(len(dh))
+    return fit(every), np.array([np.polyval(fit(every != i), dh[i]) for i in every])
+
+
 def rank():
     from rdkit import Chem
     from rdkit.Chem.Descriptors import MolWt
@@ -251,14 +263,17 @@ def rank():
     pred, t_measured = temperatures(col["dh"], col["dh_measured"], col["t_1torr_measured"]), col["t_1torr_measured"]
     for r, x in zip(rows, pred):
         r["t_1torr"] = round(float(x), 1)
+    (slope, intercept), loo = fitted(col["dh"], t_measured)
+    for r, x in zip(rows, loo):
+        r["t_1torr_fit_loo"] = round(float(x), 1)
     error, rho = col["dh"] - col["dh_measured"], {k: round(float(spearmanr(v, t_measured)[0]), 3) for k, v in (
         ("dh_calculated", pred), ("dh_measured", temperatures(col["dh_measured"], col["dh_measured"], t_measured)), ("mol_weight", col["mol_weight"]), ("atoms", col["atoms_per_molecule"]))}
     mae = float(np.abs(error).mean())
-    unsettled = [r["name"] for r in rows if abs(r["half_shift_liquid"]) > HALVES_TOL]
     verdict = {"mean_abs_error": round(mae, 2), "mean_error": round(float(error.mean()), 2), "sd_error": round(float(error.std(ddof=1)), 2),
                "rank_correlation": rho, "mean_abs_error_T": round(float(np.abs(pred - t_measured).mean()), 1),
-               "to_continue": unsettled,
-               "passed": mae <= ERROR_TOL and rho["dh_calculated"] >= max(0.8, rho["mol_weight"] + 0.1) and not unsettled and not any(r["broken"] for r in rows)}
+               "fit_T": {"a_k": round(float(intercept), 1), "b_k_per_kcal": round(float(slope), 2), "mean_abs_error_loo": round(float(np.abs(loo - t_measured).mean()), 1)},
+               "to_continue": [r["name"] for r in rows if abs(r["half_shift_liquid"]) > HALVES_TOL],
+               "passed": mae <= ERROR_TOL and rho["dh_calculated"] >= RANK_TOL and not any(r["broken"] for r in rows)}
     for r in rows + checks:
         print(json.dumps(r))
     print(json.dumps(verdict))

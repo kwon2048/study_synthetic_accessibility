@@ -86,3 +86,11 @@ def test_temperature_uses_the_entropy_of_the_other_compounds():
 
 def test_gas_formula_counts_half_rt_per_vibration():
     assert vl.gas_energy(0.0, 5, 300.0) == pytest.approx(4.5 * 1.987204e-3 * 300)
+
+
+def test_fit_leaves_the_compound_out():
+    dh = np.array([8.0, 10.0, 12.0, 15.0])
+    (b, a), loo = vl.fitted(dh, 140 + 10 * dh)
+    assert (a, b) == pytest.approx((140, 10)) and loo == pytest.approx(140 + 10 * dh)
+    _, loo = vl.fitted(dh, 140 + 10 * dh + [0, 0, 0, 50])
+    assert loo[3] == pytest.approx(290)  # its own value has no effect

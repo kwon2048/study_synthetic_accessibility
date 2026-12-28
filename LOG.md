@@ -580,7 +580,7 @@
 - Protocol check with 108 Lennard-Jones atoms (T* 0.85, 3 starts): U* -5.56 to -5.59, density 0.780 to 0.784; NIST -5.512 and 0.776 (https://mmlapps.nist.gov/srs/LJ_PURE/mc.htm).
 - Time on the GPU: 11 to 30 min per box, up to 432 atoms.
 
-## 2026-12-28 — idea 16: 12 liquids, accepted (rank correlation at the limit)
+## 2026-12-28 — idea 16: 12 liquids, passed with the limit 0.8 set after the result
 
 - `run_vaporization_liquid.py --mode liquids, continue, rank` (`derived/vaporization_ranking.json`), criterion in the docstring before the run: mean error of dH at most 5 kcal/mol; rank correlation of T(1 Torr) at least 0.8 and 0.1 above the molecular weight (0.713), so 0.813. One box of about 400 atoms each:
 
@@ -599,12 +599,13 @@
 | TEMAH (not settled) | 8 | 21.0 | 16.1 | +4.9 | 542 | 364 |
 | Fe(CO)5 | 36 | 17.4 | 9.6 | +7.8 | 443 | 247 |
 
-- Mean error 2.69, all errors positive; T is 74 K too high on average. Rank correlation 0.818, at the limit, not a pass to the letter: TEMAH still has halves 1.74 apart after three continuations (limit 1), and the value depends on whether TEMAH or Hf(OtBu)4 comes first. dH of TEMAH in the 5 ps windows: 19.2, 20.3, 19.1, 21.0, second start 21.2; Hf(OtBu)4: 20.2, second start 21.0, 20.0, 21.6, 20.3. Of the 25 pairs 17 give 0.811 and 8 give 0.818; the means over all windows give 0.811. The user accepted the result as passed on 2026-12-29, after seeing it.
+- Mean error 2.69, all errors positive; T is 74 K too high on average. Rank correlation 0.818, at the limit, not a pass to the letter: TEMAH still has halves 1.74 apart after three continuations (limit 1), and the value depends on whether TEMAH or Hf(OtBu)4 comes first. dH of TEMAH in the 5 ps windows: 19.2, 20.3, 19.1, 21.0, second start 21.2; Hf(OtBu)4: 20.2, second start 21.0, 20.0, 21.6, 20.3. Of the 25 pairs 17 give 0.811 and 8 give 0.818; the means over all windows give 0.811. On 2026-12-29, after seeing it, the user set the limit to 0.8 without the margin to the molecular weight, and accepted the unsettled TEMAH box: passed.
 - 12 compounds cannot settle a margin of 0.1: the bootstrap 95% range of the correlation is 0.34 to 1.00, of the difference to the molecular weight -0.43 to 0.65.
 - Fe(CO)5 causes most of the loss. No broken molecule, no short contact. SevenNet alone binds the molecules of the last frame by 4.4 kcal/mol, on top of 12.1 from D3; for TiCl4, Ni(CO)4 and SnMe4 it gives -0.3 to -0.1. Without it 0.955 (molecular weight 0.736); it stays in the 0.81. Cause in the next entry.
 - Checks: GeMe4 with 8 molecules 8.3 against 8.7 with 24. Gas MD (2 + 2 ps, 7 flexible molecules) is within 0.83 of the formula except Hf(OtBu)4 (-1.31 +- 0.48, MD used).
 - Large molecules move only 0.5 to 0.9 A in 5 ps, so the boxes of TEMAH and Hf(OtBu)4 keep their random start; their dH is uncertain by about 1.
-- Fixed: `rank` reported a pass although a run was not settled; the bond check counted Hf...C at 3.05 A as a bond (TEMAH), now factor 1.15.
+- Regression (2026-12-29): T = 142.6 K + 9.71 dH, leave-one-out error 23 K instead of 74 K (Fe(CO)5 +77); a scale factor alone 47 K, the mean measured T as a guess 42 K. In `rank`.
+- Fixed: the bond check counted Hf...C at 3.05 A as a bond (TEMAH), now factor 1.15.
 - Time on the GPU: 22 to 34 min per box, 12 min per continuation, 8 h in all; GPU total at most 4.1 GB.
 
 ## 2026-12-29 — idea 16: Fe(CO)5 error comes from SevenNet
