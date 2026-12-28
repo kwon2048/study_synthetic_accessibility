@@ -1,0 +1,107 @@
+{
+ "metadata": {
+  "description": "Enthalpy of vaporization from MD of periodic liquid boxes, kcal/mol.",
+  "model": "SevenNet-Omni (MatPES-PBE) + D3",
+  "limits": {
+   "halves": 1.0,
+   "size": 2.0,
+   "mean_abs_error": 5.0
+  },
+  "verdict": {
+   "size_difference": {
+    "TiCl4": 0.22,
+    "Ni(CO)4": 0.19,
+    "GeMe4": 0.41
+   },
+   "mean_abs_error": 1.31,
+   "passed": true
+  },
+  "script": "scripts/benchmark/run_vaporization_liquid.py"
+ },
+ "records": [
+  {
+   "name": "TiCl4",
+   "n": 32,
+   "t_k": 335,
+   "dh": 10.46,
+   "se": 0.12,
+   "dh_measured": 9.51,
+   "half_shift_liquid": -0.33,
+   "half_shift_gas": -0.06,
+   "broken": 0,
+   "density_g_cm3": 1.656,
+   "rms_move_A": 1.4,
+   "valid": true
+  },
+  {
+   "name": "TiCl4",
+   "n": 64,
+   "t_k": 335,
+   "dh": 10.68,
+   "se": 0.08,
+   "dh_measured": 9.51,
+   "half_shift_liquid": -0.2,
+   "half_shift_gas": -0.06,
+   "broken": 0,
+   "density_g_cm3": 1.667,
+   "rms_move_A": 1.5,
+   "valid": true
+  },
+  {
+   "name": "Ni(CO)4",
+   "n": 24,
+   "t_k": 265,
+   "dh": 7.62,
+   "se": 0.1,
+   "dh_measured": 7.05,
+   "half_shift_liquid": -0.11,
+   "half_shift_gas": -0.07,
+   "broken": 0,
+   "density_g_cm3": 1.303,
+   "rms_move_A": 1.5,
+   "valid": true
+  },
+  {
+   "name": "Ni(CO)4",
+   "n": 48,
+   "t_k": 265,
+   "dh": 7.81,
+   "se": 0.11,
+   "dh_measured": 7.05,
+   "half_shift_liquid": 0.07,
+   "half_shift_gas": -0.07,
+   "broken": 0,
+   "density_g_cm3": 1.283,
+   "rms_move_A": 1.9,
+   "valid": true
+  },
+  {
+   "name": "GeMe4",
+   "n": 12,
+   "t_k": 285,
+   "dh": 8.32,
+   "se": 0.19,
+   "dh_measured": 6.72,
+   "half_shift_liquid": -0.06,
+   "half_shift_gas": 0.07,
+   "broken": 0,
+   "density_g_cm3": 1.025,
+   "rms_move_A": 1.7,
+   "valid": true
+  },
+  {
+   "name": "GeMe4",
+   "n": 24,
+   "t_k": 285,
+   "dh": 8.73,
+   "se": 0.1,
+   "dh_measured": 6.72,
+   "half_shift_liquid": -0.03,
+   "half_shift_gas": 0.07,
+   "broken": 0,
+   "density_g_cm3": 1.022,
+   "rms_move_A": 1.6,
+   "valid": true
+  }
+ ]
+}

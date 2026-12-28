@@ -562,3 +562,20 @@
 - Six relaxations stopped at 800 steps with fmax 0.04 to 0.08 eV/A (limit 0.03).
 - D3: SevenNet's own code does not compile on Windows without a change and then gave NaN; `nvalchemiops` with the same reference data agrees with the published formula (test).
 - Criteria changed by the user after this result (2026-12-28): size dependence 2 instead of 1 kcal/mol, mean error of dH 5 instead of 2; rank correlation of the 1 Torr temperature at least 0.8 stays. Reason: the errors of SevenNet + D3 are alike (+2.6, +2.4, +1.9), and an error shared by all compounds hardly changes a ranking. Random errors added to the 17 measured enthalpies give 0.73 (mean error 2), 0.58 (3) and 0.39 (5), but 0.87 for +5 on all with a scatter of 1; the temperature is then 122 K off, so only the ranking is usable. The cluster trial fails under the new limits too (GeMe4 shift 5.7).
+
+## 2026-12-28 — idea 16: liquid box trial passed
+
+- `run_vaporization_liquid.py` (`derived/vaporization_liquid.json`), SevenNet + D3, criterion in the docstring before the run: size difference at most 2, mean error at most 5 kcal/mol. dH in kcal/mol, standard error 0.1 to 0.2:
+
+| | T (K) | molecules | small box | large box | measured | error | density (g/cm3) |
+|---|---|---|---|---|---|---|---|
+| TiCl4 | 335 | 32, 64 | 10.5 | 10.7 | 9.5 | +1.2 | 1.67 |
+| Ni(CO)4 | 265 | 24, 48 | 7.6 | 7.8 | 7.1 | +0.8 | 1.28 |
+| GeMe4 | 285 | 12, 24 | 8.3 | 8.7 | 6.7 | +2.0 | 1.02 |
+
+- Largest size difference 0.41, mean error 1.31; the old limits (1 and 2) hold too. No molecule broke; halves of the production differ by at most 0.33.
+- TiCl4 and Ni(CO)4 are 1.4 and 1.7 lower than from the clusters at 0 K. All three errors stay positive.
+- Limits of the trial: one start per box; 5 ps of production, in which the molecules move 1.4 to 1.9 A, and U of TiCl4 still falls by 0.2 to 0.3 between the halves; liquids only, no crystal.
+- Production was cut from 15 to 5 ps before any liquid result. Gas: optimized energy + (3N - 6)/2 RT agrees with the 15 ps MD within 0.21, so rigid molecules need no gas MD; flexible ones are not tested.
+- Protocol check with 108 Lennard-Jones atoms (T* 0.85, 3 starts): U* -5.56 to -5.59, density 0.780 to 0.784; NIST -5.512 and 0.776 (https://mmlapps.nist.gov/srs/LJ_PURE/mc.htm).
+- Time on the GPU: 11 to 30 min per box, up to 432 atoms.

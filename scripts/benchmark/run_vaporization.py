@@ -53,6 +53,7 @@ PULL = 0.005  # eV/A^2 per molecule
 TOL = 1.0  # kcal/mol
 KCAL, R_KCAL = 23.060548, 1.987204e-3
 PBE_D3BJ = {"a1": 0.4289, "a2": 4.4407, "s8": 0.7875}  # Bohr for a2
+D3_CUTOFF = 20.0  # A, periodic boxes only; the rest is 0.04 kcal/mol per molecule in liquid TiCl4
 
 
 def d3_parameters(device):
@@ -80,24 +81,38 @@ def d3_parameters(device):
 
 
 def d3_calculator(device="cuda"):
-    """ASE calculator of the two-body D3(BJ) dispersion for PBE, all pairs, no periodicity."""
+    """ASE calculator of the two-body D3(BJ) dispersion for PBE: all pairs of a molecule or cluster, pairs within D3_CUTOFF of a periodic box."""
     import torch
     from ase.calculators.calculator import Calculator, all_changes
     from ase.units import Bohr, Hartree
     from nvalchemiops.torch.interactions.dispersion import dftd3
+    from nvalchemiops.torch.neighbors import neighbor_list
 
     class D3(Calculator):
-        implemented_properties = ["energy", "forces"]
-        params = d3_parameters(device)
+        implemented_properties = ["energy", "forces", "stress"]
+        params, cutoff = d3_parameters(device), D3_CUTOFF
 
         def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
             super().calculate(atoms, properties, system_changes)
+            if atoms.pbc.all():
+                return self.periodic(atoms)
             n = len(atoms)
             pairs = torch.arange(n, dtype=torch.int32, device=device).repeat(n, 1)
             pairs = pairs[~torch.eye(n, dtype=torch.bool, device=device)].view(n, n - 1)
             e, f, _ = dftd3(torch.tensor(atoms.positions / Bohr, device=device), torch.tensor(atoms.numbers, dtype=torch.int32, device=device),
                             d3_params=self.params, neighbor_matrix=pairs, **PBE_D3BJ)
             self.results = {"energy": float(e) * Hartree, "forces": f.double().cpu().numpy() * Hartree / Bohr}
+
+        def periodic(self, atoms):
+            pos = torch.tensor(atoms.positions / Bohr, dtype=torch.float32, device=device)
+            cell = torch.tensor(atoms.cell.array / Bohr, dtype=torch.float32, device=device)[None]
+            pairs, ptr, shifts = neighbor_list(pos, self.cutoff / Bohr, cell=cell, pbc=torch.ones((1, 3), dtype=torch.bool, device=device),
+                                               return_neighbor_list=True, method="cell_list")
+            e, f, _, virial = dftd3(pos, torch.tensor(atoms.numbers, dtype=torch.int32, device=device), d3_params=self.params, cell=cell,
+                                    neighbor_list=pairs, neighbor_ptr=ptr, unit_shifts=shifts, compute_virial=True, **PBE_D3BJ)
+            stress = -virial[0].double().cpu().numpy() * Hartree / atoms.get_volume()
+            self.results = {"energy": float(e) * Hartree, "forces": f.double().cpu().numpy() * Hartree / Bohr,
+                            "stress": stress[[0, 1, 2, 1, 0, 0], [0, 1, 2, 2, 2, 1]]}
 
     return D3()
 

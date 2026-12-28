@@ -200,6 +200,7 @@ synth_acc/
 │       ├── run_concerted_barriers_dft.py # DFT single points on the same geometries (WSL, PySCF): the functional is the main error; PBE fails too (6.5 on the test three)
 │       ├── run_path_screen.py          # H-transfer paths exempted by the free energy of their product, 9 decomposing and 20 working precursors (clears 1 of 20; not used)
 │       ├── run_vaporization.py         # cluster energies for the enthalpy of vaporization, convergence trial with 4 molecules (no model passed; open)
+│       ├── run_vaporization_liquid.py  # the same enthalpy from MD of a periodic liquid box, trial with 3 liquids passed (size 0.4, mean error 1.3 kcal/mol)
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── run_ligand_loss_reference.py # ligand-loss energies against 17 measured gas-phase values (6.0 kcal/mol off, limit 3; the loss rule is dropped)
 │       ├── filter_v2.py                # filter v2 (its loss rule is dropped since 2026-12-27): warns only by the gate and by ligand loss, ranks Cu/Ag pairs by reduction, holds the rest; scores the matched series
