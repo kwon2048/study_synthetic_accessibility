@@ -632,3 +632,11 @@
 - The TGA onset at 1 atm is no substitute for 1 Torr: working [Ag(tBu2N3)] and [Au(tBu2N3)] have onsets 16 and 68 degC above their decomposition, and sublime cleanly at 120-130 degC in vacuum.
 - Read as well: [Ag(tBuNHC)(NacacMe)] and (NacNacMe) (LITNEG-088, conditional) have margins of +51 and +94 with 35 and 27 % residue; not used, no fail/work label.
 - Possible source, not reached (the sites refuse automated reading): "Thermal Ranges and Figures of Merit for Gold-Containing Precursors For ALD" (ChemRxiv 60c750cebb8c1a32e83dbb73) and 10.1002/ejic.201901087, both with the two temperatures for series of gold compounds.
+
+## 2026-12-29 — idea 18, step 1: outcomes of ALD with water alone, enough pairs
+
+- Rules in the docstring of `run_water_reactivity.py`, written before the search; data in `database/external/water_reactivity.json`. 17 no, 13 yes, 7 neither. 20 pairs of the same metal and oxidation state, 7 metals, 11 not decided by the plain beta-diketonate rule (required: 10, 5, 3). No energy calculated.
+- The pairs share compounds: 10 failed and 13 working ones. Read in the paper on both sides: 6 pairs, 3 metals. The rest rests on abstracts or passages shown by the search (`read`: excerpt); ScienceDirect, RSC, ACS, PubMed Central and core.ac.uk refused automated reading.
+- Without a partner: InCp, V(iPr2amd)3, WCl6, SbCl3, Sb(OEt)3, Sb(NMe2)3, Li(thd). InCp and V(iPr2amd)3 need an oxidation of the metal, which water does not do.
+- Sources disagree and the compound is left out: In(acac)3, Ni(dmamp)2, Ni(dmamb)2, GaMe3.
+- Against the idea: for Ti(CpMe5)(OMe)3 (no growth) and Ti(OMe)4 (0.5 A/cycle) the gas-phase hydrolysis energies are reported in the wrong order (Zydor and Elliott 2011, J. Nanosci. Nanotechnol. 11, 8089, abstract).
