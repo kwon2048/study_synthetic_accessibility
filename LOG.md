@@ -640,3 +640,11 @@
 - Without a partner: InCp, V(iPr2amd)3, WCl6, SbCl3, Sb(OEt)3, Sb(NMe2)3, Li(thd). InCp and V(iPr2amd)3 need an oxidation of the metal, which water does not do.
 - Sources disagree and the compound is left out: In(acac)3, Ni(dmamp)2, Ni(dmamb)2, GaMe3.
 - Against the idea: for Ti(CpMe5)(OMe)3 (no growth) and Ti(OMe)4 (0.5 A/cycle) the gas-phase hydrolysis energies are reported in the wrong order (Zydor and Elliott 2011, J. Nanosci. Nanotechnol. 11, 8089, abstract).
+
+## 2026-12-29 — idea 18, step 2: energy of the reaction with water, FAILED
+
+- `run_water_hydrolysis.py`; criteria and definitions in its docstring, written before the run. Delta E of M-L + H2O -> M-OH + H-L (mean over the ligands), SevenNet-Omni + D3: right in 11 of 20 pairs (15 needed) and in 4 of the 11 pairs that the beta-diketonate rule cannot decide (9 needed). Replacing all ligands: 10 and 3. Water binding: 5 and 1.
+- Check with MACE-OMol and ORB single points on the same structures (lowest spin state of 1/3/5 for Fe, 1/3 for Ni; Er quartet): both 15 of 20 and 6 of 11. They get all 9 pairs that the rule decides, SevenNet 7 (InCl3 against In(thd)3 and In(hfac)3 is off by 0.4 and 0.6 kcal/mol). Not a pass: the second criterion fails and SevenNet was the judged model.
+- Wrong in all three models: SnEt4 (-13 to -14 against -6 to -7 kcal/mol for Sn(NMe2)4), BiPh3 and Bi(CH2SiMe3)3 (-6 to -9 against about 0 for Bi(OCMe2iPr)3), Ti(CpMe5)(OMe)3 against Ti(OiPr)4 (by 1 to 2). The Sn and Bi compounds are favorable but do not react, so a barrier may be the reason; not calculated.
+- PBE single points left out: three models with two training functionals agree on the Sn and Bi pairs by 5 to 10 kcal/mol.
+- Structures: 74 species, all with intact structures; 8 species whose lowest structure came from one start got 14 more, which lowered Er(DPDMG)3 by 2.5, In(triazenide)3 by 1.9 and its OH product by 1.4 kcal/mol. GPU 1.4 GB with 2 workers.

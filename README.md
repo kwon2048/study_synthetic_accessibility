@@ -204,7 +204,8 @@ synth_acc/
 │       ├── run_vaporization.py         # cluster energies for the enthalpy of vaporization, convergence trial with 4 molecules (no model passed; open)
 │       ├── run_vaporization_liquid.py  # the same enthalpy from MD of a periodic liquid box, 12 liquids: mean error 2.7 kcal/mol (limit 5), rank correlation of the 1 Torr temperature 0.81; accepted, not yet in the filter
 │       ├── run_volatility_window.py    # margin between the two temperatures, failed against working compounds (no verdict: no decided pair)
-│       ├── run_water_reactivity.py     # rules for these outcomes and count of the no/yes pairs (20 pairs, 7 metals: enough to calculate; no energy yet)
+│       ├── run_water_reactivity.py     # rules for these outcomes and count of the no/yes pairs (20 pairs, 7 metals: enough to calculate)
+│       ├── run_water_hydrolysis.py     # energy of M-L + H2O -> M-OH + H-L for these pairs; failed (11 of 20 right, 15 needed), not used
 │       ├── run_metal_reduction.py      # reduction of Cu/Ag(NHC)L to the metal by ligand oxidation (ranks L for one metal and one neutral ligand; not a DB flag)
 │       ├── run_ligand_loss_reference.py # ligand-loss energies against 17 measured gas-phase values (6.0 kcal/mol off, limit 3; the loss rule is dropped)
 │       ├── filter_v2.py                # filter v2 (its loss rule is dropped since 2026-12-27): warns only by the gate and by ligand loss, ranks Cu/Ag pairs by reduction, holds the rest; scores the matched series
