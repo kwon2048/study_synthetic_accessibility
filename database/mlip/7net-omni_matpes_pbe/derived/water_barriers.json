@@ -1,0 +1,265 @@
+{
+ "metadata": {
+  "description": "Barrier (kcal/mol, 1 bar) of M-L + H2O -> M-OH + H-L from the separated molecules. Criteria: docstring of the script; judged: SevenNet + D3",
+  "script": "scripts/benchmark/run_water_barriers.py"
+ },
+ "criteria_met": {
+  "SevenNet + D3": {
+   "1": true,
+   "2": true
+  },
+  "MACE-OMol": {
+   "1": true,
+   "2": true
+  },
+  "ORB-v3-omol": {
+   "1": true,
+   "2": true
+  },
+  "PBE-D3": {
+   "1": true,
+   "2": true
+  }
+ },
+ "records": [
+  {
+   "name": "SnEt4",
+   "grows": false,
+   "saddles": 13,
+   "searches": 27,
+   "imag_cm1": -1365.79,
+   "acceptor": "C",
+   "d_o_h": 1.244,
+   "d_x_h": 1.39,
+   "d_m_o": 2.349,
+   "irc_ends_o_h_x_h": [
+    [
+     2.67,
+     1.1
+    ],
+    [
+     0.97,
+     2.65
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 31.3,
+    "MACE-OMol": 38.2,
+    "ORB-v3-omol": 36.0,
+    "PBE-D3": 27.4
+   },
+   "delta_g_175C": {
+    "SevenNet + D3": 46.6,
+    "MACE-OMol": 53.5,
+    "ORB-v3-omol": 51.3,
+    "PBE-D3": 42.7
+   },
+   "half_life_s_175C": 3000000000000.0,
+   "delta_g_217C": {
+    "SevenNet + D3": 48.2,
+    "MACE-OMol": 55.1,
+    "ORB-v3-omol": 52.9,
+    "PBE-D3": 44.3
+   },
+   "half_life_s_217C": 160000000000.0
+  },
+  {
+   "name": "Sn(NMe2)4",
+   "grows": true,
+   "saddles": 25,
+   "searches": 27,
+   "imag_cm1": -664.88,
+   "acceptor": "N",
+   "d_o_h": 1.192,
+   "d_x_h": 1.327,
+   "d_m_o": 2.476,
+   "irc_ends_o_h_x_h": [
+    [
+     1.94,
+     1.03
+    ],
+    [
+     1.0,
+     1.81
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": -2.6,
+    "MACE-OMol": 4.3,
+    "ORB-v3-omol": 2.5,
+    "PBE-D3": -5.1
+   },
+   "delta_g_175C": {
+    "SevenNet + D3": 14.9,
+    "MACE-OMol": 21.8,
+    "ORB-v3-omol": 19.9,
+    "PBE-D3": 12.3
+   },
+   "half_life_s_175C": 0.00099,
+   "delta_g_217C": {
+    "SevenNet + D3": 16.6,
+    "MACE-OMol": 23.5,
+    "ORB-v3-omol": 21.7,
+    "PBE-D3": 14.1
+   },
+   "half_life_s_217C": 0.0013
+  },
+  {
+   "name": "BiPh3",
+   "grows": false,
+   "saddles": 14,
+   "searches": 18,
+   "imag_cm1": -870.55,
+   "acceptor": "C",
+   "d_o_h": 1.364,
+   "d_x_h": 1.276,
+   "d_m_o": 2.503,
+   "irc_ends_o_h_x_h": [
+    [
+     0.98,
+     2.41
+    ],
+    [
+     2.95,
+     1.09
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 22.8,
+    "MACE-OMol": 35.3,
+    "ORB-v3-omol": 35.1,
+    "PBE-D3": 26.1
+   },
+   "delta_g_150C": {
+    "SevenNet + D3": 37.4,
+    "MACE-OMol": 50.0,
+    "ORB-v3-omol": 49.7,
+    "PBE-D3": 40.8
+   },
+   "half_life_s_150C": 1300000000.0,
+   "delta_g_217C": {
+    "SevenNet + D3": 40.0,
+    "MACE-OMol": 52.5,
+    "ORB-v3-omol": 52.3,
+    "PBE-D3": 43.3
+   },
+   "half_life_s_217C": 34000000.0
+  },
+  {
+   "name": "Bi(OCMe2iPr)3",
+   "grows": true,
+   "saddles": 5,
+   "searches": 39,
+   "imag_cm1": -163.93,
+   "acceptor": "O",
+   "d_o_h": 1.407,
+   "d_x_h": 1.089,
+   "d_m_o": 2.359,
+   "irc_ends_o_h_x_h": [
+    [
+     1.56,
+     1.03
+    ],
+    [
+     0.98,
+     2.16
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 1.1,
+    "MACE-OMol": 6.3,
+    "ORB-v3-omol": 6.3,
+    "PBE-D3": 0.2
+   },
+   "delta_g_150C": {
+    "SevenNet + D3": 17.8,
+    "MACE-OMol": 23.0,
+    "ORB-v3-omol": 23.0,
+    "PBE-D3": 16.9
+   },
+   "half_life_s_150C": 0.092,
+   "delta_g_217C": {
+    "SevenNet + D3": 20.5,
+    "MACE-OMol": 25.7,
+    "ORB-v3-omol": 25.7,
+    "PBE-D3": 19.6
+   },
+   "half_life_s_217C": 0.071
+  },
+  {
+   "name": "Bi(CH2SiMe3)3",
+   "grows": false,
+   "saddles": 25,
+   "searches": 27,
+   "imag_cm1": -839.06,
+   "acceptor": "C",
+   "d_o_h": 1.362,
+   "d_x_h": 1.291,
+   "d_m_o": 2.489,
+   "irc_ends_o_h_x_h": [
+    [
+     2.93,
+     1.1
+    ],
+    [
+     0.97,
+     4.58
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 27.6,
+    "MACE-OMol": 38.7,
+    "ORB-v3-omol": 35.8,
+    "PBE-D3": 28.6
+   },
+   "delta_g_150C": {
+    "SevenNet + D3": 41.8,
+    "MACE-OMol": 52.9,
+    "ORB-v3-omol": 50.0,
+    "PBE-D3": 42.8
+   },
+   "half_life_s_150C": 240000000000.0,
+   "delta_g_217C": {
+    "SevenNet + D3": 44.3,
+    "MACE-OMol": 55.4,
+    "ORB-v3-omol": 52.5,
+    "PBE-D3": 45.3
+   },
+   "half_life_s_217C": 3000000000.0
+  },
+  {
+   "name": "InMe3",
+   "grows": true,
+   "saddles": 9,
+   "searches": 9,
+   "imag_cm1": -1327.5,
+   "acceptor": "C",
+   "d_o_h": 1.236,
+   "d_x_h": 1.45,
+   "d_m_o": 2.256,
+   "irc_ends_o_h_x_h": [
+    [
+     2.71,
+     1.1
+    ],
+    [
+     0.97,
+     2.75
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 10.2,
+    "MACE-OMol": 11.1,
+    "ORB-v3-omol": 11.1,
+    "PBE-D3": 4.9
+   },
+   "delta_g_217C": {
+    "SevenNet + D3": 26.8,
+    "MACE-OMol": 27.8,
+    "ORB-v3-omol": 27.8,
+    "PBE-D3": 21.6
+   },
+   "half_life_s_217C": 47.0
+  }
+ ]
+}
