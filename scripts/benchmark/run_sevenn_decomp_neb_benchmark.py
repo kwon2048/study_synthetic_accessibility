@@ -1260,26 +1260,7 @@ def run_single_ci_neb(
         else (None, None)
     )
     images = initial_band(atoms_is, atoms_fs, n_intermediate, calc, k_spring, atoms_seed)
-    neb = NEB(
-        images,
-        k=k_spring,
-        climb=False,
-        method="improvedtangent",
-        allow_shared_calculator=True,
-    )
-
-    # The images share one calculator, so re-reading forces/energies would recompute every image:
-    # evaluate each band geometry once (the images then keep single points).
-    def _single_points(pos_list: List[np.ndarray]) -> Tuple[List[float], List[np.ndarray]]:
-        e_list, f_list = [], []
-        for pos in pos_list:
-            at = _make_atoms(pos, 0.0)
-            at.calc = calc
-            e_list.append(float(at.get_potential_energy()))
-            f_list.append(at.get_forces().copy())
-        return e_list, f_list
-
-    cache_band_forces(neb, _single_points, k_spring, k_spring_max)
+    neb = make_batched_neb(images, calc, k_spring, k_spring_max)
 
     def _optimize_band(fmax: float, steps: int, use_plateau: bool) -> Tuple[int, str, float]:
         """FIRE on the band. Stops at fmax, or (plateau) when the barrier has moved by at most
@@ -1606,7 +1587,7 @@ def cache_band_forces(neb: NEB, evaluate: Callable[[List[np.ndarray]], Tuple[Lis
     neb.get_forces = get_forces
 
 
-def make_batched_neb(images: List[Atoms], calc: SevenNetCalculator, k_min: float, k_max: float) -> NEB:
+def make_batched_neb(images: List[Atoms], calc: SevenNetCalculator, k_min: float, k_max: Optional[float]) -> NEB:
     """improvedtangent NEB (end images need energies) whose moving images are evaluated in one batched call
     per band geometry; energy-weighted springs follow the current energies. The last band force array is
     kept in ``neb.band_forces``."""

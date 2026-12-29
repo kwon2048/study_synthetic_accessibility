@@ -656,3 +656,7 @@
 - Sella start on 27 such bands: highest image 24 saddles (39 s on average), midpoint toward the products 21 (40 s), midpoint toward water 17 (45 s). The highest image failed three times; a midpoint found one of these. In the old benchmark lower starts helped where the highest image lay on a plateau (HCDS, CpZr); here the peaks are sharp.
 - Bi(CH2SiMe3)3: the lowest saddles found (Delta E 8.9 to 11.4) belong to another molecule: Si-CH3 broken, Bi-Si formed, with a water side 24.5 kcal/mol below the separated reactants. Excluded by a check on the bonds of the compound, added after the energies were seen and applied to all six. With this saddle (Delta G‡ 20.9 at 150 degC, 23.0 at 217 degC) criterion 1 would pass by 3.1 and criterion 2 would fail (InMe3 26.8).
 - Bi(OCMe2iPr)3: only 3 of 24 starts gave a usable band; its barrier is close to the energy of the products on the saddle side (1.1 against 0.9 kcal/mol).
+
+## 2026-12-30 — stage 1 NEB on `batch_eval`; torch-sim batches tested and dropped
+
+- Numbers and decision in README §4.1 (2026-12-30). 8 benchmark reactions, 7net-omni + flash; `torchsim_neb.py` and its test deleted, not committed.
