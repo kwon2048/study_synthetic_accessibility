@@ -163,6 +163,22 @@ def thermal_terms(geom, freqs, temp_k):
             gas.get_entropy(temp_k, 1.0e5, verbose=False) * EV_TO_KCAL)
 
 
+def quasi_rrho_terms(geom, freqs, temp_k, saddle=False):
+    """thermal_terms with the quasi-RRHO entropy of Grimme (10.1002/chem.201200497): below MIN_FREQ_CM a mode goes over from a harmonic
+    oscillator to a free rotor instead of being raised. Enthalpy harmonic, small imaginary modes as real ones; the lowest mode of a saddle
+    is left out."""
+    from ase.thermochemistry import HarmonicMode, RRHOMode
+
+    h, s = thermal_terms(geom, freqs, temp_k)
+    freqs, inertia = np.sort(freqs), float(np.mean(Atoms(geom["symbols"], positions=geom["pos"]).get_moments_of_inertia()))
+    raised = [HarmonicMode(max(abs(f), MIN_FREQ_CM) * units.invcm) for f in freqs]
+    modes = [RRHOMode(max(abs(f), 1.0) * units.invcm, inertia, tau=MIN_FREQ_CM) for f in freqs[int(saddle):]]
+    for sign, group in ((-1, raised), (1, modes)):
+        h += sign * EV_TO_KCAL * sum(m.get_internal_energy(temp_k, contributions=False) for m in group)
+        s += sign * EV_TO_KCAL * sum(m.get_entropy(temp_k, contributions=False) for m in group)
+    return h, s
+
+
 def reaction_terms(geoms, freqs, temp_k):
     """(Delta H_corr, Delta S) of complex -> rest + ligand."""
     c, rest, lig = (thermal_terms(g, f, temp_k) for g, f in zip(geoms, freqs))

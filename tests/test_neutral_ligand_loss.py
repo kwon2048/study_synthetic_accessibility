@@ -40,9 +40,26 @@ def test_entropy_of_co_matches_the_reference():
     # NIST-JANAF: S(CO, 298.15 K, 1 bar) = 197.65 J/mol/K; H(298) - H(0) = 8.67 kJ/mol
     geom = {"symbols": ["C", "O"], "pos": [[0, 0, 0], [0, 0, 1.128]]}
     h, s = nl.thermal_terms(geom, [2143.0], 298.15)
+    np.testing.assert_allclose(nl.quasi_rrho_terms(geom, [2143.0], 298.15), (h, s), rtol=1e-5)  # a stiff mode stays harmonic
     zpe = 0.5 * 2143.0 * 2.8591e-3  # kcal/mol
     assert s * 4184 == pytest.approx(197.65, abs=0.2)
     assert (h - zpe) * 4.184 == pytest.approx(8.67, abs=0.02)
+
+
+def test_quasi_rrho_entropy_is_half_harmonic_half_free_rotor_at_100_cm1():
+    # equations 3 to 8 of 10.1002/chem.201200497 with SI constants
+    h, c, k, t = 6.62607015e-34, 2.99792458e10, 1.380649e-23, 298.15
+    geom = {"symbols": list("OHH"), "pos": [[0, 0, 0.119], [0, 0.763, -0.477], [0, -0.763, -0.477]]}
+    x = h * c * 100.0 / (k * t)
+    harmonic = x / np.expm1(x) - np.log(-np.expm1(-x))
+    b_av = float(np.mean(nl.Atoms(geom["symbols"], positions=geom["pos"]).get_moments_of_inertia())) * 1.66053907e-47
+    mu = h / (8 * np.pi**2 * c * 100.0)
+    rotor = 0.5 + np.log(np.sqrt(8 * np.pi**3 * (mu * b_av / (mu + b_av)) * k * t / h**2))
+    raised, quasi = (f(geom, [100.0, 1600.0, 3700.0], t) for f in (nl.thermal_terms, nl.quasi_rrho_terms))
+    assert quasi[0] == pytest.approx(raised[0], abs=1e-4)
+    assert quasi[1] - raised[1] == pytest.approx(1.987204e-3 * 0.5 * (rotor - harmonic), abs=2e-6)
+    without = nl.quasi_rrho_terms(geom, [-1000.0, 1600.0, 3700.0], t, saddle=True)  # the reaction coordinate does not count
+    assert without == pytest.approx(nl.quasi_rrho_terms(geom, [-30.0, 1600.0, 3700.0], t, saddle=True))
 
 
 def test_loss_temperature_is_half_dissociation():

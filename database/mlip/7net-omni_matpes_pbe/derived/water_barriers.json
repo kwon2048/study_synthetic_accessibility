@@ -6,7 +6,8 @@
  "criteria_met": {
   "SevenNet + D3": {
    "1": true,
-   "2": true
+   "2": true,
+   "3": true
   },
   "MACE-OMol": {
    "1": true,
@@ -21,94 +22,224 @@
    "2": true
   }
  },
+ "extension_right": {
+  "Ti(OMe)4 / Ti(CpMe5)(OMe)3": true,
+  "Ti(OiPr)4 / Ti(CpMe5)(OMe)3": true,
+  "Ti(NMe2)4 / Ti(CpMe5)(OMe)3": true,
+  "Fe(tBu2amd)2 / FeCp2": true,
+  "Ni(tBu2amd)2 / Ni(EtCp)2": true,
+  "Er(CpMe)3 / Er(tBu2amd)3": false,
+  "Er(DPDMG)3 / Er(tBu2amd)3": false,
+  "Er(NMe2CHCOtBu)3 / Er(tBu2amd)3": true
+ },
+ "extension_right_saddles_only": {
+  "Ti(OMe)4 / Ti(CpMe5)(OMe)3": true,
+  "Ti(OiPr)4 / Ti(CpMe5)(OMe)3": true,
+  "Ti(NMe2)4 / Ti(CpMe5)(OMe)3": true,
+  "Fe(tBu2amd)2 / FeCp2": false,
+  "Ni(tBu2amd)2 / Ni(EtCp)2": true,
+  "Er(CpMe)3 / Er(tBu2amd)3": false,
+  "Er(DPDMG)3 / Er(tBu2amd)3": false,
+  "Er(NMe2CHCOtBu)3 / Er(tBu2amd)3": true
+ },
+ "limit_test": {},
  "records": [
   {
-   "name": "SnEt4",
+   "name": "Er(tBu2amd)3",
+   "ligand": "tBu2amd",
    "grows": false,
-   "saddles": 13,
-   "searches": 27,
-   "imag_cm1": -1365.79,
-   "acceptor": "C",
-   "d_o_h": 1.244,
-   "d_x_h": 1.39,
-   "d_m_o": 2.349,
+   "saddles": 5,
+   "searches": 24,
+   "search": "whole",
+   "imag_cm1": -60.2,
+   "acceptor": "N",
+   "d_o_h": 0.971,
+   "d_x_h": 3.927,
+   "d_m_o": 4.001,
    "irc_ends_o_h_x_h": [
-    [
-     2.67,
-     1.1
-    ],
     [
      0.97,
-     2.65
-    ]
-   ],
-   "delta_e": {
-    "SevenNet + D3": 31.3,
-    "MACE-OMol": 38.2,
-    "ORB-v3-omol": 36.0,
-    "PBE-D3": 27.4
-   },
-   "delta_g_175C": {
-    "SevenNet + D3": 46.6,
-    "MACE-OMol": 53.5,
-    "ORB-v3-omol": 51.3,
-    "PBE-D3": 42.7
-   },
-   "half_life_s_175C": 3000000000000.0,
-   "delta_g_217C": {
-    "SevenNet + D3": 48.2,
-    "MACE-OMol": 55.1,
-    "ORB-v3-omol": 52.9,
-    "PBE-D3": 44.3
-   },
-   "half_life_s_217C": 160000000000.0
-  },
-  {
-   "name": "Sn(NMe2)4",
-   "grows": true,
-   "saddles": 25,
-   "searches": 27,
-   "imag_cm1": -664.88,
-   "acceptor": "N",
-   "d_o_h": 1.192,
-   "d_x_h": 1.327,
-   "d_m_o": 2.476,
-   "irc_ends_o_h_x_h": [
-    [
-     1.94,
-     1.03
+     2.855
     ],
     [
-     1.0,
-     1.81
+     0.972,
+     4.392
     ]
    ],
    "delta_e": {
-    "SevenNet + D3": -2.6,
-    "MACE-OMol": 4.3,
-    "ORB-v3-omol": 2.5,
-    "PBE-D3": -5.1
+    "SevenNet + D3": 1.7,
+    "MACE-OMol": 1.4,
+    "ORB-v3-omol": 0.7
    },
-   "delta_g_175C": {
-    "SevenNet + D3": 14.9,
-    "MACE-OMol": 21.8,
-    "ORB-v3-omol": 19.9,
-    "PBE-D3": 12.3
+   "delta_g_200C": {
+    "SevenNet + D3": 20.4,
+    "MACE-OMol": 20.1,
+    "ORB-v3-omol": 19.5
    },
-   "half_life_s_175C": 0.00099,
-   "delta_g_217C": {
-    "SevenNet + D3": 16.6,
-    "MACE-OMol": 23.5,
-    "ORB-v3-omol": 21.7,
-    "PBE-D3": 14.1
+   "delta_g_200C_raised": 19.7,
+   "half_life_s_200C": 0.15,
+   "delta_g_212.5C": {
+    "SevenNet + D3": 20.9,
+    "MACE-OMol": 20.6,
+    "ORB-v3-omol": 20.0
    },
-   "half_life_s_217C": 0.0013
+   "delta_g_212.5C_raised": 20.1,
+   "half_life_s_212.5C": 0.13,
+   "delta_g_300C": {
+    "SevenNet + D3": 24.1,
+    "MACE-OMol": 23.8,
+    "ORB-v3-omol": 23.2
+   },
+   "delta_g_300C_raised": 23.2,
+   "half_life_s_300C": 0.07
+  },
+  {
+   "name": "Er(CpMe)3",
+   "ligand": "CpMe",
+   "grows": true,
+   "saddles": 36,
+   "searches": 47,
+   "search": "whole",
+   "imag_cm1": -606.23,
+   "acceptor": "C",
+   "d_o_h": 1.395,
+   "d_x_h": 1.294,
+   "d_m_o": 2.218,
+   "irc_ends_o_h_x_h": [
+    [
+     0.978,
+     2.295
+    ],
+    [
+     2.435,
+     1.105
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 4.4,
+    "MACE-OMol": 5.0,
+    "ORB-v3-omol": 7.2
+   },
+   "delta_g_300C": {
+    "SevenNet + D3": 23.8,
+    "MACE-OMol": 24.4,
+    "ORB-v3-omol": 26.6
+   },
+   "delta_g_300C_raised": 23.8,
+   "half_life_s_300C": 0.052
+  },
+  {
+   "name": "Er(DPDMG)3",
+   "ligand": "DPDMG",
+   "grows": true,
+   "saddles": 21,
+   "searches": 63,
+   "search": "whole",
+   "imag_cm1": -50.08,
+   "acceptor": "N",
+   "d_o_h": 0.975,
+   "d_x_h": 2.872,
+   "d_m_o": 4.587,
+   "irc_ends_o_h_x_h": [
+    [
+     0.972,
+     4.678
+    ],
+    [
+     1.539,
+     1.077
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 0.2,
+    "MACE-OMol": -0.0,
+    "ORB-v3-omol": -0.3
+   },
+   "delta_g_212.5C": {
+    "SevenNet + D3": 18.3,
+    "MACE-OMol": 18.1,
+    "ORB-v3-omol": 17.8
+   },
+   "delta_g_212.5C_raised": 17.5,
+   "half_life_s_212.5C": 0.009
+  },
+  {
+   "name": "Er(NMe2CHCOtBu)3",
+   "ligand": "enaminolate",
+   "grows": true,
+   "saddles": 3,
+   "searches": 90,
+   "search": "whole",
+   "imag_cm1": -41.68,
+   "acceptor": "O",
+   "d_o_h": 1.401,
+   "d_x_h": 1.078,
+   "d_m_o": 2.235,
+   "irc_ends_o_h_x_h": [
+    [
+     1.439,
+     1.061
+    ],
+    [
+     0.992,
+     1.795
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": -3.4,
+    "MACE-OMol": -3.6,
+    "ORB-v3-omol": -3.3
+   },
+   "delta_g_200C": {
+    "SevenNet + D3": 17.1,
+    "MACE-OMol": 17.0,
+    "ORB-v3-omol": 17.3
+   },
+   "delta_g_200C_raised": 16.2,
+   "half_life_s_200C": 0.0044
+  },
+  {
+   "name": "FeCp2",
+   "ligand": "Cp",
+   "grows": false,
+   "saddles": 5,
+   "searches": 9,
+   "search": "top",
+   "imag_cm1": -1345.64,
+   "acceptor": "C",
+   "d_o_h": 1.347,
+   "d_x_h": 1.33,
+   "d_m_o": 1.901,
+   "irc_ends_o_h_x_h": [
+    [
+     1.0,
+     2.26
+    ],
+    [
+     2.47,
+     1.1
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 21.7,
+    "MACE-OMol": 53.4,
+    "ORB-v3-omol": 49.3
+   },
+   "delta_g_125C": {
+    "SevenNet + D3": 35.9,
+    "MACE-OMol": 67.6,
+    "ORB-v3-omol": 63.5
+   },
+   "delta_g_125C_raised": 35.7,
+   "half_life_s_125C": 3200000000.0
   },
   {
    "name": "BiPh3",
+   "ligand": "Ph",
    "grows": false,
    "saddles": 14,
    "searches": 18,
+   "search": "left",
    "imag_cm1": -870.55,
    "acceptor": "C",
    "d_o_h": 1.364,
@@ -131,66 +262,29 @@
     "PBE-D3": 26.1
    },
    "delta_g_150C": {
-    "SevenNet + D3": 37.4,
-    "MACE-OMol": 50.0,
-    "ORB-v3-omol": 49.7,
-    "PBE-D3": 40.8
+    "SevenNet + D3": 38.7,
+    "MACE-OMol": 51.2,
+    "ORB-v3-omol": 51.0,
+    "PBE-D3": 42.0
    },
-   "half_life_s_150C": 1300000000.0,
+   "delta_g_150C_raised": 37.4,
+   "half_life_s_150C": 5400000000.0,
    "delta_g_217C": {
-    "SevenNet + D3": 40.0,
-    "MACE-OMol": 52.5,
-    "ORB-v3-omol": 52.3,
-    "PBE-D3": 43.3
+    "SevenNet + D3": 41.4,
+    "MACE-OMol": 54.0,
+    "ORB-v3-omol": 53.8,
+    "PBE-D3": 44.8
    },
-   "half_life_s_217C": 34000000.0
-  },
-  {
-   "name": "Bi(OCMe2iPr)3",
-   "grows": true,
-   "saddles": 5,
-   "searches": 39,
-   "imag_cm1": -163.93,
-   "acceptor": "O",
-   "d_o_h": 1.407,
-   "d_x_h": 1.089,
-   "d_m_o": 2.359,
-   "irc_ends_o_h_x_h": [
-    [
-     1.56,
-     1.03
-    ],
-    [
-     0.98,
-     2.16
-    ]
-   ],
-   "delta_e": {
-    "SevenNet + D3": 1.1,
-    "MACE-OMol": 6.3,
-    "ORB-v3-omol": 6.3,
-    "PBE-D3": 0.2
-   },
-   "delta_g_150C": {
-    "SevenNet + D3": 17.8,
-    "MACE-OMol": 23.0,
-    "ORB-v3-omol": 23.0,
-    "PBE-D3": 16.9
-   },
-   "half_life_s_150C": 0.092,
-   "delta_g_217C": {
-    "SevenNet + D3": 20.5,
-    "MACE-OMol": 25.7,
-    "ORB-v3-omol": 25.7,
-    "PBE-D3": 19.6
-   },
-   "half_life_s_217C": 0.071
+   "delta_g_217C_raised": 40.0,
+   "half_life_s_217C": 150000000.0
   },
   {
    "name": "Bi(CH2SiMe3)3",
+   "ligand": "CH2SiMe3",
    "grows": false,
    "saddles": 25,
    "searches": 27,
+   "search": "left",
    "imag_cm1": -839.06,
    "acceptor": "C",
    "d_o_h": 1.362,
@@ -213,25 +307,74 @@
     "PBE-D3": 28.6
    },
    "delta_g_150C": {
-    "SevenNet + D3": 41.8,
-    "MACE-OMol": 52.9,
-    "ORB-v3-omol": 50.0,
-    "PBE-D3": 42.8
+    "SevenNet + D3": 42.2,
+    "MACE-OMol": 53.3,
+    "ORB-v3-omol": 50.4,
+    "PBE-D3": 43.1
    },
-   "half_life_s_150C": 240000000000.0,
+   "delta_g_150C_raised": 41.8,
+   "half_life_s_150C": 370000000000.0,
    "delta_g_217C": {
-    "SevenNet + D3": 44.3,
-    "MACE-OMol": 55.4,
-    "ORB-v3-omol": 52.5,
-    "PBE-D3": 45.3
+    "SevenNet + D3": 44.8,
+    "MACE-OMol": 55.9,
+    "ORB-v3-omol": 53.0,
+    "PBE-D3": 45.7
    },
-   "half_life_s_217C": 3000000000.0
+   "delta_g_217C_raised": 44.3,
+   "half_life_s_217C": 4800000000.0
+  },
+  {
+   "name": "Bi(OCMe2iPr)3",
+   "ligand": "OCMe2iPr",
+   "grows": true,
+   "saddles": 10,
+   "searches": 51,
+   "search": "whole",
+   "imag_cm1": -59.02,
+   "acceptor": "O",
+   "d_o_h": 1.742,
+   "d_x_h": 0.991,
+   "d_m_o": 2.245,
+   "irc_ends_o_h_x_h": [
+    [
+     0.996,
+     1.77
+    ],
+    [
+     1.917,
+     0.982
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 3.0,
+    "MACE-OMol": 6.5,
+    "ORB-v3-omol": 7.0,
+    "PBE-D3": 1.7
+   },
+   "delta_g_150C": {
+    "SevenNet + D3": 20.0,
+    "MACE-OMol": 23.6,
+    "ORB-v3-omol": 24.1,
+    "PBE-D3": 18.7
+   },
+   "delta_g_150C_raised": 19.5,
+   "half_life_s_150C": 1.3,
+   "delta_g_217C": {
+    "SevenNet + D3": 22.7,
+    "MACE-OMol": 26.2,
+    "ORB-v3-omol": 26.7,
+    "PBE-D3": 21.4
+   },
+   "delta_g_217C_raised": 22.0,
+   "half_life_s_217C": 0.68
   },
   {
    "name": "InMe3",
+   "ligand": "Me",
    "grows": true,
    "saddles": 9,
    "searches": 9,
+   "search": "direct",
    "imag_cm1": -1327.5,
    "acceptor": "C",
    "d_o_h": 1.236,
@@ -254,12 +397,390 @@
     "PBE-D3": 4.9
    },
    "delta_g_217C": {
-    "SevenNet + D3": 26.8,
-    "MACE-OMol": 27.8,
-    "ORB-v3-omol": 27.8,
-    "PBE-D3": 21.6
+    "SevenNet + D3": 26.7,
+    "MACE-OMol": 27.7,
+    "ORB-v3-omol": 27.7,
+    "PBE-D3": 21.5
    },
-   "half_life_s_217C": 47.0
+   "delta_g_217C_raised": 26.8,
+   "half_life_s_217C": 42.0
+  },
+  {
+   "name": "Ni(EtCp)2",
+   "ligand": "CpEt",
+   "grows": false,
+   "saddles": 8,
+   "searches": 11,
+   "search": "path",
+   "imag_cm1": -993.4,
+   "acceptor": "C",
+   "d_o_h": 1.383,
+   "d_x_h": 1.293,
+   "d_m_o": 1.936,
+   "irc_ends_o_h_x_h": [
+    [
+     1.0,
+     2.05
+    ],
+    [
+     2.29,
+     1.1
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 19.5,
+    "MACE-OMol": 32.9,
+    "ORB-v3-omol": 26.2
+   },
+   "delta_g_100C": {
+    "SevenNet + D3": 33.9,
+    "MACE-OMol": 47.2,
+    "ORB-v3-omol": 40.6
+   },
+   "delta_g_100C_raised": 33.6,
+   "half_life_s_100C": 4500000000.0
+  },
+  {
+   "name": "Ni(tBu2amd)2",
+   "ligand": "tBu2amd",
+   "grows": true,
+   "saddles": 7,
+   "searches": 13,
+   "search": "path",
+   "imag_cm1": -102.16,
+   "acceptor": "N",
+   "d_o_h": 1.013,
+   "d_x_h": 1.691,
+   "d_m_o": 2.626,
+   "irc_ends_o_h_x_h": [
+    [
+     1.84,
+     1.04
+    ],
+    [
+     1.0,
+     1.82
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 0.4,
+    "MACE-OMol": -13.7,
+    "ORB-v3-omol": -9.7
+   },
+   "delta_g_100C": {
+    "SevenNet + D3": 14.9,
+    "MACE-OMol": 0.9,
+    "ORB-v3-omol": 4.9
+   },
+   "delta_g_100C_raised": 15.1,
+   "half_life_s_100C": 0.038
+  },
+  {
+   "name": "Ti(CpMe5)(OMe)3",
+   "ligand": "OMe",
+   "grows": false,
+   "saddles": 16,
+   "searches": 16,
+   "search": "top",
+   "imag_cm1": -426.01,
+   "acceptor": "O",
+   "d_o_h": 1.215,
+   "d_x_h": 1.21,
+   "d_m_o": 2.209,
+   "irc_ends_o_h_x_h": [
+    [
+     1.71,
+     0.99
+    ],
+    [
+     0.99,
+     1.8
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 1.8,
+    "MACE-OMol": 3.2,
+    "ORB-v3-omol": 0.9,
+    "PBE-D3": -0.9
+   },
+   "delta_g_250C": {
+    "SevenNet + D3": 24.7,
+    "MACE-OMol": 26.1,
+    "ORB-v3-omol": 23.8,
+    "PBE-D3": 22.0
+   },
+   "delta_g_250C_raised": 24.7,
+   "half_life_s_250C": 0.98,
+   "delta_g_287.5C": {
+    "SevenNet + D3": 26.3,
+    "MACE-OMol": 27.7,
+    "ORB-v3-omol": 25.5,
+    "PBE-D3": 23.6
+   },
+   "delta_g_287.5C_raised": 26.4,
+   "half_life_s_287.5C": 0.79
+  },
+  {
+   "name": "Ti(CpMe5)(OMe)3",
+   "ligand": "CpMe5",
+   "grows": false,
+   "saddles": 7,
+   "searches": 24,
+   "search": "path",
+   "imag_cm1": -748.05,
+   "acceptor": "C",
+   "d_o_h": 1.175,
+   "d_x_h": 1.483,
+   "d_m_o": 1.981,
+   "irc_ends_o_h_x_h": [
+    [
+     1.01,
+     1.88
+    ],
+    [
+     2.45,
+     1.11
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 16.3,
+    "MACE-OMol": 31.9,
+    "ORB-v3-omol": 33.9,
+    "PBE-D3": 20.2
+   },
+   "delta_g_250C": {
+    "SevenNet + D3": 32.2,
+    "MACE-OMol": 47.9,
+    "ORB-v3-omol": 49.9,
+    "PBE-D3": 36.2
+   },
+   "delta_g_250C_raised": 32.0,
+   "half_life_s_250C": 1400.0,
+   "delta_g_287.5C": {
+    "SevenNet + D3": 33.7,
+    "MACE-OMol": 49.3,
+    "ORB-v3-omol": 51.3,
+    "PBE-D3": 37.6
+   },
+   "delta_g_287.5C_raised": 33.2,
+   "half_life_s_287.5C": 590.0
+  },
+  {
+   "name": "Ti(OMe)4",
+   "ligand": "OMe",
+   "grows": true,
+   "saddles": 20,
+   "searches": 30,
+   "search": "top",
+   "imag_cm1": -553.1,
+   "acceptor": "O",
+   "d_o_h": 1.256,
+   "d_x_h": 1.182,
+   "d_m_o": 2.112,
+   "irc_ends_o_h_x_h": [
+    [
+     0.98,
+     2.09
+    ],
+    [
+     1.74,
+     1.0
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 2.1,
+    "MACE-OMol": 2.2,
+    "ORB-v3-omol": 3.9,
+    "PBE-D3": -2.1
+   },
+   "delta_g_250C": {
+    "SevenNet + D3": 26.1,
+    "MACE-OMol": 26.2,
+    "ORB-v3-omol": 27.9,
+    "PBE-D3": 21.9
+   },
+   "delta_g_250C_raised": 23.3,
+   "half_life_s_250C": 4.0
+  },
+  {
+   "name": "Ti(OiPr)4",
+   "ligand": "OiPr",
+   "grows": true,
+   "saddles": 17,
+   "searches": 36,
+   "search": "path",
+   "imag_cm1": -704.66,
+   "acceptor": "O",
+   "d_o_h": 1.268,
+   "d_x_h": 1.177,
+   "d_m_o": 2.119,
+   "irc_ends_o_h_x_h": [
+    [
+     1.79,
+     0.99
+    ],
+    [
+     0.98,
+     1.96
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 3.3,
+    "MACE-OMol": 4.2,
+    "ORB-v3-omol": 4.1,
+    "PBE-D3": 0.4
+   },
+   "delta_g_287.5C": {
+    "SevenNet + D3": 27.2,
+    "MACE-OMol": 28.1,
+    "ORB-v3-omol": 28.0,
+    "PBE-D3": 24.4
+   },
+   "delta_g_287.5C_raised": 25.2,
+   "half_life_s_287.5C": 1.8
+  },
+  {
+   "name": "Ti(NMe2)4",
+   "ligand": "NMe2",
+   "grows": true,
+   "saddles": 16,
+   "searches": 16,
+   "search": "top",
+   "imag_cm1": -285.02,
+   "acceptor": "N",
+   "d_o_h": 1.104,
+   "d_x_h": 1.454,
+   "d_m_o": 2.403,
+   "irc_ends_o_h_x_h": [
+    [
+     1.82,
+     1.03
+    ],
+    [
+     1.0,
+     1.89
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": -3.3,
+    "MACE-OMol": 0.8,
+    "ORB-v3-omol": -1.2,
+    "PBE-D3": -3.6
+   },
+   "delta_g_250C": {
+    "SevenNet + D3": 18.6,
+    "MACE-OMol": 22.7,
+    "ORB-v3-omol": 20.7,
+    "PBE-D3": 18.3
+   },
+   "delta_g_250C_raised": 18.6,
+   "half_life_s_250C": 0.0028
+  },
+  {
+   "name": "SnEt4",
+   "ligand": "Et",
+   "grows": false,
+   "saddles": 13,
+   "searches": 27,
+   "search": "top",
+   "imag_cm1": -1365.79,
+   "acceptor": "C",
+   "d_o_h": 1.244,
+   "d_x_h": 1.39,
+   "d_m_o": 2.349,
+   "irc_ends_o_h_x_h": [
+    [
+     2.67,
+     1.1
+    ],
+    [
+     0.97,
+     2.65
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": 31.3,
+    "MACE-OMol": 38.2,
+    "ORB-v3-omol": 36.0,
+    "PBE-D3": 27.4
+   },
+   "delta_g_175C": {
+    "SevenNet + D3": 46.9,
+    "MACE-OMol": 53.8,
+    "ORB-v3-omol": 51.7,
+    "PBE-D3": 43.1
+   },
+   "delta_g_175C_raised": 46.6,
+   "half_life_s_175C": 4400000000000.0,
+   "delta_g_217C": {
+    "SevenNet + D3": 48.6,
+    "MACE-OMol": 55.4,
+    "ORB-v3-omol": 53.3,
+    "PBE-D3": 44.7
+   },
+   "delta_g_217C_raised": 48.2,
+   "half_life_s_217C": 230000000000.0
+  },
+  {
+   "name": "Sn(NMe2)4",
+   "ligand": "NMe2",
+   "grows": true,
+   "saddles": 25,
+   "searches": 27,
+   "search": "right",
+   "imag_cm1": -664.88,
+   "acceptor": "N",
+   "d_o_h": 1.192,
+   "d_x_h": 1.327,
+   "d_m_o": 2.476,
+   "irc_ends_o_h_x_h": [
+    [
+     1.94,
+     1.03
+    ],
+    [
+     1.0,
+     1.81
+    ]
+   ],
+   "delta_e": {
+    "SevenNet + D3": -2.6,
+    "MACE-OMol": 4.3,
+    "ORB-v3-omol": 2.5,
+    "PBE-D3": -5.1
+   },
+   "delta_g_175C": {
+    "SevenNet + D3": 14.8,
+    "MACE-OMol": 21.7,
+    "ORB-v3-omol": 19.9,
+    "PBE-D3": 12.3
+   },
+   "delta_g_175C_raised": 14.9,
+   "half_life_s_175C": 0.00095,
+   "delta_g_217C": {
+    "SevenNet + D3": 16.5,
+    "MACE-OMol": 23.4,
+    "ORB-v3-omol": 21.6,
+    "PBE-D3": 14.0
+   },
+   "delta_g_217C_raised": 16.6,
+   "half_life_s_217C": 0.0012
+  },
+  {
+   "name": "Fe(tBu2amd)2",
+   "ligand": "tBu2amd",
+   "grows": true,
+   "upper_limit": true,
+   "delta_e": {
+    "SevenNet + D3": -1.1,
+    "MACE-OMol": -6.8,
+    "ORB-v3-omol": -6.5
+   },
+   "delta_g_125C": {
+    "SevenNet + D3": 17.2,
+    "MACE-OMol": 11.5,
+    "ORB-v3-omol": 11.8
+   }
   }
  ]
 }

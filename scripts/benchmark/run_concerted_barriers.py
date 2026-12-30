@@ -180,14 +180,17 @@ def hold(syms, pos, pairs, steps=150):
     return float(at.get_potential_energy()), at.get_positions()
 
 
-def saddle(syms, pos, donor, h, acceptor):
-    """Sella saddle search along the H transfer; None unless converged with one imaginary mode above IMAG_MIN_CM."""
+def saddle(syms, pos, donor, h, acceptor, mode=None):
+    """Sella saddle search along the H transfer, or along mode (n x 3) if given; None unless converged with one imaginary mode above IMAG_MIN_CM."""
     from sella import Sella
 
     at = _atoms(syms, pos)
-    tangent = np.zeros((len(syms), 3))
-    v = at.positions[acceptor] - at.positions[donor]
-    tangent[h] = v / np.linalg.norm(v)
+    if mode is None:
+        tangent = np.zeros((len(syms), 3))
+        v = at.positions[acceptor] - at.positions[donor]
+        tangent[h] = v / np.linalg.norm(v)
+    else:
+        tangent = mode / np.linalg.norm(mode)
     opt = Sella(at, order=1, internal=False, logfile=None)
     opt.pes.v0 = tangent.ravel() @ opt.pes.get_Ufree()
     if not opt.run(fmax=0.02, steps=400):

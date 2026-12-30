@@ -1,4 +1,4 @@
-"""Barrier of the reaction with water as a stand-in for the surface reaction (docs/physics_filter_ideas.md, item 18): trial with six compounds
+"""Barrier of the reaction with water as a stand-in for the surface reaction (docs/physics_filter_ideas.md, item 18): trial with six compounds, extension to twelve
 
 The reaction energy failed (run_water_hydrolysis.py): SnEt4, BiPh3 and Bi(CH2SiMe3)3 are favored over the compounds that grow with water.
 Does the barrier of the same step explain it? M-L + H2O -> [M(OH)...H...L] -> M-OH + H-L with one water molecule, H from O to the
@@ -20,7 +20,9 @@ ligand atom on the metal (C, N or O).
               A saddle also has to keep every bond of the compound except M-X, without a new one. Added after the search and applied to
               all six: for Bi(CH2SiMe3)3 the held start had broken a Si-CH3 bond and formed Bi-Si, which gave saddles of another molecule
   energies    MACE-OMol and ORB-v3-omol single points (check)
-  thermal     harmonic SevenNet + D3 frequencies, ideal gas at 1 bar, modes below 100 cm-1 raised to 100 cm-1
+  thermal     harmonic SevenNet + D3 frequencies, ideal gas at 1 bar, quasi-RRHO entropy of Grimme (100 cm-1). Until
+              2026-12-30 modes below 100 cm-1 were raised to 100 cm-1; changed at the request of the user before any result of the test of
+              LIMIT, no verdict changes. The old value is kept as delta_g_*_raised (judged model)
 
 Two molecules become one, so Delta G is judged, not Delta E: Delta G‡ from the separated molecules at the ALD temperature of the working
 partner (Sn 175, Bi 150, InMe3 217 degC). The water pressure is the same within a comparison and cancels; the half-life at 1 Torr of
@@ -37,8 +39,58 @@ of the three models were up to 10 kcal/mol above measured ones (item 8).
 PASSED, by 13 to 32 kcal/mol, also with MACE-OMol, ORB and PBE-D3. Criterion 2 depends on the check for saddles of another molecule: with the
 excluded one of Bi(CH2SiMe3)3 it fails (LOG.md 2026-12-29). Six compounds, chosen because their reaction energy failed: not a filter yet.
 
+Extension to the other 8 pairs that the rule "a beta-diketonate does not react with water" cannot decide (EXTENSION: 4 failed, 8 working
+compounds of Ti, Er, Fe and Ni). Fixed before any of their barriers was calculated (2026-12-29):
+  3  Delta G‡ of the working compound lies at least MARGIN below that of the failed one in at least 6 of the 8 pairs, SevenNet + D3
+  -  Fe and Ni: SevenNet does not know the spin, so such a pair is right only if MACE-OMol and ORB (lowest of the possible spins) agree
+  -  T is the middle of the range reported for the working partner. A pair with a compound for which no saddle is found is not right
+  -  two kinds of ligands, Ti(CpMe5)(OMe)3: the higher of the two barriers counts, because the film needs all ligands to leave (as in
+     run_water_hydrolysis.py); the lower one is reported ("easiest")
+  -  N_NEB bands per conformer and kind of ligand (2 in the trial); Sella from the highest image, from the midpoints only if that fails
+  -  X are the atoms bound to the metal in the SMILES (by distance, the CH3 carbons of Ti(NMe2)4 would count). Same compound: bonds inside the ligands
+     unchanged and every other ligand still on the metal, because a ring or a chelate may slip when it takes up H. Both leave the trial unchanged
+Added after neb had given no valid saddle for Fe(tBu2amd)2 and Ni(tBu2amd)2, criterion 3 unchanged, for all twelve compounds:
+  path        the same bands down to PATH_FMAX, then Sella from the highest image along the band instead of along the H transfer. In the
+              amidinates the highest point is the opening of the chelate while water comes in, H still on O, and the H transfer after it is
+              downhill, so no saddle joins water and products directly. A saddle at the top of such a band (within 1 kcal/mol and 0.3 A
+              in O-H, X-H and M-O) is valid if one end of its IRC is the water side: the band itself leads on to the products below it.
+              The lowest valid saddle of both searches counts
+Changed at the request of the user after Fe(tBu2amd)2 had no valid saddle in either search, before any Er result was read: a WORKING
+compound without a valid saddle is no longer "not right". The highest image of its lowest converged path band is an upper limit of the
+barrier and is compared instead, with the largest thermal term (Delta G‡ - Delta E‡) of the saddles found at that temperature. An upper
+limit can show that a barrier is low, never that it is high, so a FAILED compound without a saddle still makes its pair not right.
+The other conditions stay (MARGIN; MACE-OMol and ORB for Fe and Ni). The count by the old rule is reported beside the new one
+Added after the first Er result (no saddle for Er(tBu2amd)3 and Er(NMe2CHCOtBu)3), criterion 3 unchanged:
+  whole       neb and path drop a start if the water reacts at once when it is put beside the metal (6 of 10 of Er(tBu2amd)3, the lowest ones)
+              or if H goes back to O (all 49 of Er(NMe2CHCOtBu)3). For the compounds with dropped starts (DROPPED) the band runs over the whole
+              path: water outside the ligands (M-O above OUTSIDE), products with the ligand pulled off if needed. N_WHOLE images, climbing, Sella
+              along the band from every maximum that can be the highest point, one imaginary mode of any size (water between ligands moves at
+              50 to 80 cm-1), both sides relaxed: O further out on one, further in or H transferred on the other. The highest saddle of a
+              path is its barrier, the lowest path counts and replaces the saddles of the other searches, which begin inside the ligands.
+              A path with a maximum that may lie above the saddles found but gives none itself is dropped (corrected on 2026-12-30: one path
+              of Er(NMe2CHCOtBu)3 had been accepted without a saddle for its H transfer)
+PASSED with 6 of the 8 pairs, just: Er(NMe2CHCOtBu)3 lies 3.3 below Er(tBu2amd)3 (limit 3), Er(DPDMG)3 2.6 and Er(CpMe)3 0.3. By the old rule for
+Fe(tBu2amd)2 it is 5. Search and thermal term were changed after the first Er result (LOG.md 2026-12-30)
+One-sided limit, chosen after the 18 compounds had been calculated (working ones at most 26.8, failed ones at least 32.0 kcal/mol except
+Er(tBu2amd)3): Delta G‡ above LIMIT = 30 means "does not react with water"; below it nothing is said. Test on compounds without a calculated
+barrier, fixed before any of them was looked up or calculated (2026-12-30):
+  set         database/external/water_limit_test.json: the compounds of water_reactivity.json without a barrier, and new ones found by the rules
+              of run_water_reactivity.py (no partner needed), at most 60 atoms, first of all with metal-carbon or Cp bonds, because a wrong
+              verdict is most likely there. 11 working and 9 failed ones, 3 of them beta-diketonates; InCp is calculated but not judged
+  search      neb; path only if neb gives no valid saddle; whole if neb dropped starts. A compound without a saddle is not rejected
+  T           middle of the reported range; for a failed one without a temperature the middle for a working compound of the metal, else 200 degC
+  4  at most one in ten of the working compounds (one if there are fewer than ten) lies above LIMIT, SevenNet + D3
+  5  at least half of the failed compounds without a beta-diketonate ligand lie above LIMIT
+  6  fewer working compounds are rejected than by the rule "a compound with a Cp ligand does not react"
+To compare with: "a compound with a Cp ligand does not react" is right in 5 of the 8, wrong in 1 and cannot decide 2 (6 with half a
+point each). Only the Er pairs can show that the barrier knows more than that, and 4 failed compounds are less than 8 independent tests.
+
     python scripts/benchmark/run_water_barriers.py --mode ts                                 # main env, GPU, 2 workers
-    python scripts/benchmark/run_water_barriers.py --mode neb                                # main env, GPU, 2 workers
+    python scripts/benchmark/run_water_barriers.py --mode neb --metal Ti                     # main env, GPU, 2 workers
+    python scripts/benchmark/run_water_barriers.py --mode path --metal Ti                    # main env, GPU, 2 workers
+    python scripts/benchmark/run_water_barriers.py --mode whole --metal Er --workers 1       # main env, GPU
+    python scripts/benchmark/run_water_barriers.py --mode relax                              # main env, GPU: conformers of the test compounds;
+                                                                                             # then neb, path, whole with --test
     python scripts/benchmark/run_water_barriers.py --mode irc                                # main env, GPU, 2 workers
     .venv_mace_orb/Scripts/python scripts/benchmark/run_water_barriers.py --mode energies    # MACE-OMol, ORB
     ~/venvs/pyscf/bin/python scripts/benchmark/run_water_barriers.py --mode dft              # WSL, CPU, PySCF: PBE-D3(BJ)/def2-TZVP
@@ -62,13 +114,22 @@ import run_ligand_redistribution as rl  # noqa: E402
 import run_water_hydrolysis as wh  # noqa: E402
 
 OUT_PATH = mlip.derived_path("water_barriers.json")
-CKPT = {m: mlip.data_path(f"_water_barriers_{m}_ckpt.jsonl") for m in ("ts", "neb", "irc", "min", "energies", "dft")}
+CKPT = {m: mlip.data_path(f"_water_barriers_{m}_ckpt.jsonl") for m in ("ts", "neb", "path", "whole", "irc", "min", "energies", "dft")}
 PAIRS = [("SnEt4", "Sn(NMe2)4", 175.0), ("BiPh3", "Bi(OCMe2iPr)3", 150.0), ("Bi(CH2SiMe3)3", "Bi(OCMe2iPr)3", 150.0)]  # no, yes, degC
 CONTROL, T_CONTROL = "InMe3", 217.0
-COMPOUNDS = [*dict.fromkeys(n for a, b, _ in PAIRS for n in (a, b)), CONTROL]
+EXTENSION = [("Ti(CpMe5)(OMe)3", "Ti(OMe)4", 250.0), ("Ti(CpMe5)(OMe)3", "Ti(OiPr)4", 287.5), ("Ti(CpMe5)(OMe)3", "Ti(NMe2)4", 250.0),
+             ("FeCp2", "Fe(tBu2amd)2", 125.0), ("Ni(EtCp)2", "Ni(tBu2amd)2", 100.0), ("Er(tBu2amd)3", "Er(CpMe)3", 300.0),
+             ("Er(tBu2amd)3", "Er(DPDMG)3", 212.5), ("Er(tBu2amd)3", "Er(NMe2CHCOtBu)3", 200.0)]
+MIN_RIGHT = 6
+TRIAL = [*dict.fromkeys(n for a, b, _ in PAIRS for n in (a, b)), CONTROL]
+COMPOUNDS = [*TRIAL, *dict.fromkeys(n for a, b, _ in EXTENSION for n in (a, b))]
+TEST, LIMIT = {r["name"]: r for r in wh.LIMIT_TEST}, 30.0  # kcal/mol
+ALL = {**wh.COMPOUNDS, **{n: (r["metal"], r["ligands"]) for n, r in TEST.items()}}
 WATER = "H-OH"
 N_CONF, N_SITES, MARGIN = 3, 3, 3.0
-N_NEB, N_IMAGES, NEB_FMAX, NEB_STEPS = 2, 7, 0.3, 120
+N_NEB, N_IMAGES, NEB_FMAX, NEB_STEPS = 4, 7, 0.3, 120
+PATH_FMAX, PATH_STEPS = 0.1, 300
+OUTSIDE, N_WHOLE = 4.0, 9  # A; images
 BOUND, FREE = 1.25, 1.45  # A: O-H or X-H below BOUND is a bond, above FREE it is not
 P_WATER_BAR = 1.33e-3  # 1 Torr
 PBE = "PBE-D3"
@@ -80,15 +141,33 @@ def _radius(sym):
     return covalent_radii[atomic_numbers[sym]]
 
 
-def water_starts(syms, pos, metal, n_sites=N_SITES):
-    """[(symbols, positions, O, H, X, held pairs)]: water beside each ligand atom X on the metal (O-M-X 70 degrees), H between O and X."""
+def ligand_of(name, sym):
+    """Ligand of the compound that binds the metal by an atom of this element."""
+    from rdkit import Chem
+
+    return next(lig for lig in ALL[name][1]
+                if sym in {a.GetSymbol() for a in Chem.MolFromSmiles(wh.LIGANDS[lig][0]).GetAtoms() if a.GetAtomMapNum()})
+
+
+def kind(rec):
+    """Ligand that takes up H; the records of the trial do not name it, there each compound has one kind."""
+    return rec.get("ligand", ALL[rec["name"]][1][0])
+
+
+def bound_atoms(smiles, metal):
+    """Atoms bound to the metal in the SMILES (same order as in the structures)."""
+    from rdkit import Chem
+
+    return sorted(a.GetIdx() for m in Chem.MolFromSmiles(smiles).GetAtoms() if m.GetSymbol() == metal for a in m.GetNeighbors())
+
+
+def water_starts(syms, pos, metal, bound, n_sites=N_SITES):
+    """[(symbols, positions, O, H, X, held pairs)]: water beside each atom X of bound (O-M-X 70 degrees), H between O and X."""
     pos, n = np.asarray(pos, dtype=float), len(syms)
     c = syms.index(metal)
     out = []
-    for x in range(n):
+    for x in bound:
         v = pos[x] - pos[c]
-        if x == c or np.linalg.norm(v) > 1.25 * (_radius(metal) + _radius(syms[x])) or syms[x] == "H":
-            continue
         a, r_mo = v / np.linalg.norm(v), _radius(metal) + _radius("O") + 0.1
         b = np.cross(a, [1.0, 0.0, 0.0] if abs(a[0]) < 0.9 else [0.0, 1.0, 0.0])
         b /= np.linalg.norm(b)
@@ -106,7 +185,8 @@ def water_starts(syms, pos, metal, n_sites=N_SITES):
     return out
 
 
-def _init_worker():
+def _init_worker(workers):
+    wh.WORKERS = workers
     wh._init_worker()
     rl._CALC = wh._CALC  # the functions of run_concerted_barriers.py use this one
 
@@ -115,7 +195,7 @@ def _ts_one(name, conf, rec):
     import torch
 
     torch.cuda.empty_cache()
-    found = cb._search(water_starts(rec["syms"], rec["pos"], wh.COMPOUNDS[name][0]))
+    found = cb._search(water_starts(rec["syms"], rec["pos"], ALL[name][0], bound_atoms(rec["smiles"], ALL[name][0])))
     return [{"name": name, "conf": conf, "path": "water", "step": 1, **o} for o in found]
 
 
@@ -127,51 +207,87 @@ def side(x, o, h, acc, c, r_mo):
     return "product" if xh < BOUND and oh > FREE and mo < 1.3 * r_mo else None
 
 
-def _neb_one(name, conf, rec):
-    """Rough NEB for the N_NEB lowest held structures of one conformer, then Sella from the highest image and the midpoints beside it."""
-    import time
-
-    import torch
-    from ase.calculators.singlepoint import SinglePointCalculator
-    from ase.mep import NEB, idpp_interpolate
-
-    from run_sevenn_decomp_neb_benchmark import _fit_positions, batch_eval, make_batched_neb, optimize_batched_neb
-
-    metal, plain = wh.COMPOUNDS[name][0], rl._CALC.mixer.calcs[0]  # SevenNet without D3: the batched NEB takes one model
-    held, out = [], []
-    for syms, pos, o, h, x, pairs in water_starts(rec["syms"], rec["pos"], metal):
+def _held(name, rec, lig):
+    """[(energy, held positions, symbols, O, H, X, start positions)] of one conformer with H going to lig, lowest first."""
+    held, metal = [], ALL[name][0]
+    bound = [x for x in bound_atoms(rec["smiles"], metal) if ligand_of(name, rec["syms"][x]) == lig]
+    for syms, pos, o, h, x, pairs in water_starts(rec["syms"], rec["pos"], metal, bound):
         e, p = cb.hold(syms, pos, pairs)
         if all(abs(e - q[0]) > 0.01 for q in held):
             held.append((e, p, syms, o, h, x, pos))
-    n_bands = 0
-    for e, p, syms, o, h, x, pos in sorted(held, key=lambda q: q[0]):
+    return sorted(held, key=lambda q: q[0])
+
+
+def _whole_water(syms, pos, o, h):
+    """Start positions with H back at 0.97 A from O."""
+    out = np.array(pos)
+    out[h] = pos[o] + 0.97 * (pos[h] - pos[o]) / np.linalg.norm(pos[h] - pos[o])
+    return out
+
+
+def _band(syms, a, b, n):
+    """NEB object and its images between two sets of positions, energies of SevenNet without D3 (the batched NEB takes one model)."""
+    from ase.calculators.singlepoint import SinglePointCalculator
+    from ase.mep import NEB, idpp_interpolate
+
+    from run_sevenn_decomp_neb_benchmark import _fit_positions, batch_eval, make_batched_neb
+
+    plain = rl._CALC.mixer.calcs[0]
+    a, b = cb._atoms(syms, a), cb._atoms(syms, b)
+    b.set_positions(_fit_positions(b, a))
+    images = [a] + [a.copy() for _ in range(n)] + [b]
+    for im, en, f in zip((a, b), *batch_eval(plain, syms, [a.get_positions(), b.get_positions()])):
+        im.calc = SinglePointCalculator(im, energy=en, forces=f)
+    start = NEB(images, method="improvedtangent")
+    start.interpolate()
+    idpp_interpolate(start, traj=None, log=None, fmax=0.1, steps=150)
+    return images, make_batched_neb(images, plain, 0.1, 1.0)
+
+
+def _rough_bands(name, conf, rec, lig):
+    """Rough NEB for the N_NEB lowest held structures of one conformer with H going to lig: (record, ends, images, neb) of each;
+    images and neb are None if the ends are not water and products."""
+    import torch
+
+    from run_sevenn_decomp_neb_benchmark import optimize_batched_neb
+
+    metal, n_bands = ALL[name][0], 0
+    for e, p, syms, o, h, x, pos in _held(name, rec, lig):
         if n_bands == N_NEB:
             break
         torch.cuda.empty_cache()
-        c, base = syms.index(metal), {"name": name, "conf": conf, "path": "water", "step": 1, "e_held_ev": e, "donor": o, "h": h, "acceptor": x}
+        c, base = syms.index(metal), {"name": name, "conf": conf, "ligand": lig, "path": "water", "step": 1, "e_held_ev": e, "donor": o, "h": h, "acceptor": x}
         r_mo = _radius(metal) + _radius("O")
-        water = np.array(pos)
-        water[h] = pos[o] + 0.97 * (pos[h] - pos[o]) / np.linalg.norm(pos[h] - pos[o])
-        ends = [wh._relax(syms, water), wh._relax(syms, cb.hold(syms, p, [(x, h, 1.08), (o, h, 2.0), (c, o, r_mo)], steps=60)[1])]
+        ends = [wh._relax(syms, _whole_water(syms, pos, o, h)), wh._relax(syms, cb.hold(syms, p, [(x, h, 1.08), (o, h, 2.0), (c, o, r_mo)], steps=60)[1])]
         kinds = [None if q is None else side(np.array(q["pos"]), o, h, x, c, r_mo) for q in ends]
         if kinds != ["water", "product"]:
-            out.append({**base, "ok": False, "why": f"ends {kinds}"})
+            yield {**base, "ok": False, "why": f"ends {kinds}"}, ends, None, None
             continue
         n_bands += 1
-        a, b = (cb._atoms(syms, q["pos"]) for q in ends)
-        b.set_positions(_fit_positions(b, a))
-        images = [a] + [a.copy() for _ in range(N_IMAGES)] + [b]
-        for im, en, f in zip((a, b), *batch_eval(plain, syms, [a.get_positions(), b.get_positions()])):
-            im.calc = SinglePointCalculator(im, energy=en, forces=f)
-        start = NEB(images, method="improvedtangent")
-        start.interpolate()
-        idpp_interpolate(start, traj=None, log=None, fmax=0.1, steps=150)
-        neb = make_batched_neb(images, plain, 0.1, 1.0)
+        images, neb = _band(syms, ends[0]["pos"], ends[1]["pos"], N_IMAGES)
         info = optimize_batched_neb(neb, NEB_FMAX, NEB_STEPS)
-        neb.get_forces()
-        band = [cb._atoms(syms, im.get_positions()).get_potential_energy() for im in images]  # with D3
-        base.update(band_kcal=[round((v - band[0]) * rl.EV_TO_KCAL, 1) for v in band], neb=info)
-        top = int(np.argmax(band))
+        yield {**base, "neb": info}, ends, images, neb
+
+
+def _band_energies(images, neb):
+    """Energies (eV) of the images with D3 and the fields of the record that describe the band."""
+    neb.get_forces()
+    band = [cb._atoms(im.get_chemical_symbols(), im.get_positions()).get_potential_energy() for im in images]
+    return band, {"band_kcal": [round((v - band[0]) * rl.EV_TO_KCAL, 1) for v in band]}
+
+
+def _neb_one(name, conf, rec, lig):
+    """Sella from the highest image of each rough band, and from the midpoints beside it if that fails."""
+    import time
+
+    out = []
+    for base, ends, images, neb in _rough_bands(name, conf, rec, lig):
+        if images is None:
+            out.append(base)
+            continue
+        band, fields = _band_energies(images, neb)
+        base.update(fields)
+        syms, o, h, x, top = ends[0]["syms"], base["donor"], base["h"], base["acceptor"], int(np.argmax(band))
         if top in (0, len(band) - 1):
             q = ends[0 if top == 0 else 1]
             out.append({**base, "ok": False, "why": "no maximum inside the band", "end": {k: q[k] for k in ("syms", "pos", "e_ev")}})
@@ -182,7 +298,151 @@ def _neb_one(name, conf, rec):
             ts = cb.saddle(syms, start, o, h, x)
             out.append({**base, "start": where, "start_minus_top_kcal": round(below * rl.EV_TO_KCAL, 1), "s": round(time.time() - t0),
                         "ok": ts is not None, **(ts or {"why": "no saddle"})})
+            if ts is not None:
+                break
     return out
+
+
+def _path_one(name, conf, rec, lig):
+    """The bands of _neb_one down to PATH_FMAX, then Sella from the highest image along the band."""
+    from run_sevenn_decomp_neb_benchmark import optimize_batched_neb
+
+    out = []
+    for base, ends, images, neb in _rough_bands(name, conf, rec, lig):
+        if images is None:
+            continue  # recorded by _neb_one
+        base["neb"] = optimize_batched_neb(neb, PATH_FMAX, PATH_STEPS)
+        band, fields = _band_energies(images, neb)
+        syms, q, top = ends[0]["syms"], [im.get_positions() for im in images], int(np.argmax(band))
+        base.update(fields, start="path", band_top_ev=band[top], syms=syms, band_top_pos=q[top].round(5).tolist())
+        if top in (0, len(band) - 1):
+            out.append({**base, "ok": False, "why": "no maximum inside the band"})
+            continue
+        o, h, x, c = base["donor"], base["h"], base["acceptor"], syms.index(ALL[name][0])
+        base["top_o_h_x_h_m_o"] = distances(q[top], o, h, x, c)
+        ts = cb.saddle(syms, q[top], o, h, x, q[top + 1] - q[top - 1])
+        if ts is None:
+            out.append({**base, "ok": False, "why": "no saddle"})
+            continue
+        out.append({**base, "ok": True, **ts, "on_band": on_band(ts["e_ev"], band[top], distances(ts["pos"], o, h, x, c), base["top_o_h_x_h_m_o"])})
+    return out
+
+
+def _outside(syms, pos, o, h, c):
+    """Relaxed structure with the water molecule outside the ligands, moved away from the metal in steps, or None."""
+    away = (pos[o] - pos[c]) / np.linalg.norm(pos[o] - pos[c])
+    for d in (1.0, 2.0, 3.0, 4.0):
+        q = _whole_water(syms, pos, o, h)
+        q[-3:] += d * away
+        r = wh._relax(syms, q)
+        if r is not None and distances(r["pos"], o, h, o, c)[2] > OUTSIDE:
+            return r
+    return None
+
+
+def _products(syms, p, o, h, x, c, r_mo):
+    """Relaxed products from a held structure, with X pulled off the metal if H goes back to O, or None."""
+    d = np.linalg.norm(p[x] - p[c])
+    for pairs, steps in (([(x, h, 1.08), (o, h, 2.0), (c, o, r_mo)], 60), ([(x, h, 1.0), (o, h, 2.5), (c, o, r_mo), (c, x, d + 1.0)], 150),
+                         ([(x, h, 1.0), (o, h, 3.0), (c, o, r_mo), (c, x, d + 2.0)], 150)):
+        r = wh._relax(syms, cb.hold(syms, p, pairs, steps=steps)[1])
+        if r is not None and side(np.array(r["pos"]), o, h, x, c, r_mo) == "product":
+            return r
+    return None
+
+
+def maxima(band):
+    """Indices of the inner maxima of a band, highest first."""
+    return sorted((i for i in range(1, len(band) - 1) if band[i] > band[i - 1] and band[i] >= band[i + 1]), key=lambda i: -band[i])
+
+
+def top_saddle(band, search):
+    """Highest saddle of a band; search(i) starts at image i. None if a maximum that may lie above the saddles found gives none."""
+    found = []
+    for i in maxima(band):
+        if found and band[i] < max(f["e_ev"] for f in found):
+            break  # the images lie above the saddles, so the rest of the band is lower
+        ts = search(i)
+        if ts is None or not ts["gate"]:
+            return None
+        found.append(ts)
+    return max(found, key=lambda f: f["e_ev"]) if found else None
+
+
+def gate(ends, d_mo, r_mo):
+    """The two relaxed sides (O-H, X-H, M-O) of a saddle with M-O d_mo: O further out on one; further in, or H transferred, on the other."""
+    out, near = sorted(ends, key=lambda d: -d[2])
+    return out[0] < BOUND and out[2] > d_mo and (near[2] < d_mo or (near[1] < BOUND and near[2] < 1.3 * r_mo))
+
+
+def _gate_saddle(syms, pos, tangent, o, h, x, c):
+    """Sella along the band; one imaginary mode of any size (ones below 20 cm-1 are noise of the finite differences) and the relaxed
+    structures on both sides of it."""
+    from ase.data import atomic_masses, atomic_numbers
+    from sella import Sella
+
+    from run_neutral_ligand_loss import frequencies, hessian
+
+    at = cb._atoms(syms, pos)
+    opt = Sella(at, order=1, internal=False, logfile=None)
+    opt.pes.v0 = (tangent / np.linalg.norm(tangent)).ravel() @ opt.pes.get_Ufree()
+    if not opt.run(fmax=0.02, steps=600):
+        return None
+    q, e, hess = at.get_positions(), float(at.get_potential_energy()), hessian(at)
+    freqs = frequencies(hess, syms, q)
+    if freqs[0] > -20.0:
+        return None
+    m = np.repeat([atomic_masses[atomic_numbers[s]] for s in syms], 3)
+    v = (np.linalg.eigh(hess / np.sqrt(np.outer(m, m)))[1][:, 0] / np.sqrt(m)).reshape(-1, 3)
+    v *= 0.25 / np.linalg.norm(v, axis=1).max()
+    ends = [wh._relax(syms, q + s * v) for s in (1, -1)]
+    if None in ends:
+        return None
+    d = distances(q, o, h, x, c)
+    return {"syms": syms, "pos": np.round(q, 4).tolist(), "e_ev": e, "freqs_cm": freqs.round(2).tolist(), "d_donor_h": d[0], "d_acceptor_h": d[1],
+            "ends": [distances(r["pos"], o, h, x, c) for r in ends], "ends_e_ev": [r["e_ev"] for r in ends],
+            "gate": gate([distances(r["pos"], o, h, x, c) for r in ends], d[2], _radius(syms[c]) + _radius("O"))}
+
+
+def _whole_one(name, conf, rec, lig):
+    """Bands from water outside the ligands to the products; the highest saddle of each is its barrier."""
+    import torch
+
+    from run_sevenn_decomp_neb_benchmark import optimize_batched_neb
+
+    out, metal, n_bands = [], ALL[name][0], 0
+    for e, p, syms, o, h, x, pos in _held(name, rec, lig):
+        if n_bands == N_NEB:
+            break
+        torch.cuda.empty_cache()
+        c = syms.index(metal)
+        base = {"name": name, "conf": conf, "ligand": lig, "path": "water", "step": 1, "e_held_ev": e, "donor": o, "h": h, "acceptor": x, "start": "whole"}
+        ends = [_outside(syms, pos, o, h, c), _products(syms, p, o, h, x, c, _radius(metal) + _radius("O"))]
+        if None in ends:
+            out.append({**base, "ok": False, "why": f"no {'water' if ends[0] is None else 'product'} end"})
+            continue
+        n_bands += 1
+        images, neb = _band(syms, ends[0]["pos"], ends[1]["pos"], N_WHOLE)
+        info = [optimize_batched_neb(neb, PATH_FMAX, PATH_STEPS)]
+        neb.climb = True
+        info.append(optimize_batched_neb(neb, 0.05, 200, plateau=(50, 0.1, 0.10)))
+        band, fields = _band_energies(images, neb)
+        q = [im.get_positions() for im in images]
+        base.update(fields, neb=info, band_o_h_x_h_m_o=[distances(k, o, h, x, c) for k in q])
+        best = top_saddle(band, lambda i: _gate_saddle(syms, q[i], q[i + 1] - q[i - 1], o, h, x, c))
+        out.append({**base, "ok": best is not None, **(best or {"why": "no saddle" if maxima(band) else "no maximum inside the band"})})
+    return out
+
+
+def distances(pos, o, h, x, c):
+    """O-H, X-H and M-O (A)."""
+    pos = np.asarray(pos)
+    return [round(float(np.linalg.norm(pos[i] - pos[j])), 3) for i, j in ((o, h), (x, h), (c, o))]
+
+
+def on_band(e, e_top, d, d_top):
+    """The saddle is the highest point of the band: energies (eV) within 1 kcal/mol and the three distances within 0.3 A."""
+    return bool(abs(e - e_top) * rl.EV_TO_KCAL <= 1.0 and np.abs(np.subtract(d, d_top)).max() <= 0.3)
 
 
 def _irc_one(rec):
@@ -195,10 +455,10 @@ def _freq_one(name, rec):
              "freqs_cm": cb._freqs(cb._atoms(rec["syms"], rec["pos"])).round(2).tolist()}]
 
 
-def _pool(mode, fn, jobs):
+def _pool(mode, fn, jobs, workers=wh.WORKERS):
     if not jobs:
         return
-    with ProcessPoolExecutor(wh.WORKERS, initializer=_init_worker) as pool, open(CKPT[mode], "a", encoding="utf-8") as fh:
+    with ProcessPoolExecutor(workers, initializer=_init_worker, initargs=(workers,)) as pool, open(CKPT[mode], "a", encoding="utf-8") as fh:
         futs = {pool.submit(fn, *j): j[0] for j in jobs}
         for k, fut in enumerate(as_completed(futs), start=1):
             fh.writelines(json.dumps(o) + "\n" for o in fut.result())
@@ -217,22 +477,43 @@ def conformers(name):
 
 def run_ts():
     done = {(r["name"], r["conf"]) for r in cb._read(CKPT["ts"])}
-    _pool("ts", _ts_one, [(n, k, r) for n in COMPOUNDS for k, r in enumerate(conformers(n)) if (n, k) not in done])
+    _pool("ts", _ts_one, [(n, k, r) for n in TRIAL for k, r in enumerate(conformers(n)) if (n, k) not in done])
 
 
-def run_neb():
-    done = {(r["name"], r["conf"]) for r in cb._read(CKPT["neb"])}
-    _pool("neb", _neb_one, [(n, k, r) for n in COMPOUNDS for k, r in enumerate(conformers(n)) if (n, k) not in done])
+def run_relax():
+    """Conformers of the test compounds, in the checkpoint of run_water_hydrolysis.py."""
+    done = {(r["key"], r["seed"]) for r in wh._read("relax")}
+    wh._pool("relax", wh._relax_one, [(n, wh.complex_smiles(r["metal"], r["ligands"]), seed) for n, r in TEST.items()
+                                      for seed in (*wh.SEEDS, *wh.SEEDS_PLAIN) if (n, seed) not in done])
+
+
+def dropped():
+    """Compounds of which neb dropped starts, because an end was not water or products."""
+    return list(dict.fromkeys(r["name"] for r in cb._read(CKPT["neb"]) if r.get("why", "").startswith("ends")))
+
+
+def run_bands(mode, metal, workers, test=False):
+    """Mode neb, path or whole; of the test compounds or of the others. Smallest molecules first."""
+    done, found = {(r["name"], r["conf"], kind(r)) for r in cb._read(CKPT[mode])}, {n for n, _ in saddles()}
+    names = {"neb": lambda: [*COMPOUNDS, *TEST], "whole": dropped, "path": lambda: [*COMPOUNDS[len(TRIAL):], *(n for n in TEST if n not in found)]}[mode]()
+    names = sorted((n for n in names if metal in (None, ALL[n][0]) and (n in TEST) == test), key=lambda n: len(conformers(n)[0]["syms"]))
+    _pool(mode, {"neb": _neb_one, "path": _path_one, "whole": _whole_one}[mode],
+          [(n, k, r, lig) for n in names for k, r in enumerate(conformers(n)) for lig in dict.fromkeys(ALL[n][1]) if (n, k, lig) not in done], workers)
 
 
 def same_compound(rec, mono):
-    """The bonds inside the compound are those of its relaxed structure, but for the one from the metal to X."""
+    """The bonds inside the ligands are those of the relaxed structure, and every ligand but the one of X is still on the metal."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
     from dimer_search_v2 import _bonds
 
-    n, metal = len(mono["syms"]), mono["syms"].index(wh.COMPOUNDS[rec["name"]][0])
-    own = {metal, rec["acceptor"]}
-    before, now = ({(i, j) for i, j, _ in _bonds(q["syms"][:n], np.array(q["pos"])[:n]) if {i, j} != own} for q in (mono, rec))
-    return before == now
+    n, c = len(mono["syms"]), mono["syms"].index(ALL[rec["name"]][0])
+    before, now = ({(i, j) for i, j, _ in _bonds(q["syms"][:n], np.array(q["pos"])[:n])} for q in (mono, rec))
+    inside = sorted(p for p in before if c not in p)
+    ligand = connected_components(coo_matrix((np.ones(len(inside)), np.transpose(inside)), shape=(n, n)), directed=False)[1]  # one label per atom
+    held = {ligand[i] for p in now if c in p for i in p} | {ligand[rec["acceptor"]]}
+    return set(inside) == {p for p in now if c not in p} and held == set(ligand)
 
 
 def connects(irc):
@@ -241,43 +522,67 @@ def connects(irc):
     return d[0][0] < BOUND and d[0][1] > FREE and d[1][0] > FREE and d[1][1] < BOUND
 
 
+def valid(rec, irc):
+    """The IRC joins water and products, or it starts at water and the saddle is the highest point of a band that does."""
+    return connects(irc) or bool(rec.get("on_band") and any(oh < BOUND and xh > FREE for oh, xh in irc["ends_donor_h_acceptor_h"]))
+
+
+def searched():
+    return [r for mode in ("ts", "neb", "path", "whole") for r in cb._read(CKPT[mode])]
+
+
 def saddles():
-    """{name: lowest saddle of both searches}, without those of another molecule or whose IRC does not join water and products."""
-    mono = wh.lowest("relax")
-    wrong = {(r["name"], r["e_ev"]) for r in cb._read(CKPT["irc"]) if not connects(r)}
-    recs = [r for r in cb._read(CKPT["ts"]) + cb._read(CKPT["neb"]) if r["ok"] and (r["name"], r["e_ev"]) not in wrong
-            and same_compound(r, mono[r["name"]])]
-    return cb.lowest(recs, lambda r: r["name"])
+    """{(name, ligand): lowest saddle of all searches}, without those of another molecule or that are not valid by their IRC. Where a
+    whole path is known, only whole paths count."""
+    mono, irc = wh.lowest("relax"), {(r["name"], r["e_ev"]): r for r in cb._read(CKPT["irc"])}
+    recs = [r for r in searched() if r["ok"] and same_compound(r, mono[r["name"]])
+            and (r.get("start") == "whole" or (r["name"], r["e_ev"]) not in irc or valid(r, irc[r["name"], r["e_ev"]]))]
+    whole = {(r["name"], kind(r)) for r in recs if r.get("start") == "whole"}
+    return cb.lowest([r for r in recs if r.get("start") == "whole" or (r["name"], kind(r)) not in whole], lambda r: (r["name"], kind(r)))
+
+
+def limits():
+    """{(name, ligand): highest image of the lowest converged band} for the compounds of EXTENSION without a valid saddle: an upper limit
+    of the barrier."""
+    mono, found = wh.lowest("relax"), saddles()
+    recs = [{**{k: r[k] for k in ("name", "ligand", "acceptor", "syms")}, "pos": r["band_top_pos"], "e_ev": r["band_top_ev"], "ok": True}
+            for r in cb._read(CKPT["path"]) if "band_top_pos" in r and r["neb"]["stop"] == "fmax" and (r["name"], kind(r)) not in found]
+    return cb.lowest([r for r in recs if same_compound(r, mono[r["name"]])], lambda r: (r["name"], kind(r)))
 
 
 def run_irc():
     while True:
         done = {(r["name"], r["e_ev"]) for r in cb._read(CKPT["irc"])}
-        todo = [(r,) for n, r in saddles().items() if (n, r["e_ev"]) not in done]
+        todo = [(r,) for r in saddles().values() if r.get("start") != "whole" and (r["name"], r["e_ev"]) not in done]
         if not todo:
             break
         _pool("irc", _irc_one, todo)
     done, low = {r["name"] for r in cb._read(CKPT["min"])}, wh.lowest("relax")
-    _pool("min", _freq_one, [(n, low[n]) for n in (*COMPOUNDS, WATER) if n not in done])
+    _pool("min", _freq_one, [(n, low[n]) for n in (*dict.fromkeys(n for n, _ in (*saddles(), *limits())), WATER) if n not in done])
 
 
 def run_energies():
     from ase import Atoms
 
-    recs = [("min", r) for r in cb._read(CKPT["min"])] + [("ts", r) for r in saddles().values()]
+    recs = [("min", r) for r in cb._read(CKPT["min"])] + [("ts", r) for r in saddles().values()] + [("limit", r) for r in limits().values()]
     out = [{"kind": k, "name": r["name"], "e_ev": r["e_ev"]} for k, r in recs]
     for model in rl.OMOL_MODELS:
         calc = mlip.OmolSinglePoint(model)
         for (_, r), o in zip(recs, out):
-            at = Atoms(r["syms"], positions=r["pos"])
-            at.info.update(charge=0, spin=1)
-            o[model] = float(calc.get_potential_energy(at))
+            e = {}
+            for spin in next((s for m, s in wh.SPINS.items() if m in r["syms"]), (1,)):
+                at = Atoms(r["syms"], positions=r["pos"])
+                at.info.update(charge=0, spin=spin)
+                for c in calc._calcs.values():
+                    c.reset()  # ASE returns the cached energy if only the spin changes
+                e[spin] = float(calc.get_potential_energy(at))
+            o[model], o[f"{model} spin"] = min(e.values()), min(e, key=e.get)
     with open(CKPT["energies"], "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(o) + "\n" for o in out)
 
 
 def run_dft():
-    """PBE-D3(BJ)/def2-TZVP on the reactants, water and the lowest saddles; smallest structures first."""
+    """PBE-D3(BJ)/def2-TZVP on the reactants, water and the lowest saddles; smallest structures first. Closed shells only."""
     import run_concerted_barriers_dft as cd
 
     cd.ECP |= {"In", "Sn", "Bi"}
@@ -285,7 +590,7 @@ def run_dft():
     done = {(r["kind"], r["name"], r["e_ev"]) for r in cb._read(CKPT["dft"])}
     recs = [("min", r) for r in cb._read(CKPT["min"])] + [("ts", r) for r in saddles().values()]
     for kind, r in sorted(recs, key=lambda q: len(q[1]["syms"])):
-        if (kind, r["name"], r["e_ev"]) in done:
+        if (kind, r["name"], r["e_ev"]) in done or set(wh.SPINS) & set(r["syms"]):
             continue
         o = cd.single_points(r["syms"], r["pos"], "def2-tzvp", [PBE])[0]
         with open(CKPT["dft"], "a", encoding="utf-8") as fh:
@@ -304,64 +609,115 @@ def verdict(dg):
             "2": all(dg[CONTROL, T_CONTROL] <= dg[a, T_CONTROL] - MARGIN for a, _, _ in PAIRS)}
 
 
+def right(dg):
+    """{pair of EXTENSION: right in the judged model, for Fe and Ni in the check models too} from Delta G‡ by model and (name, degC)."""
+    return {f"{b} / {a}": all((a, t) in dg[m] and (b, t) in dg[m] and dg[m][b, t] <= dg[m][a, t] - MARGIN
+                              for m in (wh.JUDGED, *(rl.OMOL_MODELS if ALL[a][0] in ("Fe", "Ni") else ()))) for a, b, t in EXTENSION}
+
+
+def limit_test(dg):
+    """Test of LIMIT from Delta G‡ by name: rejected compounds and criteria 4 to 6."""
+    judged = [r for r in TEST.values() if r["judged"]]
+    yes = [r for r in judged if r["outcome"] == "yes"]
+    no = [r for r in judged if r["outcome"] == "no" and not r["beta_diketonate"]]
+    rejected = [r["name"] for r in TEST.values() if dg.get(r["name"], 0.0) > LIMIT]
+    wrong, cp = [r["name"] for r in yes if r["name"] in rejected], [r["name"] for r in yes if any(q.startswith("Cp") for q in r["ligands"])]
+    return {"rejected": rejected, "no_saddle": [n for n in TEST if n not in dg], "wrongly_rejected": wrong, "wrongly_rejected_by_cp_rule": cp,
+            "found": [r["name"] for r in no if r["name"] in rejected], "to_find": [r["name"] for r in no],
+            "criteria_met": {"4": len(wrong) <= max(1, len(yes) // 10), "5": 2 * sum(r["name"] in rejected for r in no) >= len(no), "6": len(wrong) < len(cp)}}
+
+
 def run_aggregate():
-    from run_neutral_ligand_loss import thermal_terms
+    from run_neutral_ligand_loss import quasi_rrho_terms, thermal_terms
 
-    mins, ts = {r["name"]: r for r in cb._read(CKPT["min"])}, cb._read(CKPT["ts"]) + cb._read(CKPT["neb"])
-    energies, irc = cb._read(CKPT["energies"]), {(r["name"], r["e_ev"]): r for r in cb._read(CKPT["irc"])}
-    models = [wh.JUDGED] + (list(rl.OMOL_MODELS) if energies else [])
-    dft = [r for r in cb._read(CKPT["dft"]) if r["converged"]]
-    current = {("min", n, r["e_ev"]) for n, r in mins.items()} | {("ts", n, r["e_ev"]) for n, r in saddles().items()}
-    if current <= {(r["kind"], r["name"], r["e_ev"]) for r in dft}:
-        models.append(PBE)
+    mins, ts = {r["name"]: r for r in cb._read(CKPT["min"])}, searched()
+    irc = {(r["name"], r["e_ev"]): r for r in cb._read(CKPT["irc"])}
+    single = {(r["name"], r["e_ev"]): r for r in cb._read(CKPT["energies"])}  # of the check models, by structure
+    for r in cb._read(CKPT["dft"]):
+        if r["converged"] and (r["name"], r["e_ev"]) in single:
+            single[r["name"], r["e_ev"]][PBE] = r[PBE]
+    models = [wh.JUDGED, *rl.OMOL_MODELS, PBE]
 
-    def energy(model, kind, name):
-        """Lowest energy of the model (eV)."""
-        if model == wh.JUDGED:
-            return mins[name]["e_ev"] if kind == "min" else saddles()[name]["e_ev"]
-        if model == PBE:
-            return next(r[PBE] for r in dft if (r["kind"], r["name"], r["e_ev"]) in current and (r["kind"], r["name"]) == (kind, name))
-        return min(e[model] for e in energies if (e["kind"], e["name"]) == (kind, name))
+    def energies(rec):
+        """{model: energy (eV) of this structure}"""
+        return {wh.JUDGED: rec["e_ev"], **{m: v for m, v in single.get((rec["name"], rec["e_ev"]), {}).items() if m in models}}
 
-    dg, out = {m: {} for m in models}, []
-    for name in COMPOUNDS:
-        found = [r for r in ts if r["name"] == name]
-        rec = {"name": name, "grows": name in {b for _, b, _ in PAIRS} | {CONTROL}, "saddles": sum(r["ok"] for r in found), "searches": len(found)}
+    def delta_e(rec):
+        e = [energies(r) for r in (rec, mins[rec["name"]], mins[WATER])]
+        return {m: (e[0][m] - e[1][m] - e[2][m]) * rl.EV_TO_KCAL for m in models if all(m in q for q in e)}
+
+    def thermal(rec, t, raised=False):
+        """Delta G‡ - Delta E‡ of a saddle; raised: modes below 100 cm-1 raised instead of quasi-RRHO"""
+        h, entropy = cb.saddle_terms(rec, t) if raised else quasi_rrho_terms({"symbols": rec["syms"], "pos": rec["pos"]}, np.array(rec["freqs_cm"]), t, saddle=True)
+        for m in (rec["name"], WATER):
+            h0, s0 = (thermal_terms if raised else quasi_rrho_terms)({"symbols": mins[m]["syms"], "pos": mins[m]["pos"]}, np.array(mins[m]["freqs_cm"]), t)
+            h, entropy = h - h0, entropy - s0
+        return h - t * entropy
+
+    dg, out, finished = {m: {} for m in models}, [], []
+    for (name, lig), s in sorted(saddles().items(), key=lambda q: list(ALL).index(q[0][0])):
+        ends = s["ends"] if "ends" in s else irc.get((name, s["e_ev"]), {}).get("ends_donor_h_acceptor_h")
+        if ends is None or name not in mins:
+            continue  # not finished
+        found = [r for r in ts if r["name"] == name and kind(r) == lig]
+        finished.append(s)
+        x, n, de = np.array(s["pos"]), len(mins[name]["syms"]), delta_e(s)
+        rec = {"name": name, "ligand": lig, "grows": name in {b for _, b, _ in PAIRS + EXTENSION} | {CONTROL} or TEST.get(name, {}).get("outcome") == "yes", "saddles": sum(r["ok"] for r in found),
+               "searches": len(found), "search": s.get("start", "direct"), "imag_cm1": min(s["freqs_cm"]), "acceptor": s["syms"][s["acceptor"]], "d_o_h": s["d_donor_h"],
+               "d_x_h": s["d_acceptor_h"], "d_m_o": round(float(np.linalg.norm(x[n] - x[s["syms"].index(ALL[name][0])])), 3),
+               "irc_ends_o_h_x_h": [d[:2] for d in ends], "delta_e": {m: round(v, 1) for m, v in de.items()}}
         out.append(rec)
-        if name not in saddles():
-            continue
-        s, metal = saddles()[name], wh.COMPOUNDS[name][0]
-        x, n = np.array(s["pos"]), len(mins[name]["syms"])
-        i = irc.get((name, s["e_ev"]), {})
-        rec.update(imag_cm1=min(s["freqs_cm"]), acceptor=s["syms"][s["acceptor"]], d_o_h=s["d_donor_h"], d_x_h=s["d_acceptor_h"],
-                   d_m_o=round(float(np.linalg.norm(x[n] - x[s["syms"].index(metal)])), 3), irc_ends_o_h_x_h=i.get("ends_donor_h_acceptor_h"),
-                   delta_e={m: round((energy(m, "ts", name) - energy(m, "min", name) - energy(m, "min", WATER)) * rl.EV_TO_KCAL, 1) for m in models})
-        for t_c in sorted({t for a, b, t in PAIRS if name in (a, b)} | {T_CONTROL}):
+        for t_c in sorted({t for a, b, t in PAIRS + EXTENSION if name in (a, b)} | ({T_CONTROL} if name in TRIAL else set()) | ({TEST[name]["t_calc_c"]} if name in TEST else set())):
             t = t_c + 273.15
-            h, entropy = cb.saddle_terms(s, t)
-            for m in (name, WATER):
-                h0, s0 = thermal_terms({"symbols": mins[m]["syms"], "pos": mins[m]["pos"]}, np.array(mins[m]["freqs_cm"]), t)
-                h, entropy = h - h0, entropy - s0
-            for m in models:
-                dg[m][name, t_c] = float((energy(m, "ts", name) - energy(m, "min", name) - energy(m, "min", WATER)) * rl.EV_TO_KCAL + h - t * entropy)
-            rec[f"delta_g_{t_c:.0f}C"] = {m: round(dg[m][name, t_c], 1) for m in models}
-            rec[f"half_life_s_{t_c:.0f}C"] = float(f"{half_life_s(dg[wh.JUDGED][name, t_c], t):.1e}")
+            here = {m: float(v + thermal(s, t)) for m, v in de.items()}
+            for m, v in here.items():
+                dg[m][name, t_c] = max(v, dg[m].get((name, t_c), v))  # all kinds of ligands have to leave
+            rec[f"delta_g_{t_c:g}C"] = {m: round(v, 1) for m, v in here.items()}
+            rec[f"delta_g_{t_c:g}C_raised"] = round(float(de[wh.JUDGED] + thermal(s, t, raised=True)), 1)
+            rec[f"half_life_s_{t_c:g}C"] = float(f"{half_life_s(here[wh.JUDGED], t):.1e}")
+    by_saddle = right(dg)  # the rule before the change
+    for (name, lig), s in limits().items():
+        if name not in mins:
+            continue  # not finished
+        rec = {"name": name, "ligand": lig, "grows": name in {b for _, b, _ in EXTENSION}, "upper_limit": True, "delta_e": {m: round(v, 1) for m, v in delta_e(s).items()}}
+        out.append(rec)
+        for t_c in sorted({t for a, b, t in EXTENSION if name in (a, b)}):
+            here = {m: float(v + max(thermal(q, t_c + 273.15) for q in finished)) for m, v in delta_e(s).items()}
+            rec[f"delta_g_{t_c:g}C"] = {m: round(v, 1) for m, v in here.items()}
+            if rec["grows"]:  # an upper limit does not show that a barrier is high
+                for m, v in here.items():
+                    dg[m][name, t_c] = v
     for r in out:
         print(r)
-    met = {}
-    if all("delta_e" in r for r in out):
-        met = {m: verdict(dg[m]) for m in models}
-        for m in models:
-            print(m, met[m], {f"{b} - {a}": round(dg[m][b, t] - dg[m][a, t], 1) for a, b, t in PAIRS},
-                  {f"{CONTROL} - {a}": round(dg[m][CONTROL, T_CONTROL] - dg[m][a, T_CONTROL], 1) for a, _, _ in PAIRS})
+    met = {m: verdict(dg[m]) for m in models if all((n, T_CONTROL) in dg[m] for n in TRIAL)}
+    for m in models:
+        print(m, met.get(m), {f"{b} - {a}": round(dg[m][b, t] - dg[m][a, t], 1) for a, b, t in PAIRS + EXTENSION if (a, t) in dg[m] and (b, t) in dg[m]},
+              {f"{CONTROL} - {a}": round(dg[m][CONTROL, T_CONTROL] - dg[m][a, T_CONTROL], 1) for a, _, _ in PAIRS if (a, T_CONTROL) in dg[m]})
+    pairs_right, kinds = right(dg), {(r["name"], kind(r)) for r in ts}
+    print(sum(by_saddle.values()), by_saddle, sum(pairs_right.values()), pairs_right, sep="\n")
+    if all((n, lig) in kinds for n in COMPOUNDS for lig in ALL[n][1]):
+        met[wh.JUDGED]["3"] = sum(pairs_right.values()) >= MIN_RIGHT
+        print(met[wh.JUDGED])
+    test, judged = {}, wh.JUDGED
+    if all(n in {r["name"] for r in ts} for n in TEST):  # nothing is said before all are calculated
+        test = {m: limit_test({n: dg[m][n, r["t_calc_c"]] for n, r in TEST.items() if (n, r["t_calc_c"]) in dg[m]}) for m in models[:3]}
+        print(*test.items(), sep="\n")
+        met[judged].update(test[judged]["criteria_met"])
     with open(OUT_PATH, "w", encoding="utf-8") as fh:
         json.dump({"metadata": {"description": "Barrier (kcal/mol, 1 bar) of M-L + H2O -> M-OH + H-L from the separated molecules. Criteria: docstring "
                                                "of the script; judged: " + wh.JUDGED, "script": "scripts/benchmark/run_water_barriers.py"},
-                   "criteria_met": met, "records": out}, fh, ensure_ascii=False, indent=1)
+                   "criteria_met": met, "extension_right": pairs_right, "extension_right_saddles_only": by_saddle, "limit_test": test, "records": out}, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mode", choices=["ts", "neb", "irc", "energies", "dft", "aggregate"], required=True)
-    {"ts": run_ts, "neb": run_neb, "irc": run_irc, "energies": run_energies, "dft": run_dft, "aggregate": run_aggregate}[ap.parse_args().mode]()
+    ap.add_argument("--mode", choices=["relax", "ts", "neb", "path", "whole", "irc", "energies", "dft", "aggregate"], required=True)
+    ap.add_argument("--metal", choices=sorted({m for m, _ in ALL.values()}), help="modes neb, path and whole: only the compounds of this metal")
+    ap.add_argument("--workers", type=int, choices=[1, 2], default=wh.WORKERS, help="modes neb, path and whole; 1 for about 100 atoms (GPU memory)")
+    ap.add_argument("--test", action="store_true", help="modes neb, path and whole: the compounds of the test of LIMIT")
+    args = ap.parse_args()
+    if args.mode in ("neb", "path", "whole"):
+        run_bands(args.mode, args.metal, args.workers, args.test)
+    else:
+        {"relax": run_relax, "ts": run_ts, "irc": run_irc, "energies": run_energies, "dft": run_dft, "aggregate": run_aggregate}[args.mode]()

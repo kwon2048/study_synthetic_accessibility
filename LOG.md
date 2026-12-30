@@ -657,6 +657,22 @@
 - Bi(CH2SiMe3)3: the lowest saddles found (Delta E 8.9 to 11.4) belong to another molecule: Si-CH3 broken, Bi-Si formed, with a water side 24.5 kcal/mol below the separated reactants. Excluded by a check on the bonds of the compound, added after the energies were seen and applied to all six. With this saddle (Delta G‡ 20.9 at 150 degC, 23.0 at 217 degC) criterion 1 would pass by 3.1 and criterion 2 would fail (InMe3 26.8).
 - Bi(OCMe2iPr)3: only 3 of 24 starts gave a usable band; its barrier is close to the energy of the products on the saddle side (1.1 against 0.9 kcal/mol).
 
+## 2026-12-30 — idea 18, step 3: barrier of the reaction with water, extension to 12 more compounds PASSED, just (6 of 8 pairs)
+
+- `run_water_barriers.py`, criterion 3 of its docstring (6 of 8 pairs, 3 kcal/mol): 6 right with the rule for Fe below, 5 with the original one. Table in `docs/physics_filter_ideas.md`, item 18. The verdict hangs on Er(NMe2CHCOtBu)3 / Er(tBu2amd)3 with a difference of 3.3. MACE-OMol gives 3.1, ORB 2.2.
+- Changes made after results had been seen, in this order; criterion 3 itself was not changed:
+  - After Fe, before Er, at the request of the user: a working compound without a valid saddle is compared by the highest image of its lowest converged band (upper limit), with the largest thermal term of all saddles. Fe(tBu2amd)2: Delta E -1.1, Delta G‡ <= 17.2 at 125 degC against 35.9 for FeCp2; MACE-OMol and ORB agree.
+  - After the first Er result (no saddle for Er(tBu2amd)3 and Er(NMe2CHCOtBu)3, 5 of 8): mode `whole`, from water outside the ligands to the products. The earlier searches had dropped the lowest starts, because water put beside Er reacts at once. Used for the four Er compounds and Bi(OCMe2iPr)3.
+  - Before the final Er numbers: entropy by the quasi-RRHO of Grimme instead of modes raised to 100 cm-1 (request of the user). No verdict of the 18 compounds changes; the largest change is Ti(OMe)4, 23.3 -> 26.1.
+  - After the first `whole` results: a path was accepted although Sella had failed at a second maximum above the saddle found. It concerned one path of Er(NMe2CHCOtBu)3 (15.8, no H transfer at the saddle). Fixed with a test and recalculated; the path is dropped, the next one gives 17.1. The difference went from 4.6 to 3.3.
+- Er(tBu2amd)3 (no growth): the barrier is the entrance of water between the ligands (M-O 4.0 A), Delta E 1.7, Delta G‡ 20.4 at 200 degC, half-life about 0.1 s at 1 Torr of water. Delta E does not show that it fails; the gas-phase step is fast. The upper limit of 2.0 given for it before had started inside the ligands and was not one.
+- The choice between saddles matters for Er(DPDMG)3 (18.3, difference 2.6): the saddle of lowest Delta E is used. Another one, 0.3 higher in Delta E, is 1.5 lower in Delta G‡ and would make the pair right (4.1; 7 of 8).
+- Er(NMe2CHCOtBu)3: only 3 of 41 starts gave a valid path (29 without a product end), the two others 6.5 and 11 kcal/mol higher in Delta G‡. A lower path may be missing, which would only widen the difference.
+- Ti(CpMe5)(OMe)3 counts by Cp*, the higher barrier (32.2 at 250 degC); by OMe (24.7) only one of the three Ti pairs would be right. PBE-D3 single points give the same order for the three Ti pairs (by 13.2 to 17.9).
+- MACE-OMol and ORB values of the Ni and Fe amidinates mix spin states (lowest at each structure); only their order is used.
+- Search mode `path` (bands to fmax 0.1, Sella along the band) was added after the rough bands had given no valid saddle for the Fe and Ni amidinates: the highest point there is the opening of the chelate while water comes in, not the H transfer.
+- Next: limit Delta G‡ > 30 kcal/mol = "does not react with water", 21 compounds without a calculated barrier (`database/external/water_limit_test.json`), criteria 4 to 6 of the docstring fixed before any was calculated.
+
 ## 2026-12-30 — stage 1 NEB on `batch_eval`; torch-sim batches tested and dropped
 
 - Numbers and decision in README §4.1 (2026-12-30). 8 benchmark reactions, 7net-omni + flash; `torchsim_neb.py` and its test deleted, not committed.

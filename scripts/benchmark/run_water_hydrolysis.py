@@ -42,6 +42,9 @@ import mlip  # noqa: E402
 import run_ligand_redistribution as rl  # noqa: E402
 from run_water_reactivity import DATA, pairs  # noqa: E402
 
+with open(os.path.join(os.path.dirname(DATA), "water_limit_test.json"), encoding="utf-8") as _fh:
+    LIMIT_TEST = json.load(_fh)["records"]  # calculated by run_water_barriers.py only
+
 OUT_PATH = mlip.derived_path("water_hydrolysis.json")
 CKPT = {m: mlip.data_path(f"_water_hydrolysis_{m}_ckpt.jsonl") for m in ("relax", "adducts", "energies")}
 OMOL = ("MACE-OMol", "ORB-v3-omol")
@@ -67,7 +70,7 @@ LIGANDS = {
     "CpMe5": ("C[c:1]1[c:1](C)[c:1](C)[c:1](C)[c-:1]1C", ["CC1=C(C)C(C)C(C)=C1C"]),
     "Cl": ("[Cl:1]", ["Cl"]), "Me": ("[CH3:1]", ["C"]), "Et": ("C[CH2:1]", ["CC"]), "Ph": ("[c:1]1ccccc1", ["c1ccccc1"]),
     "CH2SiMe3": ("C[Si](C)(C)[CH2:1]", ["C[Si](C)(C)C"]), "OMe": ("C[O:1]", ["CO"]), "OiPr": ("CC(C)[O:1]", ["CC(C)O"]),
-    "OCMe2iPr": ("CC(C)C(C)(C)[O:1]", ["CC(C)C(C)(C)O"]), "NMe2": ("C[N:1]C", ["CNC"]), "OH": ("[OH:1]", ["O"]),
+    "OCMe2iPr": ("CC(C)C(C)(C)[O:1]", ["CC(C)C(C)(C)O"]), "NMe2": ("C[N:1]C", ["CNC"]), "OEt": ("CC[O:1]", ["CCO"]), "OH": ("[OH:1]", ["O"]),
 }
 COMPOUNDS = {
     "Er(thd)3": ("Er", ["thd"] * 3), "Er(tBu2amd)3": ("Er", ["tBu2amd"] * 3), "Er(CpMe)3": ("Er", ["CpMe"] * 3),
@@ -133,7 +136,7 @@ def embed(smiles, seed):
     from hapticity import embed_hapto_3d
 
     mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
-    syms, metal = [a.GetSymbol() for a in mol.GetAtoms()], {m for m, _ in COMPOUNDS.values()}
+    syms, metal = [a.GetSymbol() for a in mol.GetAtoms()], {m for m, _ in COMPOUNDS.values()} | {r["metal"] for r in LIMIT_TEST}
     if not metal & set(syms):  # free ligand
         return syms, mol.GetConformer(AllChem.EmbedMolecule(mol, randomSeed=seed)).GetPositions()
     if seed > 100:  # SEEDS_PLAIN, MORE_PLAIN

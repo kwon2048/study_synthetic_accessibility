@@ -1,0 +1,412 @@
+{
+ "metadata": {
+  "description": "Test set of the limit Delta G‡ = 30 kcal/mol (docstring of scripts/benchmark/run_water_barriers.py), fixed before any of these barriers was calculated. Outcomes by the rules of scripts/benchmark/run_water_reactivity.py.",
+  "fields": "as in water_reactivity.json; ligands: names in run_water_hydrolysis.py; t_calc_c: temperature of the calculation (degC); judged: counts for criteria 4 to 6",
+  "collected": "2026-12-30, one reader, web search; not a complete list",
+  "left_out": "Sources disagree: Mn(EtCp)2 (saturation), Sn(acac)2 (grows with water on an ionic liquid only), Cp2Ni. No growth rate read: HfCl4, Cp3Sc, (CpMe)2ZrMe2. Compound of the rate not certain: (CpMe)3La. Not self-limiting: (CpMe)3Gd. Further alkyl homologues of Y(CpMe)3. More than 60 atoms and fails for lack of an oxidant: V(iPr2amd)3. Li(thd): oligomer."
+ },
+ "records": [
+  {
+   "name": "InCl3",
+   "metal": "In",
+   "ligands": [
+    "Cl",
+    "Cl",
+    "Cl"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "0.25-0.40",
+   "t_c": "300-500",
+   "t_calc_c": 400.0,
+   "level": "cited",
+   "read": "text",
+   "source": "database/external/water_reactivity.json",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "In(triazenide)3",
+   "metal": "In",
+   "ligands": [
+    "triazenide",
+    "triazenide",
+    "triazenide"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": null,
+   "t_c": "270-385",
+   "t_calc_c": 327.5,
+   "level": "primary",
+   "read": "excerpt",
+   "source": "database/external/water_reactivity.json",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "Er(thd)3",
+   "metal": "Er",
+   "ligands": [
+    "thd",
+    "thd",
+    "thd"
+   ],
+   "beta_diketonate": true,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 300.0,
+   "level": "primary",
+   "read": "text",
+   "source": "database/external/water_reactivity.json",
+   "note": "temperature of Er(CpMe)3",
+   "judged": true
+  },
+  {
+   "name": "In(thd)3",
+   "metal": "In",
+   "ligands": [
+    "thd",
+    "thd",
+    "thd"
+   ],
+   "beta_diketonate": true,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 217.0,
+   "level": "cited",
+   "read": "text",
+   "source": "database/external/water_reactivity.json",
+   "note": "temperature of InMe3",
+   "judged": true
+  },
+  {
+   "name": "In(hfac)3",
+   "metal": "In",
+   "ligands": [
+    "hfac",
+    "hfac",
+    "hfac"
+   ],
+   "beta_diketonate": true,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 217.0,
+   "level": "cited",
+   "read": "text",
+   "source": "database/external/water_reactivity.json",
+   "note": "temperature of InMe3",
+   "judged": true
+  },
+  {
+   "name": "SbCl3",
+   "metal": "Sb",
+   "ligands": [
+    "Cl",
+    "Cl",
+    "Cl"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 200.0,
+   "level": "primary",
+   "read": "excerpt",
+   "source": "database/external/water_reactivity.json",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "Sb(OEt)3",
+   "metal": "Sb",
+   "ligands": [
+    "OEt",
+    "OEt",
+    "OEt"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": "300-400",
+   "t_calc_c": 350.0,
+   "level": "primary",
+   "read": "excerpt",
+   "source": "database/external/water_reactivity.json",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "Sb(NMe2)3",
+   "metal": "Sb",
+   "ligands": [
+    "NMe2",
+    "NMe2",
+    "NMe2"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 200.0,
+   "level": "primary",
+   "read": "excerpt",
+   "source": "database/external/water_reactivity.json",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "WCl6",
+   "metal": "W",
+   "ligands": [
+    "Cl",
+    "Cl",
+    "Cl",
+    "Cl",
+    "Cl",
+    "Cl"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 200.0,
+   "level": "cited",
+   "read": "text",
+   "source": "database/external/water_reactivity.json",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "InCp",
+   "metal": "In",
+   "ligands": [
+    "Cp"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": "250-275",
+   "t_calc_c": 262.5,
+   "level": "primary",
+   "read": "text",
+   "source": "database/external/water_reactivity.json",
+   "note": "not judged: the authors name the missing oxidation from +1 to +3, which a barrier cannot show",
+   "judged": false
+  },
+  {
+   "name": "MgCp2",
+   "metal": "Mg",
+   "ligands": [
+    "Cp",
+    "Cp"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "1.16",
+   "t_c": "200-300",
+   "t_calc_c": 250.0,
+   "level": "primary",
+   "read": "excerpt",
+   "source": "https://pubs.rsc.org/en/content/articlehtml/2000/jm/b000643m",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "YCp3",
+   "metal": "Y",
+   "ligands": [
+    "Cp",
+    "Cp",
+    "Cp"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "1.6",
+   "t_c": "250-300",
+   "t_calc_c": 275.0,
+   "level": "cited",
+   "read": "text",
+   "source": "https://www.atomiclayerdeposition.com/storage/app/543/Atomic-layer-deposition-of-high-k-dielectrics-from-novel-cyclopentadienyl-type-precursors.pdf PDF p. 53",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "Y(CpMe)3",
+   "metal": "Y",
+   "ligands": [
+    "CpMe",
+    "CpMe",
+    "CpMe"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "1.2-1.3",
+   "t_c": "200-400",
+   "t_calc_c": 300.0,
+   "level": "cited",
+   "read": "text",
+   "source": "https://www.atomiclayerdeposition.com/storage/app/543/Atomic-layer-deposition-of-high-k-dielectrics-from-novel-cyclopentadienyl-type-precursors.pdf PDF p. 53",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "ZrCp2Me2",
+   "metal": "Zr",
+   "ligands": [
+    "Cp",
+    "Cp",
+    "Me",
+    "Me"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "0.43",
+   "t_c": "350",
+   "t_calc_c": 350.0,
+   "level": "primary",
+   "read": "text",
+   "source": "https://www.atomiclayerdeposition.com/storage/app/543/Atomic-layer-deposition-of-high-k-dielectrics-from-novel-cyclopentadienyl-type-precursors.pdf PDF p. 44",
+   "note": "low rate below 300 degC",
+   "judged": true
+  },
+  {
+   "name": "HfCp2Me2",
+   "metal": "Hf",
+   "ligands": [
+    "Cp",
+    "Cp",
+    "Me",
+    "Me"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "0.42",
+   "t_c": "350",
+   "t_calc_c": 350.0,
+   "level": "primary",
+   "read": "text",
+   "source": "https://www.atomiclayerdeposition.com/storage/app/543/Atomic-layer-deposition-of-high-k-dielectrics-from-novel-cyclopentadienyl-type-precursors.pdf PDF p. 49",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "Hf(CpMe)2Me2",
+   "metal": "Hf",
+   "ligands": [
+    "CpMe",
+    "CpMe",
+    "Me",
+    "Me"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "0.36",
+   "t_c": "350",
+   "t_calc_c": 350.0,
+   "level": "primary",
+   "read": "excerpt",
+   "source": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8568530",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "ZnEt2",
+   "metal": "Zn",
+   "ligands": [
+    "Et",
+    "Et"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "1.8",
+   "t_c": "100-170",
+   "t_calc_c": 135.0,
+   "level": "cited",
+   "read": "excerpt",
+   "source": "https://arxiv.org/pdf/1308.2064",
+   "note": "",
+   "judged": true
+  },
+  {
+   "name": "AlMe3",
+   "metal": "Al",
+   "ligands": [
+    "Me",
+    "Me",
+    "Me"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "0.91-1.0",
+   "t_c": "150-300",
+   "t_calc_c": 225.0,
+   "level": "primary",
+   "read": "text",
+   "source": "https://www.engineering.upenn.edu/~nanosop/ALD_Recipes.htm",
+   "note": "calculated as the monomer",
+   "judged": true
+  },
+  {
+   "name": "Zr(NMe2)4",
+   "metal": "Zr",
+   "ligands": [
+    "NMe2",
+    "NMe2",
+    "NMe2",
+    "NMe2"
+   ],
+   "beta_diketonate": false,
+   "outcome": "yes",
+   "gpc_A": "0.8-1.81",
+   "t_c": "50-225",
+   "t_calc_c": 137.5,
+   "level": "primary",
+   "read": "text",
+   "source": "https://www.osti.gov/biblio/1763732",
+   "note": "abstract",
+   "judged": true
+  },
+  {
+   "name": "Ti(CpMe)(OiPr)3",
+   "metal": "Ti",
+   "ligands": [
+    "CpMe",
+    "OiPr",
+    "OiPr",
+    "OiPr"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": null,
+   "t_calc_c": 250.0,
+   "level": "primary",
+   "read": "text",
+   "source": "https://discovery.ucl.ac.uk/10114901/1/SEPotts_ALD2010.pdf slide 6",
+   "note": "temperature of Ti(OMe)4; decomposes above 300 degC",
+   "judged": true
+  },
+  {
+   "name": "Sn(EtCp)2",
+   "metal": "Sn",
+   "ligands": [
+    "CpEt",
+    "CpEt"
+   ],
+   "beta_diketonate": false,
+   "outcome": "no",
+   "gpc_A": null,
+   "t_c": "200",
+   "t_calc_c": 200.0,
+   "level": "cited",
+   "read": "text",
+   "source": "https://www.avsconferences.org/ALD2025/Sessions/ProgramBookDownload/83217 abstract AF-MoP-47",
+   "note": "temperature of the process with H2O and H2 plasma",
+   "judged": true
+  }
+ ]
+}
