@@ -7,7 +7,7 @@
 [![VASP Automation](https://img.shields.io/badge/VASP_Automation-4_Layer_Stack-purple.svg)](#13-vasp-centered-4-layer-dft-automation-architecture)
 [![Status](https://img.shields.io/badge/Verification-Validated-success.svg)](./report.md)
 
-This repository provides an end-to-end scientific evaluation, automated DOI/metadata verification, full-text literature archive (`downloaded_papers/`), open-source code reference (17 SA models + 10 VASP automation frameworks), and a **Multi-Fidelity Semiconductor Precursor (ALD/CVD/EUV) + VASP DFT Automation Architecture** presented via a standalone interactive HTML application ([`index.html`](./index.html)).
+This repository provides an end-to-end scientific evaluation, automated DOI/metadata verification, full-text literature archive (`downloaded_papers/`), open-source code reference (17 SA models + 10 VASP automation frameworks), and a **Multi-Fidelity Semiconductor Precursor (ALD/CVD/EUV) + VASP DFT Automation Architecture** presented via a standalone interactive HTML application ([`index.html`](https://donghlee57.github.io/study_synthetic_accessibility/)).
 
 ---
 
@@ -17,46 +17,46 @@ This repository provides an end-to-end scientific evaluation, automated DOI/meta
 
 - **1st Gen — Statistical Fragment Heuristics & Bayesian Classifiers (`SAScore`, `SYBA`)**:
 
-  $$
+  ```math
   \text{SAScore}(m) = 10 - 9 \left( \frac{\frac{1}{|F|}\sum_{f \in F} \log_{10} P(f) - \text{ComplexityPenalty}(m) - S_{\min}}{S_{\max} - S_{\min}} \right)
-  $$
+  ```
 
 - **2nd Gen — Reaction Corpus & CASP Surrogate Distillation (`SCScore`, `RAscore`, `RetroGNN`)**:
 
-  $$
+  ```math
   \mathcal{L}_{\text{SCScore}} = -\sum_{(R, P)} \left[ y \ln \sigma(S(P) - S(R)) + (1-y)\ln(1 - \sigma(S(P) - S(R))) \right]
-  $$
+  ```
 
 - **3rd Gen — Graph Attention & Building-Block/Reaction Decoupling (`GASA`, `DeepSA`, `DFRscore`, `BR-SAScore`)**:
 
-  $$
-  \text{BR-SAScore}(m) = 10 - 9 \cdot \operatorname{clip}_{[0, 1]}\left( \frac{\frac{1}{|F_R|}\sum_{f \in F_R} s_R(f) - \text{Penalty}_{\text{struct}}(m) + \text{Sym}(m) - S_{\min}}{S_{\max} - S_{\min}} \right)
-  $$
+  ```math
+  \text{BR-SAScore}(m) = 10 - 9 \cdot \mathrm{clip}_{[0, 1]}\left( \frac{\frac{1}{|F_R|}\sum_{f \in F_R} s_R(f) - \text{Penalty}_{\text{struct}}(m) + \text{Sym}(m) - S_{\min}}{S_{\max} - S_{\min}} \right)
+  ```
 
   where fragments in commercial building blocks ($BFrag$) are assigned $s_B(f) = 0.0$ (zero penalty), and only reaction-formed fragments ($RFrag$) carry negative log-frequency scores $s_R(f) < 0$.
 
 - **4th Gen — By-Design Synthesizable Generation & Projection (`ChemProjector`, `SynFormer`, `SynFlowNet`, `RxnFlow`, `ReaSyn`)**:
 
-  $$
-  \hat{m}_{\text{synth}} = \operatorname*{arg\,min}_{m \in \mathcal{M}_{\text{synth}}} \mathcal{D}_{\text{struct}}(m, m_{\text{target}})
-  $$
+  ```math
+  \hat{m}_{\text{synth}} = \arg\min_{m \in \mathcal{M}_{\text{synth}}} \mathcal{D}_{\text{struct}}(m, m_{\text{target}})
+  ```
 
 ### 1.2 Extension to Semiconductor Precursors (ALD / CVD) & DFT Synergy
 
 Standard organic SA metrics fail on transition-metal complexes due to RDKit valence/hapticity limitations ($\eta^5\text{-Cp}$, amidinates, dative bonds $L \to M$) and catalog domain shift. We establish a **2-Track SA Extension + 5-Stage DFT Multi-Fidelity Funnel**:
 
 - **Track A (`Si-BR-SAScore` for Covalent Si/Ge/B/Sn Precursors)**: Replaces `emolecules` and `uspto` in `BR-SAScore` with commercial halosilane/disilane catalogs (Gelest) and aminolysis/hydrosilylation reaction templates.
-- **Track B (`TMC-SA` for Transition-Metal/Lanthanide Precursors)**: Decomposes $M(L_1)_{n_1}(L_2)_{n_2}$ into neutral pro-ligands $\{HL_i\}$ and metal salt $M\text{X}_m$:
+- **Track B (`TMC-SA` for Transition-Metal/Lanthanide Precursors)**: Decomposes $`M(L_1)_{n_1}(L_2)_{n_2}`$ into neutral pro-ligands $`\{HL_i\}`$ and metal salt $M\text{X}_m$:
 
-  $$
+  ```math
   \text{SA}_{\text{TMC}}\big(M(L_1)_{n_1}(L_2)_{n_2}\big) = \max_{i} \text{BR-SAScore}(HL_i) + \lambda_{\text{het}} \cdot \mathbf{1}(N_{\text{types}} > 2) + \lambda_{\text{meta}} \cdot \mathcal{P}_{\text{rxn}}(M\text{X}_m, \{HL_i\})
-  $$
+  ```
 
 - **Multi-Fidelity DFT Reward Coupling**:
 
-  $$
+  ```math
   R_{\text{Precursor}}(ML_n) = \sigma\big(\tau_{\text{SA}} - \text{BR-SAScore}(HL)\big) \cdot \sigma\big(-\Delta G_{\text{syn}}^{\text{DFT}}\big) \cdot \mathbf{1}\big(58\% \le \%V_{\text{bur}} \le 82\%\big) \cdot \sigma\left(\frac{\text{BDE}_{\min} - \Delta H_{\text{vap}}}{RT}\right)
-  $$
+  ```
 
 ### 1.3 VASP-Centered 4-Layer DFT Automation Architecture
 
@@ -67,23 +67,23 @@ Because VASP uses periodic plane waves (`PAW`), automating both gas-phase organo
 3. **Layer 3 (VASP Workflow & Error Recovery)**: `atomate2` + `jobflow` (`materialsproject/atomate2`), `Quacc` (`Quantum-Accelerators/quacc`), or `AiiDA-VASP` (`aiida-vasp/aiida-vasp`) wrapping **`Custodian`** (`VaspErrorHandler`) to automatically cure `ZBRENT`, `BRMIX`, `EDDDAV`, and `TETIRR` failures.
 4. **Layer 4 (Transition States & Thermochemistry)**: `Sella` (`zadorlab/sella`) + `VTST Tools` (`CI-NEB` / Dimer) for $\Delta G^\ddagger_{\text{decomp}}$ and $\Delta G^\ddagger_{\text{ALD}}$, coupled with `ASE` `IdealGasThermo` / `HarmonicThermo`:
 
-   $$
+   ```math
    G_{\text{gas}}^{\text{VASP}}(T, P) = E_{\text{VASP}}^{\text{box}} + E_{\text{ZPE}} + \Delta H_{\text{trans+rot+vib}}(T) - T\Big(S_{\text{trans}}(T, P) + S_{\text{rot}}(T) + S_{\text{vib}}^{\text{QRRHO}}(T) + S_{\text{elec}}\Big)
-   $$
+   ```
 
 ### 1.4 AI-Driven Precursor Inverse Design & Substrate-Selective Computational Funnel
 
-To inversely design semiconductor precursors satisfying target multi-objective properties $\mathbf{y}^* = [P_{\text{vap}}^*, \Delta G^\ddagger_{\text{decomp}}^*, \%V_{\text{bur}}^*, \Delta G_{\text{ALD}}^*, \Delta\Delta G_{\text{ads}}^*, S_{\text{ASD}}^*]$, we couple **Inorganic GFlowNet / Conditional 3D Diffusion** with a multi-fidelity computational funnel:
+To inversely design semiconductor precursors satisfying target multi-objective properties $`\mathbf{y}^* = [P_{\text{vap}}^*, \Delta G^{\ddagger *}_{\text{decomp}}, \%V_{\text{bur}}^*, \Delta G_{\text{ALD}}^*, \Delta\Delta G_{\text{ads}}^*, S_{\text{ASD}}^*]`$, we couple **Inorganic GFlowNet / Conditional 3D Diffusion** with a multi-fidelity computational funnel:
 
 $$\mathcal{L}_{\text{TB}}(\theta) = \left( \ln \frac{Z_\theta \prod_{t=0}^{K-1} P_F(s_{t+1} \mid s_t; \theta)}{R(\mathbf{x}) \prod_{t=0}^{K-1} P_B(s_t \mid s_{t+1}; \theta)} \right)^2$$
 
 #### Substrate-Dependent Adsorption Mechanics & Surface Descriptors
 1. **Oxides ($\text{SiO}_2, \text{Al}_2\text{O}_3, \text{HfO}_2$)**:
    - Surface functional termination: Silanol/aluminol Brønsted hydroxyls ($-\text{OH}^*$, $\theta_{\text{OH}} \approx 2.0 \sim 5.0\text{ nm}^{-2}$) and bridging oxygens ($M\text{-O-}M$).
-   - Reaction mechanism: Protonolysis / Ligand Exchange ($M L_n(g) + \text{Slab-OH}^* \rightarrow \text{Slab-O-}M L_{n-1}^* + H L(g)$). Driven by ligand basicity ($\text{p}K_a(HL)$) and metal-oxygen bond formation ($\Delta G_{\text{prot}} \le -15\text{ kcal/mol}$).
+   - Reaction mechanism: Protonolysis / Ligand Exchange ($`M L_n(g) + \text{Slab-OH}^* \rightarrow \text{Slab-O-}M L_{n-1}^* + H L(g)`$). Driven by ligand basicity ($`\text{p}K_a(HL)`$) and metal-oxygen bond formation ($\Delta G_{\text{prot}} \le -15\text{ kcal/mol}$).
 2. **Nitrides ($\text{TiN}, \text{TaN}, \text{SiN}_x, \text{WN}$)**:
-   - Surface functional termination: Amino/imino groups ($-\text{NH}_2^*, =\text{NH}^*$), nitrogen lone pairs ($:\text{N}_{\text{surf}}$), dangling metal bonds (Lewis acid).
-   - Reaction mechanism: Lewis acid-base adduct coordination followed by transamination ($M L_n(g) + \text{Slab-N:}^* \rightarrow \text{Slab-N:}\rightarrow M L_n^* \rightarrow \text{Slab-NH-}M L_{n-1}^* + H L(g)$). Governed by precursor Lewis acidity (FIA/HIA) and amine exchange barrier ($\Delta G^\ddagger_{\text{transam}}$).
+   - Surface functional termination: Amino/imino groups ($`-\text{NH}_2^*, =\text{NH}^*`$), nitrogen lone pairs ($`:\text{N}_{\text{surf}}`$), dangling metal bonds (Lewis acid).
+   - Reaction mechanism: Lewis acid-base adduct coordination followed by transamination ($`M L_n(g) + \text{Slab-N:}^* \rightarrow \text{Slab-N:}\rightarrow M L_n^* \rightarrow \text{Slab-NH-}M L_{n-1}^* + H L(g)`$). Governed by precursor Lewis acidity (FIA/HIA) and amine exchange barrier ($\Delta G^\ddagger_{\text{transam}}$).
 3. **Metals ($\text{Cu}, \text{W}, \text{Ru}, \text{Mo}, \text{Co}$)**:
    - Surface functional termination: Clean metallic valence electron sea, step/kink edge sites, free of active protons.
    - Reaction mechanism: Physisorption $\rightarrow$ charge-transfer chemisorption, catalytic ligand cracking, and redox transmetalation. Governed by Fermi-level Bader charge transfer ($\Delta q_{\text{Bader}} \le 0.15 e$) and substrate $d$-band center ($\varepsilon_d$).
@@ -103,7 +103,7 @@ $$\mathcal{L}_{\text{TB}}(\theta) = \left( \ln \frac{Z_\theta \prod_{t=0}^{K-1} 
 1. **Empirical Literature Audit (25 Papers)**: Verify all DOIs, titles, and author lists across 14 core SA papers, 5 CASP/benchmark works, and 6 semiconductor/materials precursor studies.
 2. **Local Corpus Acquisition (21 Full Texts)**: Archive 19 open-access/contributed PDFs and 2 PMC full-text XMLs in `downloaded_papers/` (84% complete archive rate).
 3. **Open-Source Code & Package Audit (27 Repositories)**: Verify GitHub URLs, PyPI distributions (`BRSAScore==0.1.1`), licenses, and executable Python API snippets across 17 SA models and 10 VASP automation frameworks.
-4. **Semiconductor Precursor & VASP DFT Architecture**: Formulate actionable computational workflows coupling 2D SA metrics with GFN2-xTB, SevenNet/MACE pre-relaxation, molecular VASP DFT ($\Delta G_{\text{syn}}, \Delta G_{\text{dimer}}, \text{BDE}_{\min}$), and slab VASP DFT/Sella TS calculations ($\Delta G_{\text{ALD}}, \Delta G^\ddagger_{\text{ALD}}$).
+4. **Semiconductor Precursor & VASP DFT Architecture**: Formulate actionable computational workflows coupling 2D SA metrics with GFN2-xTB, SevenNet/MACE pre-relaxation, molecular VASP DFT ($`\Delta G_{\text{syn}}, \Delta G_{\text{dimer}}, \text{BDE}_{\min}`$), and slab VASP DFT/Sella TS calculations ($`\Delta G_{\text{ALD}}, \Delta G^\ddagger_{\text{ALD}}`$).
 
 ---
 
@@ -394,8 +394,8 @@ python scripts/data/verify_failed_precursor_evidence.py
 ### 5.1 Physical Units & Target Precursor Thresholds
 | Physical Quantity | Symbol | Unit | Target Precursor Threshold |
 | :--- | :--- | :--- | :--- |
-| **Pro-Ligand Synthetic Accessibility** | $\text{BR-SAScore}(HL)$ | dimensionless ($1\text{--}10$) | $< 3.5$ |
-| **Percent Buried Volume** | $\%V_{\text{bur}}$ | $\%$ (at $R_s = 3.5\text{ Å}$) | $58\% \sim 82\%$ (monomeric window) |
+| **Pro-Ligand Synthetic Accessibility** | $\text{BR-SAScore}(HL)$ | dimensionless ($`1\text{–}10`$) | $< 3.5$ |
+| **Percent Buried Volume** | $`\%V_{\text{bur}}`$ | $`\%`$ (at $R_s = 3.5\text{ Å}$) | $`58\% \sim 82\%`$ (monomeric window) |
 | **Complexation Reaction Free Energy** | $\Delta G_{\text{syn}}$ | $\text{kcal/mol}$ | $< 0.0\text{ kcal/mol}$ (exergonic) |
 | **Dimerization Free Energy** | $\Delta G_{\text{dimer}}$ | $\text{kcal/mol}$ | $> +5.0\text{ kcal/mol}$ (prevents oligomerization) |
 | **Minimum Bond Dissociation Energy** | $\text{BDE}_{\min}$ | $\text{kcal/mol}$ | $> 35.0\text{ kcal/mol}$ (survives distillation) |
