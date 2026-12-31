@@ -12,11 +12,13 @@ Usage:
 
 import copy
 import csv
+import functools
 import importlib.util
 import json
 import math
 import os
 import pickle
+import re
 import sys
 import unittest
 
@@ -39,6 +41,27 @@ from scscore.standalone_model_numpy import SCScorer
 from syba.syba import SybaClassifier
 from BRSAScore import SAScorer as BRSAScorer
 from reasyn.chem.featurize import _smiles_vocab, _smiles_token_pattern, _smiles_token_to_id
+
+
+# 10-20 s each. Cached, because the test of the report section (test_20-22) and
+# test_report_sections_use_active_mlip_neb_numbers both need them.
+@functools.lru_cache(maxsize=None)
+def _ligand_coord_stats():
+    from ligand_coord_html_section import analyze_precursor_coordination_and_ligands
+    return analyze_precursor_coordination_and_ligands(mlip.derived_path("benchmark_unified_latest_160.json"))
+
+
+@functools.lru_cache(maxsize=None)
+def _inverse_design_stats():
+    from inverse_design_model import compute_inverse_design_analysis
+    return compute_inverse_design_analysis(mlip.derived_path("benchmark_unified_latest_160.json"))
+
+
+@functools.lru_cache(maxsize=None)
+def _mechanistic_stats():
+    from mechanistic_ml_model import evaluate_mechanistic_ml_models
+    return evaluate_mechanistic_ml_models(mlip.derived_path("benchmark_unified_latest_160.json"),
+                                          mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG))
 
 
 class TestBenchmarkReproducibility(unittest.TestCase):
@@ -789,13 +812,12 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         if bench_dir not in sys.path:
             sys.path.insert(0, bench_dir)
         from ligand_coord_html_section import (
-            analyze_precursor_coordination_and_ligands,
             build_ligand_coord_storyline_html,
             build_ligand_coord_technical_html,
         )
 
         unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
-        stats = analyze_precursor_coordination_and_ligands(unified_path)
+        stats = _ligand_coord_stats()
         self.assertEqual(stats["n_precursors"], 102)
         self.assertEqual(stats["n_unique_metals"], 16)
         self.assertEqual(stats["n_unique_ligands"], 51)
@@ -833,11 +855,10 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         from inverse_design_model import (
             build_inverse_design_storyline_html,
             build_inverse_design_technical_html,
-            compute_inverse_design_analysis,
         )
 
         unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
-        inv = compute_inverse_design_analysis(unified_path)
+        inv = _inverse_design_stats()
         self.assertEqual(inv["n_metals"], 16)
         self.assertGreater(inv["n_candidates"], 30000)
         self.assertGreater(inv["n_hard_pass"], 3000)
@@ -874,12 +895,11 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         from mechanistic_ml_model import (
             build_mechanistic_storyline_html,
             build_mechanistic_technical_html,
-            evaluate_mechanistic_ml_models,
         )
 
         unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         neb_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
-        stats = evaluate_mechanistic_ml_models(unified_path, neb_path)
+        stats = _mechanistic_stats()
 
         self.assertEqual(stats["n_precs"], 102)
         self.assertEqual(stats["n_homo"], 54)
@@ -1045,6 +1065,45 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertIn("BB_11", mocl5_hits[0].get("secondary_ids", []))
         self.assertIn("EXP_02", mocl5_hits[0].get("secondary_ids", []))
         self.assertTrue(mocl5_hits[0]["has_2d"])
+
+    def test_report_sections_use_active_mlip_neb_numbers(self):
+        # CpZr anchors quoted outside the NEB section come from the active-MLIP data, not SevenNet-0 constants
+        # (7net-0: Ea 34.67, BDE_min 69.96, Channel B dE_sep 56.57 / +21.90, TEOS 52.40).
+        from history_and_expansion_html_section import build_analysis_history_technical_html
+        from inverse_design_model import build_inverse_design_technical_html
+        from ligand_coord_html_section import build_ligand_coord_technical_html
+        from mechanistic_ml_model import build_mechanistic_technical_html
+        from neb_html_section import build_neb_technical_html, compute_neb_kinetics_context
+
+        neb_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
+        with open(neb_path, "r", encoding="utf-8") as fh:
+            by_id = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}
+        cpzr = by_id["CpZr_NMe2_betaH_elim"]["energies_kcal_mol"]
+        chan_b = cpzr["sevenn_delta_e_sep_channel_b_kcal_mol"]
+        self.assertGreater(chan_b, cpzr["sevenn_ea_path_kcal_mol"])  # the report says Cp loss is the costlier channel
+        ctx = compute_neb_kinetics_context(neb_path, unified_path)
+        ea, bde = ctx["by_id"]["CpZr_NMe2_betaH_elim"]["ea_7n"], ctx["by_id"]["CpZr_NMe2_betaH_elim"]["bde_min"]
+
+        pages = {
+            "neb": build_neb_technical_html(neb_path, unified_path),
+            "mechanistic": build_mechanistic_technical_html(unified_path, neb_path, mech_stats=_mechanistic_stats()),
+            "inverse": build_inverse_design_technical_html(unified_path, inv_stats=_inverse_design_stats()),
+            "ligand": build_ligand_coord_technical_html(unified_path, stats=_ligand_coord_stats()),
+            "history": build_analysis_history_technical_html(
+                unified_path, neb_path, mlip.derived_path("patent_lit_expansion_candidates.json")),
+        }
+        current = {f"{v:.2f}" for v in (ea, bde, chan_b)}  # with PRECURSOR_MLIP=7net-0, BDE_min 69.96 is current data
+        for name, page in pages.items():
+            for old in ("56.57", "34.67", "69.96", "21.90", "52.40"):  # whole numbers, not SVG coordinates like 134.67
+                if old in current:
+                    continue
+                self.assertIsNone(re.search(rf"(?<![\d.]){re.escape(old)}(?!\d)", page), (name, old))
+        self.assertIn(f"{chan_b:.2f}", pages["neb"])
+        self.assertIn(f"{chan_b:.2f}", pages["mechanistic"])
+        for name in ("mechanistic", "inverse", "ligand", "history"):
+            self.assertIn(f"{ea:.2f}", pages[name], name)
+            self.assertIn(f"{bde:.2f}", pages[name], name)
 
     def test_24_br_sascore_theory_tab(self):
         """Verify Background Theory tab builder (Section 1 2009 SAScore issues + Section 2 BR-SAScore) and HTML wiring."""

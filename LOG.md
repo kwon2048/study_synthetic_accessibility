@@ -686,3 +686,10 @@
 - Bug fixed, with a test: in `whole` bands of Cp ligands H jumps from O to C between two images, so the way in of water was counted as the barrier. Four values changed: Ti(CpMe)(OiPr)3 28.7 -> 31.4, Hf(CpMe)2Me2 35.3 -> 36.3, Hf(CpMe)2(OH)2 30.0 -> 33.5, Hf(CpMe)(OH)3 28.2 -> 31.8. The 18 earlier compounds do not change.
 - HfCp(OH)3: no saddle by neb, path or whole; found in 22 s from the saddle of ZrCp(OH)3 with the metal exchanged (`--mode swap`), 32.3 at 350 degC. The normal search can miss a saddle.
 - Half-life at the process temperature (1 Torr of water, hardest step, Cp step with OH): ZrCp2Me2 70 s, HfCp2Me2 40 s, Hf(CpMe)2Me2 37 s, Ti(CpMe5)(OMe)3 3500 s, Ti(CpMe)(OiPr)3 5700 s, ZnEt2 6e5 s. A line at 1000 s, drawn after these results, rejects 1 of 21 working and 8 of 14 failed compounds. To be tested on new compounds.
+
+## 2026-12-31 — slow tests: repeated work removed, no check dropped
+
+- `test_report_sections_use_active_mlip_neb_numbers` 51 s -> 0.2 s: it moved from `test_sevenn_decomp_neb_benchmark.py` to `test_benchmark_reproducibility.py` and shares three cached computations with test_20 to test_22. When the suite is run in parts, keep these four in one part; else they are computed again. It stays a test of its own, because test_20 already fails and would hide a new failure.
+- `test_12` 65 s -> 29 s: `cross_val_predict` in `run_model_tuning_comparison.py` uses 4 processes instead of 1. The results equal the stored ones exactly.
+- Both still fail on wrong data (an old number in each of the five pages, a missing Ea in the four pages that must quote it; another random seed).
+- `pytest tests` in four parts on the CPU, 382 tests: 360 passed, 3 failed (test_05, test_09, test_20, known), 19 skipped (GPU, in use by another job).

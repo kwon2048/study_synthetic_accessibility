@@ -226,11 +226,11 @@ def _evaluate_ml_regime(X, y, clf_factory):
     p_in = (pr_in >= 0.5).astype(int)
 
     cv5 = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    pr_5 = cross_val_predict(clf_factory(), X, y, cv=cv5, method="predict_proba", n_jobs=1)[:, 1]
+    pr_5 = cross_val_predict(clf_factory(), X, y, cv=cv5, method="predict_proba", n_jobs=4)[:, 1]
     p_5 = (pr_5 >= 0.5).astype(int)
 
     loo = LeaveOneOut()
-    pr_loo = cross_val_predict(clf_factory(), X, y, cv=loo, method="predict_proba", n_jobs=1)[:, 1]
+    pr_loo = cross_val_predict(clf_factory(), X, y, cv=loo, method="predict_proba", n_jobs=4)[:, 1]
     p_loo = (pr_loo >= 0.5).astype(int)
 
     def _metrics(pred, prob):

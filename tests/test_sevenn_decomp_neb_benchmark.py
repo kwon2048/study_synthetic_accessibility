@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 import unittest
 
@@ -155,44 +154,6 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertEqual(merged["summary"], data["summary"])
         self.assertEqual([r["spec"]["reaction_id"] for r in merged["reactions"]],
                          [r["spec"]["reaction_id"] for r in data["reactions"]])
-
-    def test_report_sections_use_active_mlip_neb_numbers(self) -> None:
-        # CpZr anchors quoted outside the NEB section come from the active-MLIP data, not SevenNet-0 constants
-        # (7net-0: Ea 34.67, BDE_min 69.96, Channel B dE_sep 56.57 / +21.90, TEOS 52.40).
-        from history_and_expansion_html_section import build_analysis_history_technical_html
-        from inverse_design_model import build_inverse_design_technical_html, compute_inverse_design_analysis
-        from ligand_coord_html_section import build_ligand_coord_technical_html
-        from mechanistic_ml_model import build_mechanistic_technical_html
-
-        neb_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
-        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
-        with open(neb_path, "r", encoding="utf-8") as fh:
-            by_id = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}
-        cpzr = by_id["CpZr_NMe2_betaH_elim"]["energies_kcal_mol"]
-        chan_b = cpzr["sevenn_delta_e_sep_channel_b_kcal_mol"]
-        self.assertGreater(chan_b, cpzr["sevenn_ea_path_kcal_mol"])  # the report says Cp loss is the costlier channel
-        ctx = compute_neb_kinetics_context(neb_path, unified_path)
-        ea, bde = ctx["by_id"]["CpZr_NMe2_betaH_elim"]["ea_7n"], ctx["by_id"]["CpZr_NMe2_betaH_elim"]["bde_min"]
-
-        pages = {
-            "neb": build_neb_technical_html(neb_path, unified_path),
-            "mechanistic": build_mechanistic_technical_html(unified_path, neb_path),
-            "inverse": build_inverse_design_technical_html(unified_path, inv_stats=compute_inverse_design_analysis(unified_path)),
-            "ligand": build_ligand_coord_technical_html(unified_path),
-            "history": build_analysis_history_technical_html(
-                unified_path, neb_path, mlip.derived_path("patent_lit_expansion_candidates.json")),
-        }
-        current = {f"{v:.2f}" for v in (ea, bde, chan_b)}  # with PRECURSOR_MLIP=7net-0, BDE_min 69.96 is current data
-        for name, page in pages.items():
-            for old in ("56.57", "34.67", "69.96", "21.90", "52.40"):  # whole numbers, not SVG coordinates like 134.67
-                if old in current:
-                    continue
-                self.assertIsNone(re.search(rf"(?<![\d.]){re.escape(old)}(?!\d)", page), (name, old))
-        self.assertIn(f"{chan_b:.2f}", pages["neb"])
-        self.assertIn(f"{chan_b:.2f}", pages["mechanistic"])
-        for name in ("mechanistic", "inverse", "ligand", "history"):
-            self.assertIn(f"{ea:.2f}", pages[name], name)
-            self.assertIn(f"{bde:.2f}", pages[name], name)
 
     def test_neb_html_section_kinetics_and_render(self) -> None:
         neb_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
