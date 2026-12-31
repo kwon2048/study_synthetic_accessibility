@@ -1,4 +1,5 @@
 """Start structures and criteria of the barriers with water (scripts/benchmark/run_water_barriers.py)."""
+import json
 import os
 import sys
 import unittest
@@ -42,11 +43,34 @@ class TestWaterBarriers(unittest.TestCase):
             moved[group] += 1.5 * (pos[atom] - pos[c]) / np.linalg.norm(pos[atom] - pos[c])
             self.assertEqual(wb.same_compound({"name": "InMe3", "acceptor": x, "syms": syms, "pos": moved.tolist()}, mono), ok)
 
+    def test_cp_step_with_oh_beside_it(self):
+        dg = {(n, ligs[0], t): 30.0 for n, (_, ligs, i) in wb.AFTER_OH.items() for t in (wb.temperature(i), wb.T_AFTER)}
+        self.assertEqual(wb.after_oh(dg), {})  # the intact ones are missing
+        dg.update({(i, ligs[0], wb.temperature(i)): 32.0 for _, ligs, i in wb.AFTER_OH.values()})
+        dg.update({(n, wb.ALL[n][1][0], wb.T_AFTER): 40.0 for n in ("Ti(CpMe)(OH)3", "Ti(CpMe5)(OH)3")})
+        self.assertEqual(wb.after_oh(dg)["criteria_met"], {"7": True, "8": True})
+        dg["HfCp(OH)3", "Cp", 350.0] = 38.0  # the last Cp counts for 8, not for 7
+        self.assertEqual(wb.after_oh(dg)["criteria_met"], {"7": True, "8": False})
+        dg["ZrCp2Me2", "Cp", 350.0] = 39.1
+        self.assertFalse(wb.after_oh(dg)["criteria_met"]["7"])
+
+    def test_the_only_ligand_may_leave_the_metal(self):
+        ring = [[r * np.cos(k * 0.4 * np.pi), r * np.sin(k * 0.4 * np.pi), 0.0] for r in (1.21, 2.29) for k in range(5)]
+        mono, away = ({"syms": ["C"] * 5 + ["H"] * 5 + ["In"], "pos": [*ring, [0.0, 0.0, z]]} for z in (2.3, 4.0))
+        self.assertTrue(wb.same_compound({"name": "InCp", "acceptor": 0, **away}, mono))
+
+    def test_gate_can_be_written_to_the_checkpoint(self):
+        self.assertEqual(json.dumps(wb.gate([[0.97, 3.0, 4.5], [2.0, 1.0, 2.1]], 2.0, np.float64(2.0))), "true")
+
     def test_bound_atoms_and_kinds_of_ligands(self):
         smiles = wb.wh.complex_smiles(*wb.wh.COMPOUNDS["Ti(NMe2)4"])
         syms, _ = wb.wh.embed(smiles, 1)
         self.assertEqual([syms[i] for i in wb.bound_atoms(smiles, "Ti")], ["N"] * 4)  # not the CH3 carbons 2.9 A away
-        self.assertEqual([wb.ligand_of("Ti(CpMe5)(OMe)3", s) for s in "CO"], ["CpMe5", "OMe"])
+        for name, atoms in (("Ti(CpMe5)(OMe)3", {"CpMe5": 5, "OMe": 3}), ("HfCp2Me2", {"Cp": 10, "Me": 2}), ("Hf(CpMe)2Me2", {"CpMe": 10, "Me": 2})):
+            found = list(wb.ligands_of(name, wb.wh.complex_smiles(*wb.ALL[name])).values())
+            self.assertEqual({lig: found.count(lig) for lig in found}, atoms)  # Cp and Me both bind by C
+        for name in (*wb.COMPOUNDS, *wb.TEST, *wb.AFTER_OH):
+            self.assertEqual(set(wb.ligands_of(name, wb.wh.complex_smiles(*wb.ALL[name])).values()), set(wb.ALL[name][1]), name)
 
     def test_extension_needs_the_margin_and_for_fe_and_ni_the_check_models(self):
         dg = {m: {(n, t): e for a, b, t in wb.EXTENSION for n, e in ((a, 40.0), (b, 30.0))} for m in (wb.wh.JUDGED, *wb.rl.OMOL_MODELS)}
@@ -96,11 +120,24 @@ class TestWaterBarriers(unittest.TestCase):
         syms, pos = wb.wh.embed("C[In](C)C", 1)
         mono = {"syms": list(syms), "pos": np.array(pos).tolist()}
         rec = {"name": "InMe3", "ligand": "Me", "acceptor": 0, "ok": True, **mono}
-        recs = [{**rec, "e_ev": -3.0, "start": "top"}, {**rec, "e_ev": -1.0, "start": "whole"}, {**rec, "e_ev": -2.0, "start": "whole"}]
+        ends = {"ends": [[0.97, 3.0, 4.5], [2.0, 1.0, 2.1]]}
+        recs = [{**rec, "e_ev": -3.0, "start": "top"}, {**rec, **ends, "e_ev": -1.0, "start": "whole"}, {**rec, **ends, "e_ev": -2.0, "start": "whole"}]
         with mock.patch.object(wb.wh, "lowest", return_value={"InMe3": mono}), mock.patch.object(wb.cb, "_read", return_value=[]):
             for found, e in ((recs, -2.0), (recs[:1], -3.0)):
                 with mock.patch.object(wb, "searched", return_value=found):
                     self.assertEqual(wb.saddles()["InMe3", "Me"]["e_ev"], e)
+
+    def test_the_way_in_of_water_is_not_the_barrier_of_the_h_transfer(self):
+        """The band of Hf(CpMe)2(OH)2 went from O-H 1.00 to 2.13 A in one step, so its H transfer, 8 kcal/mol higher, had no maximum."""
+        syms, pos = wb.wh.embed("C[In](C)C", 1)
+        mono = {"syms": list(syms), "pos": np.array(pos).tolist()}
+        rec = {"name": "InMe3", "ligand": "Me", "acceptor": 0, "ok": True, **mono}
+        way_in = {**rec, "e_ev": -2.0, "start": "whole", "ends": [[0.97, 4.4, 5.9], [0.99, 3.2, 2.3]]}
+        transfer, reacts = {**rec, "e_ev": -1.0, "start": "top"}, {**rec, "ok": False, "why": "ends ['product', 'product']"}
+        with mock.patch.object(wb.wh, "lowest", return_value={"InMe3": mono}), mock.patch.object(wb.cb, "_read", return_value=[]):
+            for found, e in (([way_in, transfer], -1.0), ([way_in, {**transfer, "e_ev": -3.0}], -2.0), ([way_in, transfer, reacts], -2.0), ([way_in], None)):
+                with mock.patch.object(wb, "searched", return_value=found):
+                    self.assertEqual(wb.saddles().get(("InMe3", "Me"), {}).get("e_ev"), e)
 
     def test_limit_counts_only_judged_compounds(self):
         dg = {n: 20.0 for n in wb.TEST}

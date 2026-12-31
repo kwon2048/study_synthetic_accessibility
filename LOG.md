@@ -676,3 +676,13 @@
 ## 2026-12-30 — stage 1 NEB on `batch_eval`; torch-sim batches tested and dropped
 
 - Numbers and decision in README §4.1 (2026-12-30). 8 benchmark reactions, 7net-omni + flash; `torchsim_neb.py` and its test deleted, not committed.
+
+## 2026-12-31 — idea 18: limit Delta G‡ > 30 FAILED on 21 new compounds; Cp step with OH beside it (criteria 7 and 8 FAILED)
+
+- Decision in README, tables in `docs/physics_filter_ideas.md`, item 18; criteria 4 to 8 in the docstring of `run_water_barriers.py`. SevenNet + D3, kcal/mol, at the temperatures of `water_limit_test.json`.
+- Working: AlMe3 15.6, Zr(NMe2)4 10.9, In(triazenide)3 19.9, MgCp2 20.1, Y(CpMe)3 21.2, YCp3 22.2, ZnEt2 29.9, HfCp2Me2 36.9, Hf(CpMe)2Me2 36.3, ZrCp2Me2 39.1; InCl3 no saddle. Failed: Sb(NMe2)3 18.1, Sn(EtCp)2 22.2, Sb(OEt)3 26.7, Ti(CpMe)(OiPr)3 31.4; beta-diketonates In(thd)3 26.8, Er(thd)3 32.4, In(hfac)3 32.5; SbCl3 and WCl6 no saddle. InCp (not judged) 27.7.
+- MACE-OMol and ORB: criterion 4 fails too (ZnEt2 in addition), 5 is met (Sb(OEt)3, Ti(CpMe)(OiPr)3, Sn(EtCp)2 above 30).
+- With the lower instead of the higher barrier of two kinds of ligands, the extension would be right in 4 of 8 pairs instead of 6 (Ti(CpMe5)(OMe)3: OMe 24.7, CpMe5 32.2 at 250 degC). The rule "higher" had been fixed before.
+- Bug fixed, with a test: in `whole` bands of Cp ligands H jumps from O to C between two images, so the way in of water was counted as the barrier. Four values changed: Ti(CpMe)(OiPr)3 28.7 -> 31.4, Hf(CpMe)2Me2 35.3 -> 36.3, Hf(CpMe)2(OH)2 30.0 -> 33.5, Hf(CpMe)(OH)3 28.2 -> 31.8. The 18 earlier compounds do not change.
+- HfCp(OH)3: no saddle by neb, path or whole; found in 22 s from the saddle of ZrCp(OH)3 with the metal exchanged (`--mode swap`), 32.3 at 350 degC. The normal search can miss a saddle.
+- Half-life at the process temperature (1 Torr of water, hardest step, Cp step with OH): ZrCp2Me2 70 s, HfCp2Me2 40 s, Hf(CpMe)2Me2 37 s, Ti(CpMe5)(OMe)3 3500 s, Ti(CpMe)(OiPr)3 5700 s, ZnEt2 6e5 s. A line at 1000 s, drawn after these results, rejects 1 of 21 working and 8 of 14 failed compounds. To be tested on new compounds.
