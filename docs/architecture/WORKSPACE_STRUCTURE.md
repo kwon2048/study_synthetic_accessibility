@@ -9,6 +9,8 @@ synth_acc/
 ├── index.html                                # Compiled standalone HTML report
 ├── synthetic_accessibility_report.html       # Synchronized distribution copy of index.html
 ├── README.md                                 # Top-level scientific framework, equations, and quickstart
+├── DECISIONS.md                              # Long-term memory: decisions and their reasons, by topic
+├── LOG.md                                    # Short-term memory: dated run results and diagnoses
 ├── report.md                                 # Formal engineering & verification report
 ├── docs/
 │   ├── architecture/

@@ -155,7 +155,7 @@ class OmolSinglePoint:
         import torch
 
         if self._device == "cuda":
-            torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (README 2026-12-25)
+            torch.cuda.empty_cache()  # release what PyTorch kept from earlier molecules (DECISIONS.md 2026-12-25)
             try:
                 return self._energy(atoms, "cuda")
             except RuntimeError as exc:  # TorchScript wraps torch.cuda.OutOfMemoryError in a RuntimeError

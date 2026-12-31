@@ -30,7 +30,7 @@ Phase-1 기존 점수기 비교(SAScore·SCScore·SYBA·RAscore, test_02~05)가 
 (ZMA를 배위결합으로 바꾸면 SAScore 4.82→6.73, RAscore 0.92→0.27). DB 탐색기는 PREC 레코드도 expanded master의
 SMILES를 쓰므로 SAPIENS 쪽은 모두 배위결합이다. 옛 결과 파일(`benchmark_*.json`, `sevenn_physical_features.json` 등)도 손대지 않았다.
 (2026-12-15, dev_sw) 7net-omni feature cache 4개의 π-착물 28건은 `run_hapto_dative_sevenn.py --mode caches`로 배위결합 구조에서 다시 계산했다.
-`smiles`는 η¹ 그대로 두고 계산에 쓴 SMILES를 `geometry_smiles`에 적는다. tiered dimer도 배위결합 SMILES로 임베딩한다 (README 2026-12-15).
+`smiles`는 η¹ 그대로 두고 계산에 쓴 SMILES를 `geometry_smiles`에 적는다. tiered dimer도 배위결합 SMILES로 임베딩한다 (DECISIONS.md 2026-12-15).
 (2026-12-16, dev_sw) 화살표가 잘못된 원자에 붙은 SMILES 4개를 고쳤다. RDKit `A->B`의 공여 원자는 화살표 바로 앞 원자다.
 Mo(CO)₆·W(CO)₆ `[C-]#[O+]->M` → `[O+]#[C-]->M` (O 결합 CO 하나), Ag(fod)(PEt₃) `CCP(CC)CC->[Ag]` → `CCP(CC)(CC)->[Ag]`
 (에틸 CH₃ 결합), Cu(hfac)(vtms) Si-CH₃→Cu → η² 비닐 `[CH]1=[CH2]->[Cu]<-1`. 이 넷은 원본(`run_patent_lit_expansion.py`,

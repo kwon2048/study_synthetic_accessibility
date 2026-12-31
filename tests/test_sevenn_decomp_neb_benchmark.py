@@ -107,7 +107,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertEqual(summary["n_valid_fs_topology"], 8)
         self.assertGreaterEqual(summary["n_converged_cineb"], 5)
         self.assertGreaterEqual(summary["n_exact_1_imag_core_ts"], 4)
-        # Ea = highest point of the resolved path, not the CI-NEB top image (README decision 2026-12-13).
+        # Ea = highest point of the resolved path, not the CI-NEB top image (DECISIONS.md 2026-12-13).
         self.assertLess(summary["mae_ea_path_kcal_mol"], 7.0)
         by_id = {r["spec"]["reaction_id"]: r for r in data["reactions"]}
         cpzr = by_id["CpZr_NMe2_betaH_elim"]

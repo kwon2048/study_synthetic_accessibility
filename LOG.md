@@ -20,7 +20,7 @@
 
 ## 2026-12-11 — scikit-learn 1.8 / 1.9 / 1.10 and models A/B
 
-- 20-seed, nested-threshold, fixed-fold and RF-config comparisons (scratchpad scripts, not kept). Causes and the decision moved to README §4.1 (version pins).
+- 20-seed, nested-threshold, fixed-fold and RF-config comparisons (scratchpad scripts, not kept). Causes and the decision moved to DECISIONS.md §1.
 
 ## 2026-12-12 — MLIP switch 7net-0 -> 7net-omni (matpes_pbe), steps 1-4
 
@@ -46,9 +46,9 @@
 - `run_single_ci_neb`: 9 intermediate images; plain NEB <= 300 steps to fmax 0.15, then CI <= 400 steps to fmax 0.07 or a barrier plateau (<= 0.1 kcal/mol over 50 steps at band fmax <= 0.10); band forces of the optimizer's own call are reused (re-reading forces on a shared calculator recomputed every image, 2-3x slower). New `--k-spring-max`: energy-weighted springs (Henkelman-Jonsson 2000), k 0.1 -> k_max at the top image, updated every step. `status.ea_plain_neb_kcal_mol` records the plain-NEB barrier.
 - Uniform springs fail where the barrier is a short-displacement event: TEOS plain NEB converges to 13.4 kcal/mol (11 images) / does not converge, CI 20.6 (15 images) - the H transfer falls inside one image interval; CI then runs away (11 images: 350 kcal/mol). HCDS 11 images: plain barrier swings 37-63 (the earlier 50.2 ~ lit 49 was a passing value); 15 uniform images converge to 65.0 with 1 imag mode (143 cm-1).
 - EW springs (k 0.1-1.0), 8 reactions (scratchpad, not stored): CI converged 5/8 (DCDS 48.1/45, GaEt3 41.4/40.3, TEOS 58.8/59.35, TTIP-propene 54.1/62, CpZr 38.8/34.63 but 0 imag); not converged HCDS 66.7/49, TTIP-acetone 75.6/49, TDMAT 14.7/7.3. 1-imag TS 5/8, MAE 8.56, gas r_7n 0.837 (7net-0: 0.879). Plain-NEB (EW) barriers differ from CI by up to 14 kcal/mol (GaEt3 55.0 -> 41.4, TEOS 51.1 -> 58.8), so the plain barrier is not a substitute. HCDS: EW plain 78.4 vs uniform-15 65.0 (EW alone does not help there).
-- Adopted EW + CI (README decision); stored as `7net-omni_matpes_pbe/decomp_neb_benchmark.json` (merged from 2 parts), bands in `neb_traj/*.traj` (recomputed single points match the stored relative energies within 0.003 kcal/mol). Tests: image-count schema now follows `settings`; `pytest tests`: 44 passed, 8 failed - same 8 as before; NEB `artifact_integrity` now fails on MAE 8.56 >= 7 (converged 5 >= 5 passes), `kinetics_and_render` passes r_7n 0.837 and fails in `neb_html_section.py:686` (hard-coded CpZr `imag_freqs[0]`, omni has 0).
+- Adopted EW + CI (DECISIONS.md); stored as `7net-omni_matpes_pbe/decomp_neb_benchmark.json` (merged from 2 parts), bands in `neb_traj/*.traj` (recomputed single points match the stored relative energies within 0.003 kcal/mol). Tests: image-count schema now follows `settings`; `pytest tests`: 44 passed, 8 failed - same 8 as before; NEB `artifact_integrity` now fails on MAE 8.56 >= 7 (converged 5 >= 5 passes), `kinetics_and_render` passes r_7n 0.837 and fails in `neb_html_section.py:686` (hard-coded CpZr `imag_freqs[0]`, omni has 0).
 
-## 2026-12-12/13 — NEB path studies (omni, scratchpad scripts, not kept) -> path resolution (README decision 2026-12-13)
+## 2026-12-12/13 — NEB path studies (omni, scratchpad scripts, not kept) -> path resolution (DECISIONS.md 2026-12-13)
 
 - Installed `sella` 2.6.0 in the shared venv (adds jax/jaxlib 0.12.1, ml-dtypes; no version changes).
 - TS refinement from the EW-CI-NEB bands: Sella found the saddles; band zoom-in and AutoNEB did not (zigzag bands, runaway). Dense plain NEB (0.3 A, k 0.3), stiffer EW springs (k up to 3.0) and the string method: TTIP-acetone / HCDS never converged - consecutive images fall into different rotamers or equivalent-atom arrangements (methyl H 1.2-1.4 A, Cl 2.3-3.2 A jumps) and the band zigzags.
@@ -67,8 +67,8 @@
 ## 2026-12-13 — NEB HTML on path Ea, per-MLIP test references, stage-1 start band
 
 - `neb_html_section.py`: Ea = path max (summary MAE 3.74, table with path stationary points and CI-NEB top image, landscape overlay replaces the CI-NEB MEP overlay); hard-coded 7net-0 text removed or computed (CpZr `imag_freqs[0]`, BDE 69.96/42.16/44.86 - omni BDE_min CpZr 80.09, HCDS 67.87, GaEt3 60.32 -, CPU timings, 7 images). Kept and labelled as SevenNet-0: the three IDPP failure examples (CpZr channel B: see the entry below). Gas-phase T_decomp r (n=5): path 0.855, CI-NEB 0.837, BDE_min 0.688, lit 0.972. `python generate_html.py` regenerates index.html (all sections now from omni data; the committed copy was the 7net-0 report); checked in the browser pane (landscape overlay, explorer with 11 images).
-- Tests: `test_13/15/16/23` per-MLIP references (README decision); NEB `artifact_integrity` -> path checks, render test -> landscape title and path text; new `test_initial_band_is_evenly_spaced` (fails with the old start: DCDS band runs to 48.9 A from IS; passes now). `pytest tests`: 57 passed, 2 failed (test_05, test_09, environment-only).
-- `initial_band`: linear interpolation before IDPP. Real (seeded) omni pairs, scratchpad `start_band_compare.py`: old max/mean image step per half 2.71-4.01, max single step 1.76-4.08 A; new 1.00-1.03, 0.40-1.25 A. Without a seed (test case) the old start ran away (DCDS image 9 at 48.9 A from IS). TTIP-acetone with the new start and builder seed: CI 76.81 not converged, path 76.81 band top; seed variants on TTIP-acetone (S2 IS-anchored 46.38 TS, S3 no seed 46.55, S4 scan seed 50.11) led to `choose_ts_seed` (README).
+- Tests: `test_13/15/16/23` per-MLIP references (DECISIONS.md); NEB `artifact_integrity` -> path checks, render test -> landscape title and path text; new `test_initial_band_is_evenly_spaced` (fails with the old start: DCDS band runs to 48.9 A from IS; passes now). `pytest tests`: 57 passed, 2 failed (test_05, test_09, environment-only).
+- `initial_band`: linear interpolation before IDPP. Real (seeded) omni pairs, scratchpad `start_band_compare.py`: old max/mean image step per half 2.71-4.01, max single step 1.76-4.08 A; new 1.00-1.03, 0.40-1.25 A. Without a seed (test case) the old start ran away (DCDS image 9 at 48.9 A from IS). TTIP-acetone with the new start and builder seed: CI 76.81 not converged, path 76.81 band top; seed variants on TTIP-acetone (S2 IS-anchored 46.38 TS, S3 no seed 46.55, S4 scan seed 50.11) led to `choose_ts_seed` (DECISIONS.md).
 
 ## 2026-12-13 — TS seed selection (`choose_ts_seed`), all 8 reactions rerun and adopted; explorer on the stage-3 landscape
 
@@ -79,13 +79,13 @@
 - HTML: 3D explorer now steps through `<rxn>_landscape.traj` (13-55 frames per reaction; frames renumbered onto the stationary FS with `match_atoms` - HCDS landscape swaps 6 atoms; IS/FS bond probes match `ts_diagnostics` within 0.02 A). Payload 221 KB -> 158 KB after dropping per-frame bond lengths (JS computes them) and rounding positions to 0.01 A; report 3.98 MB (budget 4 MB, test_25). TS frames are the coarse band tops, 0.04-2.33 kcal/mol below the saddle (TEOS largest). Storyline text "HCDS - CpZr gap < MAE" made conditional (now 13.3 > 3.64). Checked in the browser pane (8 reactions, no text overlaps in the energy plot, no console errors).
 - Tests: `pytest tests`: 59 passed, 2 failed (test_05, test_09, environment-only); render test now checks landscape frames, point frames and IS/FS bond probes; CpZr text reference TS 26.3 -> 33.7.
 
-## 2026-12-13 — HCDS band detour fix (README decision 2026-12-13, stage-2 restart from IDPP)
+## 2026-12-13 — HCDS band detour fix (DECISIONS.md 2026-12-13, stage-2 restart from IDPP)
 
 - Diagnosis: stage-1 band reached SiCl4 + SiCl2 at image 2 (Cl7 migrated, FS labels want Cl5), images 2-10 a degenerate Cl exchange (52.37); stage 2 restarted from Cartesian resamples of the cut band (0r: 227 kcal/mol image, CI fmax 3.08) and kept the 52.08 band top at depth 4.
 - `--resolve-paths --reactions HCDS_SiCl2_elim` on a scratch copy: 0 reaches B at 2 -> 0r (fresh IDPP band, not converged, reaches B at 2 again) -> 0rr elementary, TS 42.26 (169i), IRC ends IS and B. Landscape 18 images converged (CI fmax 0.079), 0 -> 42.2 -> 28.5, no exchange. 143 s. Other 7 reaction records byte-identical; outputs copied into database/, `generate_html.py` rerun.
 - `test_neb_html_section_kinetics_and_render` then failed (HCDS FS probe 2.10 vs 4.81 A): the explorer renumbered frames onto the stationary FS, whose labels follow the TS (Cl7 migrates), not the stage-1 FS of the bond probes (Cl5). Now renumbered onto the stage-1 FS; explorer payload changed for HCDS only (other 7 identical). `pytest tests`: 3 failed before this fix (test_05, test_09 environment-only, this one), NEB file 18 passed after.
 
-## 2026-12-13 — IS-based disilane TS seed (README decision 2026-12-13), HCDS/DCDS rerun
+## 2026-12-13 — IS-based disilane TS seed (DECISIONS.md 2026-12-13), HCDS/DCDS rerun
 
 - Why stage 1 moved Cl7, not the FS-labelled Cl5: the builder seed (IS/FS midpoint) sits at Si-Si 4.6-4.8 A with Cl5 still on Si4; the start band breaks Si-Si first (max 84) and moves Cl5 only at Si-Si 6.4 A. The FS labelling itself is minimal-motion (Cl5 RMSD 1.91 vs 2.20 A for Cl6/Cl7).
 - Scratch module (HEAD + detour fix + new seed), stages 1-3 for HCDS and DCDS: HCDS builder_relaxed 138.47 / is_anchored 148.47, CI 47.41 (133i, 1 imaginary mode), path one TS 47.41 (163i), stage 1 683 s (1521). The 47.41 saddle differs from the 42.26 one (RMSD 1.33 A). DCDS builder_relaxed 80.86 / is_anchored 76.21, CI 41.48 (2 soft modes), path TS 43.41 (319i) -> min 36.81 -> flat 41.25 -> FS 40.74 (was TS 50.25, 734i).
@@ -129,19 +129,19 @@
 
 - PR #1 turned CONFLICTING after upstream merged PR #2. 7 files conflicted (5 code, 2 generated HTML); resolved keeping both sides (commit message of the merge lists them). Git placed upstream's updates of files that dev_sw had moved under the matching tag: 7net-0 data in `mlip/7net-0/`, MACE/ORB in `mlip/{mace,orb-v3-omol}/`. Upstream readers of moved files re-routed to `mlip` paths.
 - After the merge: 3 new failures. Flag rename (`dimer_association_risk`) in test_review_fixes; test_29 (omni files still had eta1 SMILES for EXP_12/13/16, EXT-ALD-067/081); test_25 (HTML 4.066 MB > 4.0 MB: upstream 3.916 + dev_sw NEB explorer payload 157 KB vs upstream 62 KB).
-- Omni side: SMILES-only upstream edits copied into the omni copies (patent candidates 10 fields, ligand redistribution 4 + 4). `run_hapto_dative_sevenn.py` with omni: 40/40 ok, 235 s (6 workers). `export-geoms` + splice of the 40 dative records (positions identical to the 7net-0 export, max diff 0.0000 A, so upstream's MACE/ORB points apply); `--mode aggregate`: only the 40 records change; confidence High/Medium/Low 35/180/80 -> 37/171/87; low-BDE flags 17 -> 15; no dimer flags (v1 dimer, README 2026-12-15).
+- Omni side: SMILES-only upstream edits copied into the omni copies (patent candidates 10 fields, ligand redistribution 4 + 4). `run_hapto_dative_sevenn.py` with omni: 40/40 ok, 235 s (6 workers). `export-geoms` + splice of the 40 dative records (positions identical to the 7net-0 export, max diff 0.0000 A, so upstream's MACE/ORB points apply); `--mode aggregate`: only the 40 records change; confidence High/Medium/Low 35/180/80 -> 37/171/87; low-BDE flags 17 -> 15; no dimer flags (v1 dimer, DECISIONS.md 2026-12-15).
 - NEB explorer payload: frames as columns and positions as integer 0.01 A deltas, 157 KB -> 66 KB; JS rebuilds `images` (checked in the browser: 8 reactions, 3D view and bond table render, no console errors). Report 3.983 MB (test measure).
 - `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only).
 
 ## 2026-12-15 — omni dimer v2 committed; upstream main (after PR #1) merged into dev_sw
 
 - Uncommitted omni run committed (35505ba): Delta E_dimer v2 with 7net-omni, 292/295 with a value (LiN(SiMe3)2, [Cu(sBuAMD)]2, W(CO)6: every pose rejected by `_valid`; the commit message says 295/295) and MACE/ORB single points on those 292; tiered dimer re-evaluation 209/209, tier1/tier2 121/88.
-- Merge of origin/main (90bac9e): only the two generated HTML files conflicted; regenerated with `generate_html.py`. Upstream set `mlip.DEFAULT = "7net-0"` until the omni dimer v2 exists (README 2026-12-15), so the report is 7net-0; it equals upstream's except RDKit depiction coordinates in two drawings. Whether to switch DEFAULT back to omni now that its dimer v2 exists is open.
+- Merge of origin/main (90bac9e): only the two generated HTML files conflicted; regenerated with `generate_html.py`. Upstream set `mlip.DEFAULT = "7net-0"` until the omni dimer v2 exists (DECISIONS.md 2026-12-15), so the report is 7net-0; it equals upstream's except RDKit depiction coordinates in two drawings. Whether to switch DEFAULT back to omni now that its dimer v2 exists is open.
 - `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only, as before).
 
 ## 2026-12-15 — report back on 7net-omni; dative-SMILES descriptor regression fixed
 
-- `mlip.DEFAULT` = `7net-omni_matpes_pbe` (README decision); hard-coded report text rewritten to omni data (flags 32/227, 3/40; dimer v2 summary; outlier audit; CpZr walkthrough text; ZEN table; Zenodo r/rho) and 35 current-pipeline `SevenNet-0` labels -> `SevenNet-Omni`.
+- `mlip.DEFAULT` = `7net-omni_matpes_pbe` (DECISIONS.md); hard-coded report text rewritten to omni data (flags 32/227, 3/40; dimer v2 summary; outlier audit; CpZr walkthrough text; ZEN table; Zenodo r/rho) and 35 current-pipeline `SevenNet-0` labels -> `SevenNet-Omni`.
 - Regression found: the omni rerun of the unified 160 analysis (35505ba) read eta1 SMILES with the dative-group pi count, so 28 records lost pi (CpZr cn_eff 6 -> 4, n_ve 12 -> 8, V_min 39 -> 44); test_18 (OCSVM TNR 0.841 < 0.85) and test_22 (2D AUROC < full) failed. Also `n_ve` undercounted charge-separated dative SMILES by 1 e per Cp^- (fixed, test_30).
 - Fix: dative SMILES from `hapto_dative_sevenn.json` for descriptors (unified) and probe radius (tiered). Tiered dimer rerun for the 28 affected records (GPU, 1 worker, 0.6 cap, 405 s, peak about 1.5 GB total): only Y(MeCp)3 changed tier (55.0 -> 54.5 %, Tier 1 -> 2), tier1/tier2 121/88 -> 120/89; dE_dimer within 0.7 kcal/mol. Then reran model tuning, unified 160, neg-control search, latent projection, patent expansion, rxn check. Remaining pi differences vs 0fc6c5e are the intended migration ones (14 records).
 - Patent expansion rerun had restored the patent tags upstream removed in 6590efb; the script spec now carries the scrubbed values (0 mismatches with the committed file).
@@ -152,15 +152,15 @@
 - `run_hapto_dative_sevenn.py --mode caches` (GPU, 1 process, cap 0.6): 28/28 ok, 0 fallbacks, 360 s, peak 1.37 GB. Against `hapto_dative_sevenn.json` (same function, same SMILES): E_coh identical, %V_bur within 0.05, BDE within 2.6 kcal/mol (EXT-ALD-123, EXT-ALD-191; shared fragment cache).
 - Largest monomer changes: %V_bur +11 to +33 points for Cp/arene complexes (ring now face-on); BDE of EXT-ALD-145 Ru(EBCHD) -21.9 -> 41.5 and EXT-ALD-128 Ru(IMBCH) 3.8 -> 41.6 kcal/mol. EXT-ALD-141 Ir(CO)3(tBu3C3) BDE 0.61 (0.67 on eta1): not explained, not checked.
 - Tiered dimer for the 28 (1 worker, GPU about 1.4 GB): Tier 1/2 120/89 -> 134/75 (14 move to Tier 1); dE_dimer of the eta1 artifacts -23 to -64 -> -0.1 to -2.8 kcal/mol; the 181 other records unchanged.
-- Downstream rerun (tuning comparison, unified 160, neg-control search, latent projection, patent expansion, rxn check). test_19 failed by 0.005 (Delta E_form/v_M vs legacy proxy margin 0.245 < 0.25); margin lowered to 0.20 (README). Report text updated: tier counts and Tier 2 pose counts (56/75 non-az0, 30 mu2 slips), CpZr %V_bur 75.3 % (+36.3 points over 39 %), storyline Delta E_form sentence (it still had 7net-0 numbers).
+- Downstream rerun (tuning comparison, unified 160, neg-control search, latent projection, patent expansion, rxn check). test_19 failed by 0.005 (Delta E_form/v_M vs legacy proxy margin 0.245 < 0.25); margin lowered to 0.20 (DECISIONS.md). Report text updated: tier counts and Tier 2 pose counts (56/75 non-az0, 30 mu2 slips), CpZr %V_bur 75.3 % (+36.3 points over 39 %), storyline Delta E_form sentence (it still had 7net-0 numbers).
 - `pytest tests`: 67 passed, 2 failed (test_05, test_09, environment-only).
 
 ## 2026-12-16 — EXT-ALD-141 Ir(CO)3(tBu3C3) BDE_min 0.61 fixed (start geometry)
 
-- Diagnosis: one CO had left Ir during the monomer relaxation (Ir-C 4.3 A), so BDE_min was CO loss from Ir(CO)2(C3tBu3)...CO. The embed started it at Ir-C 2.5 A with a tBu H 1.69 A from its carbon (max force 9 eV/A). omni has a bound piano stool (4 starts all -> Ir-C 1.92 x3, 24.4 kcal/mol lower). Fix and new values: README 2026-12-16.
+- Diagnosis: one CO had left Ir during the monomer relaxation (Ir-C 4.3 A), so BDE_min was CO loss from Ir(CO)2(C3tBu3)...CO. The embed started it at Ir-C 2.5 A with a tBu H 1.69 A from its carbon (max force 9 eV/A). omni has a bound piano stool (4 starts all -> Ir-C 1.92 x3, 24.4 kcal/mol lower). Fix and new values: DECISIONS.md 2026-12-16.
 - Reruns (GPU, 1 worker, peak 1.2 GB): hd `--ids` 4 records 83 s; cache `--mode caches --ids` 80 s (same values as hd); tiered dimer 4 records 46 s. Downstream CPU analyses, rxn check, figures, HTML regenerated; rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
 - `ensemble_geoms_198` holds ETKDG start geometries (MACE/ORB single points), not relaxed ones. M-donor > 1.3 x R_cov there: CCTBA (CO at Co-C 2.55-2.78 A; ETKDG only, no UFF params) and EXP_21. omni relaxation of both keeps every donor bonded (<= 1.04 x).
-- Wrong-arrow SMILES (4) and the ensemble start geometries: fixed, README 2026-12-16 (later).
+- Wrong-arrow SMILES (4) and the ensemble start geometries: fixed, DECISIONS.md 2026-12-16 (later).
 
 ## 2026-12-16 — wrong-arrow SMILES fixed; ensemble start geometries rebuilt
 
@@ -173,7 +173,7 @@
 
 ## 2026-12-16 — diagnosis: M(PF3)4 start geometry, monomer 100-step cap, 7net-0 coexistence (scratchpad scripts, no code change)
 
-- Start geometries were model-independent; near-planar Ni/Pt(PF3)4 came from loose RDKit bounds of a dative-only metal (Ni(0)/Pt(0) d10 are Td); 65/209 omni monomers stopped at the 100-step cap; MACE/ORB were rigid single points on start geometries compared with relaxed SevenNet BDEs. Acted on: README 2026-12-16 (BDE v2 and relax provenance).
+- Start geometries were model-independent; near-planar Ni/Pt(PF3)4 came from loose RDKit bounds of a dative-only metal (Ni(0)/Pt(0) d10 are Td); 65/209 omni monomers stopped at the 100-step cap; MACE/ORB were rigid single points on start geometries compared with relaxed SevenNet BDEs. Acted on: DECISIONS.md 2026-12-16 (BDE v2 and relax provenance).
 
 ## 2026-12-16 — BDE v2, relax provenance, 7net-omni recompute
 
@@ -182,8 +182,8 @@
 - First aggregate used stale SevenNet values: `export-relaxed` ran before the unified 160 / patent outputs were regenerated (DIPAS 76.85 vs cache 82.97). Re-exported after downstream; test_39 now compares all 295 with the caches. MACE/ORB v2 needed no recompute (geometry hash unchanged).
 - rxn check: DIPAS left `newly_rescued_precursors` (monomer now converged: fmax 0.22 -> 0.03, %V_bur 41.2 -> 39.7, Delta E_dimer -6.8 -> -0.4); kept. TEMAH synthesis Delta E moved 0.03 kcal/mol.
 - Report text updated: flags (27/227, controls 4/40, low BDE 12, dimer 16), filter-2 split 198/21, outlier audit (NiCp2 MACE-MP-0 -53.6, negative single-model BDE 5 in 4 molecules), CpZr walkthrough (now Low: MACE-MP-0 31.2), tier counts 137/72, Tier 2 non-az0 53/72 (26 mu2 slips), dimer v2 reference corrections 40 and pose counts 209/71/13.
-- MACE-MP-0 out of every evaluation (README, same day): re-aggregate only (no new single points); grades 42/179/74 -> 109/164/22, flags 27/227 -> 37/227, controls 4/40 -> 6/40, filter-2 split 198/21 -> 188/31; ligand redistribution not regenerated (Cp enumeration bug, README).
-- 2026-12-17: Cp redistribution fix (README) recomputed, 2 GPU workers (peak 1.7 GB): `--mode sevenn` 15 species 286 s (6 unconverged -> `refine` all converged), `hapto` 50 variants about 3 min, `permodel-relax` SevenNet 40 starts < 2 min, MACE-OMol 3 CPU workers about 75 min, ORB 3 CPU workers 498 s; `aggregate` 27 applicable / 25 usable / 18 consensus.
+- MACE-MP-0 out of every evaluation (DECISIONS.md, same day): re-aggregate only (no new single points); grades 42/179/74 -> 109/164/22, flags 27/227 -> 37/227, controls 4/40 -> 6/40, filter-2 split 198/21 -> 188/31; ligand redistribution not regenerated (Cp enumeration bug, DECISIONS.md).
+- 2026-12-17: Cp redistribution fix (DECISIONS.md) recomputed, 2 GPU workers (peak 1.7 GB): `--mode sevenn` 15 species 286 s (6 unconverged -> `refine` all converged), `hapto` 50 variants about 3 min, `permodel-relax` SevenNet 40 starts < 2 min, MACE-OMol 3 CPU workers about 75 min, ORB 3 CPU workers 498 s; `aggregate` 27 applicable / 25 usable / 18 consensus.
 
 - Detached-ligand scan of the stored omni ensemble geometries (295, eta1 SMILES for non-dative records): 1.3 x R_cov exceeded for PREC_MET_05 CCTBA (a Co-C(alkyne) at 1.38) and EXP_21 Cu(hfac)(vtms) (one hfac O at 1.35); not investigated.
 
@@ -244,12 +244,12 @@
 
 ## 2026-12-19 — second pass on the literature failed-precursor candidates
 
-- Decision and result in README §4.2 (negative 47, conditional 24, not_failure 14, insufficient 8, unverified 11, superseded by the 2026-12-22 third pass; 40/104 labels changed; first-pass citation and content errors listed per record in `docs/literature/failed_precursors/EVIDENCE.md`). `python scripts/data/verify_failed_precursor_evidence.py`: 111/111 quotes on the cited PDF page. 21 of 67 sources not obtained (closed access or bot checks, not bypassed).
+- Decision and result in DECISIONS.md §7 (negative 47, conditional 24, not_failure 14, insufficient 8, unverified 11, superseded by the 2026-12-22 third pass; 40/104 labels changed; first-pass citation and content errors listed per record in `docs/literature/failed_precursors/EVIDENCE.md`). `python scripts/data/verify_failed_precursor_evidence.py`: 111/111 quotes on the cited PDF page. 21 of 67 sources not obtained (closed access or bot checks, not bypassed).
 - Matched series recomputed with `outcome_verified` (`python scripts/benchmark/summarize_literature_matched_series.py --write`; `--check-first-pass` reproduces the first-pass summary: True). work/fail/cond/insufficient 37/27/14/0 -> 44/29/2/3. Gate + single-model flags: failures caught 5/27 -> 5/29, working compounds flagged 1/37 -> 3/44 (all three [M(tBu2N3)], Ag and Au were cond: dimer flags -26.8/-34.7/-39.1 kcal/mol on the monomer drawing; the real compounds are tetramers that sublime). Pair concordance (90 -> 114 pairs; S09 has no failure left, S11 enters): lig_min 0.472 -> 0.496, BDE_min 0.578 -> 0.579, Delta E_dimer 0.444 -> 0.461. Spearman TGA residue vs BDE_min -0.418 -> -0.419 (n = 45; S09 -0.26 with the residue on [Yb(dpamd)3]). As in the first pass, only BDE_min ranks the failure worse in more than 55 % of pairs; the pairs share compounds, so no significance is claimed.
 
 ## 2026-12-21 — test_19 margin
 
-- Delta E_form/v_M vs legacy proxy AUROC margin lowered 0.20 -> 0.10 (now +0.161 on 130 records, +0.183 on 160; decision in README §4.2). Data unchanged. Report wording: "높은 변별력" -> "높지만 절대값은 보통 수준인 변별력", "압도적 변별력" -> "더 높은 변별력".
+- Delta E_form/v_M vs legacy proxy AUROC margin lowered 0.20 -> 0.10 (now +0.161 on 130 records, +0.183 on 160; decision in DECISIONS.md 2026-12-16 (BDE v2)). Data unchanged. Report wording: "높은 변별력" -> "높지만 절대값은 보통 수준인 변별력", "압도적 변별력" -> "더 높은 변별력".
 
 ## 2026-12-22 — Section 18 card 4: decomposition pathways by ligand family
 
@@ -282,7 +282,7 @@
 
 ## 2026-12-22 — third pass on the literature failed-precursor candidates
 
-- Decision in README §4.2. Counts (negative/conditional/not_failure/insufficient/unverified) 47/24/14/8/11 -> 41/29/16/11/7. Every quote was re-read in its source context, every DOI resolved in CrossRef, project-DB ids and counts checked, and OpenAlex, Europe PMC and CrossRef searched for a deposition use of the negative compounds. `python scripts/data/verify_failed_precursor_evidence.py`: 129/129 quotes on the cited page (111 before).
+- Decision in DECISIONS.md §7. Counts (negative/conditional/not_failure/insufficient/unverified) 47/24/14/8/11 -> 41/29/16/11/7. Every quote was re-read in its source context, every DOI resolved in CrossRef, project-DB ids and counts checked, and OpenAlex, Europe PMC and CrossRef searched for a deposition use of the negative compounds. `python scripts/data/verify_failed_precursor_evidence.py`: 129/129 quotes on the cited page (111 before).
 - 10 labels changed: 003 Ta(NEt2)5, 009 (allyl)Co(CO)3, 025 Ag(hfac)-glyme, 062 [Co(acac)2]4, 064 [Zn(acac)2]n negative -> conditional (films deposited from them elsewhere: abstracts read for 003, 025, 062, 064; for 009 only as cited by the patent); 051 CuCl2 negative -> insufficient (used in ALD tests in 2022); 019 Me2Au(acac) unverified -> not_failure; 101 Er(thd)3 unverified -> insufficient; 099 Ti(NMe2)4 unverified -> not_failure and 103 Ge(II)/Pb(II) amidinates unverified -> insufficient, after Jin 2015 and Samii 2021 (CC BY 4.0, Europe PMC XML) were saved in `docs/literature/failed_precursors/pdf/`.
 - Scope and content: Me2Pt(nbd) removed from 050 (the cited review itself lists it as an MOCVD precursor); 037 limited to non-fluorinated alkoxides; 085 now rests on the primary TGA (Park 2021, already local); claims without a source removed from `mechanism` (005, 008, 012, 047, 087) or marked as such (022, 096); failure_stage corrected (005, 008, 009); citation errors fixed (031 URL, 058 DOI, 087-089 page), missing quoted source added (006, 010, 011), duplicate source removed (073, 088). Each of the 41 changed records says in its note what changed.
 - Still unverified (7): 001, 002, 097 have a provisional reading in their note (abstract or online text read, no local copy); 013, 014, 100 lack only a source for "no reaction with water"; the compounds of 102 are not identified.
@@ -315,7 +315,7 @@
 - BDE_min (kcal/mol; SevenNet-Omni / MACE-OMol / ORB-v3-omol), kappa1 -> kappa2: Ir(acac)3 13.9 / 6.9 / 14.1 -> 60.7 / 92.1 / 91.0; Rh(acac)3 7.6 / -22.7 / -14.3 -> 58.9 / 78.1 / 78.6. Neither is flagged any more (threshold 25).
 - Still open: Ir(acac)3 (median 91.0) stays below Ir(CpMe)(COD) (109.8), opposite to the reported vapor stability, so BDE_min alone does not rank them.
 
-## 2026-12-25 — kappa2 diketonates applied to the stored data (README decision 2026-12-25)
+## 2026-12-25 — kappa2 diketonates applied to the stored data (DECISIONS.md 2026-12-25)
 
 - `relax_is_current` marked exactly the 32 records (33 entries; EXT-ALD-201 is in two files). GPU: backfill 21 (2 workers), then elements 8 and patent 3 + hapto EXT-ALD-201 side by side (cap 0.3 each), about 10-30 s per molecule, peak 3.0 GB total; tiered dimer 11 (109 s); dimer v2 32 (1 worker, 663 s) + reference pass (83 s). CPU: BDE v2 MACE 162 s, ORB 88 s, dimer single points. AsH3 (no BDE cut) was recomputed as a fallback too and restored.
 - Second pass for Ga(acac)3 and Ru(thd)2(cod): test_34 showed start distances of 0.82 x R_cov (Ga-O) and 1.17-1.22 x (Ru-O). `embed_chelate_3d` now tries seeds until every donor is within 15 %, and `_core_directions` uses it for a pi complex with chelates; only these two starts moved. BDE_min 66.7 -> 63.4 and 28.1 -> 26.4 kcal/mol; no flag changed.
@@ -328,7 +328,7 @@
 - Found, not fixed: `zenodo_external_validation.json` `thermal_correlation_matched` still holds BDE_min values from before 2026-12-16 for 17 of its 34 records (e.g. Nb(OEt)5 89.5, cache 73.0); the report quotes r = 0.261 from it. `compute_coordination_state` counts a neutral eta4 diene as 5 electrons (Ru(thd)2(cod) 19 instead of 18).
 - `pytest tests` (4 parallel parts): 105 passed, 3 failed (test_05 and test_09, environment-only; test_20, above).
 
-## 2026-12-25 — structure audit of every precursor, fixes and second recomputation (README decision 2026-12-25, later)
+## 2026-12-25 — structure audit of every precursor, fixes and second recomputation (DECISIONS.md 2026-12-25, later)
 
 - Audit: every stored geometry (start, relaxed monomer, BDE fragments, dimer; 295 records) checked against its bond graph, 2D drawings by eye. Broken monomers: [RhCl(PF3)2]2 and [IrCl(PF3)2]2 (one PF3 turned, F toward the metal, P at 4.57 A; 46 and 59 kcal/mol above the intact dimer) and MoCl5 (one Cl at 4.37 A; 38 kcal/mol). `mono_detached` looked at the first metal only.
 - 25 molecules drawn kappa1 (amidinates, triazenides, dmamp, ...) relaxed as open chains; the closed form is lower for all (0.7 to 71 kcal/mol, largest La(iPrFMD)3). Cu(II) diketonates started tetrahedral (up to 5 kcal/mol too high), Ru(DMBD)(CO)3, Ru(DMPD)2 and Ru(CpEt)(DMPD) with a stretched pi ligand (13-21 kcal/mol too high).
@@ -343,7 +343,7 @@
 - Fixed afterwards: MACE-OMol/ORB dimer energies of the 22 odd-electron molecules used two doublets as the reference of a singlet dimer (Co(AMD)2 +71/+45, Yb(thd)3 +101/+48 kcal/mol, constant with distance). `run_dimer_ensemble_v2._interaction_kcal` now subtracts the same dimer pulled 20 A apart: 19 of 22 are within 10 kcal/mol of zero in both models, none is below -5 (MoCl5 MACE +12, Cu(acac)2 and Cu(hfac)2 ORB +18/+24 remain). Flags and confidence grades unchanged. Even-electron outliers above +10 (ORB 14, MACE 5; RuO4, [RhCl(PF3)2]2, Ir(acac)3) vanish 3 A further out, so they are model error, not the reference.
 - Found, not fixed: 22 DB-explorer precursors have no 3D structure. NEG-003 silacyclobutadiene relaxed with a cross-ring C-Si bond (1.93 A). Duplicates: EXT-ALD-121 = 133, 178 = 179.
 
-## 2026-12-25 — GPU cache released before each molecule (README decision 2026-12-25)
+## 2026-12-25 — GPU cache released before each molecule (DECISIONS.md 2026-12-25)
 
 - Measured with 7net-omni (flash, cap 0.6, 1 process): 32 structures of 2-194 atoms x 15 force calls, about 77 ms per call. Wall time / peak reserved / reserved after clean-up: no clean-up 39.9-40.0 s / 1092-1188 MB / unchanged; `empty_cache()` per structure 38.1-39.0 s / 860 MB / 134 MB (3-5 ms per call); with `gc.collect()` 42.2 s (134 ms per call), same memory; `empty_cache()` per force call 41.1 s, same memory. The first repeat was slow for every policy (about 120 ms per force call) and is left out; the last two policies have one valid repeat each, because the script hit its time limit.
 - Added to `compute_precursor_physical_features` (used by 7 scripts), the tiered dimer, dimer v2 (search and reference pass), ligand redistribution (4 workers), rxn check and the NEB benchmark (stage 1 and path resolution). `test_each_molecule_starts_with_an_empty_gpu_cache`: 11 of 11 cases failed before, pass now.
@@ -369,7 +369,7 @@
 - `pytest tests` in four parts: all pass except test_05, test_09 (environment) and test_20 (R2 0.473, bound 0.6, decision open).
 - 17 compounds were still drawn open (12 Ge(II), 4 Au(III) dithiocarbamates, (mes)W(CO)3); corrected later the same day, see the entry on neutral-ligand loss.
 
-## 2026-12-25 — MACE/ORB on the GPU, MACE-OMol in float64 (README decision 2026-12-25)
+## 2026-12-25 — MACE/ORB on the GPU, MACE-OMol in float64 (DECISIONS.md 2026-12-25)
 
 - Time for EXT-ALD-152 (97 atoms; 3 BDE points + 3 dimer points, up to 194 atoms, forces included, 6 CPU threads), CPU / GPU: ORB float32 7.0 / 3.6 s, float64 12.2 / 9.1 s; MACE-OMol float32 21.2 / about 2.8 s, float64 37.7 s / dimer out of memory at 3 GB (BDE 3.6 s). MACE-OMol energy only, same values: CPU float64 12.5 s, GPU float32 1.6 s.
 - `run_umlip_ensemble_198.py --mode eval-bde-mace --force` (295 records, 137 s) and `run_dimer_ensemble_v2.py --mode eval-mace` (295 records, about 3.5 min) in float64; peak 3.4 GB in total. ORB values not recomputed.
@@ -379,7 +379,7 @@
 - Not recomputed: the float32 MACE-OMol values of the archived 7net-0 tag and the v1 start-geometry single points (`database/mlip/mace/ensemble_sp_198.json`, fallback only).
 - `pytest tests` in four parts: all pass except test_05, test_09 (environment) and test_20 (decision open).
 
-## 2026-12-25 — hold mark: electron count, lost donors, unphysical dimers (README decision 2026-12-25)
+## 2026-12-25 — hold mark: electron count, lost donors, unphysical dimers (DECISIONS.md 2026-12-25)
 
 - Test on history: on the drawings of commit 0a5e8a5 (before the chelates were closed) `missing_donor_centers` finds 43 of the 56 that were later changed and none of the others. The 13 missed are on metals outside the rule: Mn(thd)3, MoO2(thd)2, Sc, Y, La, Gd, Er, Yb, Mg, Ca, Sr. Current DB: none.
 - `run_umlip_ensemble_198.py --mode aggregate`: 1 structure hold (EXT-ALD-183 In(dmamp)3, lost N), 21 dimer holds (ORB 17, MACE-OMol 7, both 3), 21 of the 22 are precursors (NEG-014 is a control). Only `hold_reasons` was added; flags and grades are the same, since none of the 21 had a dimer flag.
@@ -387,7 +387,7 @@
 - `_donor_pair_electron_count` missed an implicit H on the metal and the charge of C3R3+ (17 -> 18 for Ir/Rh(PF3)4H, 19 -> 18 for Ir(CO)3(tBu3Cyp), 16 -> 18 for WH2Cp2); no closed drawing changes. `compute_coordination_state["n_ve"]` still counts 19 for Ru/Ir diene complexes (not used by the check).
 - `index.html` and the figures are regenerated with the float64 MACE-OMol values and the hold counts.
 
-## 2026-12-25 — neutral-ligand loss temperature; last 17 open drawings of the matched series (README decision 2026-12-25)
+## 2026-12-25 — neutral-ligand loss temperature; last 17 open drawings of the matched series (DECISIONS.md 2026-12-25)
 
 - `geometry_smiles` of 17 series compounds corrected and recomputed: 4 Au(III) dithiocarbamates kappa2, (mes)W(CO)3 eta6 (BDE_min 26.7 -> 44.2), Ge(acac)Cl and Ge(tmhd)Cl kappa2, 10 Ge(II) amides with only the diketonate kappa2. For the amides four starts were relaxed: with the amide drawn kappa2 as well, its alkoxy O left in 9 of 10. The stored start (C=N Z) is within 1 kcal/mol of the lowest minimum for 6 of 10 and within 8.2 for the others, so differences between the Ge compounds below that are not meaningful.
 - Series now: 5 held ([Au(Et2dtc)]n, three M(tBu2N3), [Tm(tfaa)3(DME)]); failures caught 5 of 27, working compounds flagged 3 of 41. Pair concordance BDE_min 0.613, Delta E_dimer 0.559 (111 pairs).
@@ -396,7 +396,7 @@
 - With T_loss in place of BDE < 25 for the neutral ligands (150 C when the paper gives no temperature): 5 of 27 and 0 of 41. BDE < 25 on the three-model median: 3 of 27 and 0 of 41, so the change from one model to three removes the false alarms and T_loss keeps the two Ce failures.
 - DB: T_loss < 150 C holds for the 9 precursors with a low-BDE flag and for Ni(PF3)4 (131). The two controls with that flag (NEG-003, NEG-008) have no neutral ligand. Flags not changed.
 
-## 2026-12-25 — convergence of the monomer energy with fmax (README decision 2026-12-26)
+## 2026-12-25 — convergence of the monomer energy with fmax (DECISIONS.md 2026-12-26)
 
 - `python scripts/benchmark/run_fmax_convergence.py` (2 workers, about 8 min, 1.85 GB): fmax 0.04 stays; values per molecule in `derived/fmax_convergence.json`.
 
@@ -453,11 +453,11 @@
 
 ## 2026-12-26 — CREST conformers against the stored monomer structures (35 precursors)
 
-- `run_crest_conformers.py`: lower by more than 1 kcal/mol in 12 of 35 with 7net-omni and 21 of 35 with g-xTB; not adopted, DB not changed (README decision 2026-12-26).
+- `run_crest_conformers.py`: lower by more than 1 kcal/mol in 12 of 35 with 7net-omni and 21 of 35 with g-xTB; not adopted, DB not changed (DECISIONS.md 2026-12-26).
 
 ## 2026-12-27 — held-out test set from unused literature failures (no physics run)
 
-- `database/external/literature_holdout_set.json`, 8 series, 21 fail and 16 work; rule, scoring protocol and the excluded compounds with reasons are in the file (README decision 2026-12-27).
+- `database/external/literature_holdout_set.json`, 8 series, 21 fail and 16 work; rule, scoring protocol and the excluded compounds with reasons are in the file (DECISIONS.md 2026-12-27).
 - Of the 41 `negative` records 18 were unused; 10 of them gave drawn compounds with a working partner, 8 are classes, have no partner, or have no one-metal unit.
 - The overlap check removed Fe(acac)2 and the Zn series: Fe(acac)2 and Zn(acac)2 are in the training data of the T_dec composition model (`zenodo_feats.csv`).
 - Figures 9 and 10 and Table 2 of the silver review were read from page images. Its Fig. 9 prints R and R' of the guanidinates the wrong way round (checked with the abstract of 10.1002/ejic.201100262).
@@ -675,11 +675,11 @@
 
 ## 2026-12-30 — stage 1 NEB on `batch_eval`; torch-sim batches tested and dropped
 
-- Numbers and decision in README §4.1 (2026-12-30). 8 benchmark reactions, 7net-omni + flash; `torchsim_neb.py` and its test deleted, not committed.
+- Numbers and decision in DECISIONS.md §5 (2026-12-30). 8 benchmark reactions, 7net-omni + flash; `torchsim_neb.py` and its test deleted, not committed.
 
 ## 2026-12-31 — idea 18: limit Delta G‡ > 30 FAILED on 21 new compounds; Cp step with OH beside it (criteria 7 and 8 FAILED)
 
-- Decision in README, tables in `docs/physics_filter_ideas.md`, item 18; criteria 4 to 8 in the docstring of `run_water_barriers.py`. SevenNet + D3, kcal/mol, at the temperatures of `water_limit_test.json`.
+- Decision in DECISIONS.md, tables in `docs/physics_filter_ideas.md`, item 18; criteria 4 to 8 in the docstring of `run_water_barriers.py`. SevenNet + D3, kcal/mol, at the temperatures of `water_limit_test.json`.
 - Working: AlMe3 15.6, Zr(NMe2)4 10.9, In(triazenide)3 19.9, MgCp2 20.1, Y(CpMe)3 21.2, YCp3 22.2, ZnEt2 29.9, HfCp2Me2 36.9, Hf(CpMe)2Me2 36.3, ZrCp2Me2 39.1; InCl3 no saddle. Failed: Sb(NMe2)3 18.1, Sn(EtCp)2 22.2, Sb(OEt)3 26.7, Ti(CpMe)(OiPr)3 31.4; beta-diketonates In(thd)3 26.8, Er(thd)3 32.4, In(hfac)3 32.5; SbCl3 and WCl6 no saddle. InCp (not judged) 27.7.
 - MACE-OMol and ORB: criterion 4 fails too (ZnEt2 in addition), 5 is met (Sb(OEt)3, Ti(CpMe)(OiPr)3, Sn(EtCp)2 above 30).
 - With the lower instead of the higher barrier of two kinds of ligands, the extension would be right in 4 of 8 pairs instead of 6 (Ti(CpMe5)(OMe)3: OMe 24.7, CpMe5 32.2 at 250 degC). The rule "higher" had been fixed before.

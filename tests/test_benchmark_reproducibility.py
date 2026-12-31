@@ -555,8 +555,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
         self.assertIn("is_homoleptic_tm_sp3", data["new_descriptors_added"])
         gate = data["physics_coord_gate_eval"]
-        # Per-MLIP reference (README 4.1 MLIP switch): omni lets 2/10 negatives through the gate. omni prec
-        # 23 -> 24 with the 300-step monomer cap (README 2026-12-16 BDE v2): DIPAS converged, Delta E_dimer -6.8 -> -0.4.
+        # Per-MLIP reference (DECISIONS.md 2026-12-13): omni lets 2/10 negatives through the gate. omni prec
+        # 23 -> 24 with the 300-step monomer cap (DECISIONS.md 2026-12-16 BDE v2): DIPAS converged, Delta E_dimer -6.8 -> -0.4.
         ref = {
             "7net-0": {"prec": 22, "neg": 0, "tnr": 1.0},
             "7net-omni_matpes_pbe": {"prec": 24, "neg": 2, "tnr": 0.8},
@@ -575,7 +575,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             data = json.load(f)
 
         v2 = data["items_1_and_4"]["cohort_55_v2"]
-        # Per-MLIP reference (README 4.1 MLIP switch, LOG 2026-12-12).
+        # Per-MLIP reference (DECISIONS.md 2026-12-13, LOG 2026-12-12).
         ref = {
             "7net-0": ("25/27", "0/10", 100.0),
             "7net-omni_matpes_pbe": ("24/27", "2/10", 80.0),
@@ -762,7 +762,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         # Margin 0.10, a regression guard and not a physical limit (0.25 -> 0.20 on 2026-12-15, -> 0.10 on
         # 2026-12-21): the proxy is built from %V_bur, Delta E_dimer and BDE_min, so better geometries and converged
         # dimers raised it (0.492 -> 0.555 for 130 records, 0.356 -> 0.420 for 160) while Delta E_form/v_M stayed at
-        # 0.716 / 0.603; the margins are now +0.161 / +0.183 (README 4.2)
+        # 0.716 / 0.603; the margins are now +0.161 / +0.183 (DECISIONS.md 2026-12-16 BDE v2)
         self.assertGreater(d4_89["delta_e_form_per_bond"]["auroc"], d4_89["legacy_proxy"]["auroc"] + 0.10)
         self.assertLess(abs(d4_89["delta_e_form_per_bond"]["corr_bde_vbur_ddim"][0]), 0.25)
         self.assertGreater(loocv_160["D1_D3_plus_dEform_plus_dGdimer"]["auroc"], loocv_160["D1_D3_only"]["auroc"])
@@ -1810,7 +1810,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
     def test_41_mace_mp0_left_out_of_every_evaluation(self):
         """MACE-MP-0 (MPtrj crystals) is in no ensemble or redistribution evaluation: on the same SevenNet
-        geometry it differed from every other model by > 15 kcal/mol in 139-205 of 293 records (README 2026-12-16)."""
+        geometry it differed from every other model by > 15 kcal/mol in 139-205 of 293 records (DECISIONS.md 2026-12-16)."""
         with open(mlip.derived_path("umlip_ensemble_198.json"), "r", encoding="utf-8") as fh:
             ens = json.load(fh)
         self.assertNotIn("MACE-MP-0", ens["metadata"]["models"])

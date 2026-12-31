@@ -16,7 +16,7 @@ Criterion for the held-out set, fixed before any of its values exist: over all f
 comparisons; passed if p < 0.05 for S under exact permutation of the outcomes within each series (one-sided). Passing supports
 v2 inside its scope only. The matched series below are development data: both rules were found on them.
 Result: not passed (S = -9, p = 0.88; run_holdout_v2.py, LOG.md 2026-12-27).
-The loss rule is dropped: its energies failed against measured gas-phase values (run_ligand_loss_reference.py, README 2026-12-27).
+The loss rule is dropped: its energies failed against measured gas-phase values (run_ligand_loss_reference.py, DECISIONS.md 2026-12-27).
 The code stays as the version that was tested.
 
     python scripts/benchmark/filter_v2.py

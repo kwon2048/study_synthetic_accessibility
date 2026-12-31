@@ -1,6 +1,6 @@
 """Loss of a neutral ligand: calculated against measured gas-phase enthalpies (database/external/gas_phase_ligand_loss.json).
 
-Filter v2 judges this loss by T_loss (run_neutral_ligand_loss.py), and failed on the held-out set (README 2026-12-27). T_loss had only
+Filter v2 judges this loss by T_loss (run_neutral_ligand_loss.py), and failed on the held-out set (DECISIONS.md 2026-12-27). T_loss had only
 been compared with work/fail outcomes, so the energies themselves are tested here on 17 measured reactions, 13 to 46 kcal/mol.
 Criterion, fixed before any energy was calculated (LOG.md 2026-12-27); both must hold for the median of the three models:
 
@@ -11,7 +11,7 @@ Criterion, fixed before any energy was calculated (LOG.md 2026-12-27); both must
 Passed: the energies are right for these classes. Failed: the loss rule has no basis and is dropped. The set has no beta-diketonate and
 no Cu or Ag complex, so passing does not clear the Ag(hfac) adducts, where v2 failed.
 
-Result: failed, 6.0 kcal/mol and 31 of 50 close pairs (62 %). The loss rule is dropped (README 2026-12-27).
+Result: failed, 6.0 kcal/mol and 31 of 50 close pairs (62 %). The loss rule is dropped (DECISIONS.md 2026-12-27).
 
 Protocol of the rule: 7net-omni geometries and harmonic frequencies, single points of MACE-OMol and ORB-v3-omol, lowest spin. Lowest of
 several start geometries for the complex; the rest is relaxed after each equal ligand is removed in turn, the lowest counts. Reported
